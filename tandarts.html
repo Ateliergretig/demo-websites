@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tandarts Leiden Zuidwest | Tandarts- en Mondhygiënepraktijk van Wijck (concept)</title>
+<meta name="description" content="Complete mondzorg aan de Diamantlaan in Leiden: controles, mondhygiëne, implantologie, orthodontie en esthetiek. Schrijf je direct in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1565f5; --blue-d:#0f52d0; --ink:#0f172a; --ink2:#1e293b; --text:#5b6475;
+    --lav:#eef1fe; --lav2:#e3e8fd; --white:#fff; --line:#e6e9f2; --navy:#0e1628;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.6;font-size:16px}
+  h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.035em;line-height:1.08;margin:0}
+  em.s{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;display:block}
+  h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:20px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .concept{background:var(--navy);color:#cbd5e1;font-size:13px;text-align:center;padding:7px 16px;position:relative;z-index:40}
+  .concept button{background:none;border:0;color:#ffd97a;font:inherit;text-decoration:underline;cursor:pointer;margin-left:8px;padding:0}
+
+  /* floating nav */
+  .navbar{position:sticky;top:14px;z-index:30;margin:14px 18px 0}
+  .navbar .in{max-width:1180px;margin:0 auto;background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(15,23,42,.08);display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 16px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.06em;color:var(--ink);font-size:16px}
+  .brand .sq{width:40px;height:40px;border-radius:11px;background:var(--blue);display:grid;place-items:center;color:#fff}
+  .brand small{display:block;font-size:11px;letter-spacing:.02em;font-weight:500;color:var(--text);margin-top:1px}
+  .navbar nav{display:flex;gap:28px;font-size:15px;color:var(--ink2)}
+  .navbar nav a:hover{color:var(--blue)}
+  .pillbtn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border:0;border-radius:100px;padding:13px 22px;font:inherit;font-weight:500;font-size:15px;cursor:pointer;transition:background .2s}
+  .pillbtn:hover{background:var(--blue-d)}
+  .pillbtn.white{background:#fff;color:var(--ink)}
+  .pillbtn.white:hover{background:var(--lav)}
+  .pillbtn.soft{background:var(--lav);color:var(--blue)}
+  .pillbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  @media(max-width:900px){.navbar nav{display:none}}
+  .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* hero */
+  .hero{position:relative;margin:-84px 0 0;min-height:760px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:linear-gradient(120deg,#0e1628 0%,#1b3a8a 55%,#3a6ff0 100%)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,32,.82) 0%,rgba(10,16,32,.55) 45%,rgba(10,16,32,.15) 100%)}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:90px;width:100%}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:6px 16px 6px 6px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px}
+  .eyebrow .sq{width:30px;height:30px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+  .eyebrow .sq .ico{width:16px;height:16px}
+  .hero h1{color:#fff;font-size:clamp(42px,6.4vw,76px);max-width:12em}
+  .hero p{max-width:34em;font-size:18px;color:rgba(255,255,255,.85);margin:26px 0 34px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* notice */
+  .notice{background:var(--lav);border-bottom:1px solid var(--lav2)}
+  .notice .wrap{display:flex;gap:16px;align-items:center;padding-top:16px;padding-bottom:16px;font-size:15px;color:var(--ink2);flex-wrap:wrap}
+  .notice b{color:var(--ink)}
+  .notice .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(21,101,245,.15)}
+  .notice a{color:var(--blue);font-weight:500;margin-left:auto}
+
+  section{padding:110px 0}
+  section.lav{background:var(--lav)}
+  .label{display:inline-flex;align-items:center;gap:8px;background:var(--lav);color:var(--blue);border-radius:100px;padding:6px 14px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
+  section.lav .label{background:#fff}
+  .label::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .center{text-align:center}
+  .center .lead{margin-left:auto;margin-right:auto}
+  .lead{font-size:18px;max-width:36em;margin:0 0 34px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+  @media(max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+  .stats div{border:1px solid var(--line);border-radius:22px;padding:30px 26px;text-align:left}
+  .stats b{display:block;color:var(--ink);font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1.1}
+  .stats b em{font-family:"Playfair Display",serif;color:var(--blue)}
+
+  /* concern cards */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .ccard{background:#fff;border-radius:22px;padding:28px;min-height:250px;display:flex;flex-direction:column}
+  .ccard .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto}
+  .ibox{width:54px;height:54px;border-radius:14px;background:var(--lav);display:grid;place-items:center;color:var(--blue)}
+  .ibox .ico{width:24px;height:24px}
+  .num{font-size:14px;color:var(--text)}
+  .ccard h3{font-size:24px;margin:34px 0 10px;letter-spacing:-.02em}
+  .ccard p{margin:0;font-size:15px}
+  .ccard .ask{margin-top:16px;align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-size:14.5px;color:var(--blue);font-weight:500;cursor:pointer}
+
+  /* services */
+  .svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.svc{grid-template-columns:1fr}}
+  .scard{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s}
+  .scard:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(15,23,42,.07)}
+  .scard .ph{height:170px;background:linear-gradient(135deg,var(--lav),var(--lav2));position:relative;display:grid;place-items:center;color:var(--blue)}
+  .scard .ph .ico{width:46px;height:46px;stroke-width:1.2}
+  .scard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .scard .bd{padding:24px 26px 26px}
+  .scard h3{font-size:21px;letter-spacing:-.02em;margin-bottom:8px}
+  .scard p{margin:0;font-size:15px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;text-align:left}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{border:1px solid var(--line);border-radius:22px;padding:30px;min-height:290px;display:flex;flex-direction:column}
+  .step .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
+  .step .n{font-family:"Playfair Display",serif;font-style:italic;font-size:44px;color:var(--blue);line-height:1}
+  .step .c{width:50px;height:50px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff}
+  .step h3{font-size:22px;margin:40px 0 10px;letter-spacing:-.02em}
+  .step p{margin:0;font-size:15px}
+
+  /* spoed */
+  .spoed{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  @media(max-width:900px){.spoed{grid-template-columns:1fr}}
+  .slist{display:grid;gap:14px}
+  .srow{background:#fff;border-radius:20px;padding:22px 24px;display:flex;gap:18px}
+  .srow .ibox{flex:none;background:var(--lav)}
+  .srow h3{font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
+  .srow p{margin:0;font-size:15px}
+  .srow a{color:var(--blue);font-weight:500}
+
+  /* faq */
+  .faq{max-width:880px;margin:50px auto 0;display:grid;gap:12px;text-align:left}
+  details{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:#fff;transition:background .2s}
+  details[open]{background:var(--lav);border-color:var(--lav2)}
+  summary{list-style:none;cursor:pointer;color:var(--ink);font-weight:500;font-size:17.5px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);font-size:18px;background:#fff}
+  details[open] summary::after{content:"−";background:var(--blue);color:#fff;border-color:var(--blue)}
+  details p{margin:12px 0 0;font-size:15.5px;max-width:46em}
+
+  /* assistant */
+  .assist{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  @media(max-width:900px){.assist{grid-template-columns:1fr}}
+  .feat{display:grid;gap:12px;margin-top:10px}
+  .feat div{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--ink2)}
+  .feat .ico{color:var(--blue);margin-top:2px}
+  .chat{background:#fff;border-radius:26px;box-shadow:0 24px 70px rgba(21,101,245,.13);display:flex;flex-direction:column;height:580px;overflow:hidden;border:1px solid var(--lav2)}
+  .chat-head{padding:18px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+  .chat-head .sq{width:44px;height:44px;border-radius:12px;background:var(--blue);display:grid;place-items:center;color:#fff}
+  .chat-head b{color:var(--ink);font-weight:600;display:block;font-size:15.5px}
+  .chat-head small{font-size:13px;display:flex;align-items:center;gap:6px}
+  .chat-head small::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e}
+  .tabs{margin-left:auto;display:flex;gap:6px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:100px;padding:6px 12px;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer}
+  .tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;background:#fbfcff}
+  .m{max-width:86%;padding:11px 15px;border-radius:18px;font-size:15px;white-space:pre-line}
+  .m.bot{background:var(--lav);color:var(--ink2);align-self:flex-start;border-bottom-left-radius:6px}
+  .m.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+  .m.summary{background:#fff;border:1.5px dashed var(--blue);color:var(--ink)}
+  .m.alert{background:#fff4e5;color:#7a3e00;border:1px solid #fcd9a8}
+  .typing{opacity:.55}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;padding:4px 20px 14px;background:#fbfcff}
+  .chip{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:100px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+  .chip:hover{background:var(--blue);color:#fff}
+  .chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+  .chat input{flex:1;border:0;background:var(--lav);border-radius:100px;padding:13px 18px;font:inherit;outline:none;color:var(--ink)}
+  .chat button.send{border:0;background:var(--blue);color:#fff;border-radius:50%;width:48px;height:48px;cursor:pointer;display:grid;place-items:center}
+  .disc{font-size:12px;color:var(--text);padding:0 20px 10px;background:#fff}
+
+  .launcher{position:fixed;right:24px;bottom:24px;z-index:35;display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border:0;border-radius:100px;padding:14px 20px;font:inherit;font-weight:500;cursor:pointer;box-shadow:0 12px 30px rgba(21,101,245,.4)}
+
+  /* footer */
+  footer{background:var(--navy);color:#94a3b8;padding:90px 0 40px}
+  .fgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px}
+  @media(max-width:860px){.fgrid{grid-template-columns:1fr}}
+  footer .brand{color:#fff}
+  footer .brand .sq{background:#fff;color:var(--blue)}
+  footer h3{color:#fff;font-size:clamp(30px,3.6vw,42px);margin:44px 0 16px}
+  footer p{max-width:30em}
+  .crow{display:flex;gap:14px;align-items:center;margin:18px 0}
+  .crow .c{width:46px;height:46px;border-radius:50%;background:#1c2740;display:grid;place-items:center;color:#fff}
+  .crow small{display:block;font-size:13px}
+  .crow b{color:#fff;font-weight:600}
+  .hours{background:#141f36;border-radius:22px;padding:30px}
+  .hours h4{color:#fff;margin:0 0 16px;font-weight:500;font-size:18px}
+  .hours div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1f2b47;font-size:15px}
+  .hours div:last-child{border:0}
+  .hours span:last-child{color:#e2e8f0}
+  .fbot{border-top:1px solid #1f2b47;margin-top:60px;padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px}
+
+  .tag{display:inline-block;background:#fff1c2;color:#7a5a00;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;margin-bottom:14px;letter-spacing:0;text-transform:none}
+  body.clean .tag{display:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tooth" viewBox="0 0 24 24"><path d="M7 3c-2.5 0-4 2-4 4.5 0 2 1 3.5 1.5 5.5.6 2.5 1 8 3 8 1.6 0 1.5-5 4.5-5s2.9 5 4.5 5c2 0 2.4-5.5 3-8 .5-2 1.5-3.5 1.5-5.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="week" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M15 14h3v3h-3z"/></symbol>
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></symbol>
+  <symbol id="brace" viewBox="0 0 24 24"><path d="M3 12h18M6 9v6M10 9v6M14 9v6M18 9v6"/></symbol>
+  <symbol id="crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
+</svg>
+
+<div class="concept">Concept · voorbeeld van een vernieuwde website met AI-assistent. Geen officiële website van de praktijk; de chat is een demo.<button onclick="document.body.classList.toggle('clean');this.textContent=document.body.classList.contains('clean')?'Toon uitleg':'Verberg uitleg'">Verberg uitleg</button></div>
+
+<div class="navbar"><div class="in">
+  <a class="brand" href="#"><span class="sq"><svg class="ico"><use href="#tooth"/></svg></span><span>VAN WIJCK<small>Tandarts- en mondhygiënepraktijk</small></span></a>
+  <nav><a href="#behandelingen">Behandelingen</a><a href="#werkwijze">Werkwijze</a><a href="#spoed">Spoed</a><a href="#faq">Vragen</a><a href="#contact">Contact</a></nav>
+  <button class="pillbtn" onclick="openChat('inschrijven')">Inschrijven</button>
+</div></div>
+
+<div class="hero">
+  <img src="https://www.tandartspraktijkvanwijck.nl/wp-content/uploads/2020/04/Foto-mondhygiene.jpg" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <span class="tag">Kort en krachtig in plaats van een lange lap tekst</span><br>
+    <div class="eyebrow"><span class="sq"><svg class="ico"><use href="#tooth"/></svg></span>Welkom bij Van Wijck</div>
+    <h1>Een gezonde mond. <em class="s">Een glimlach om trots op te zijn.</em></h1>
+    <p>Complete mondzorg aan de Diamantlaan in Leiden. Van je halfjaarlijkse controle tot implantaten en orthodontie: met persoonlijke aandacht en een eerlijk advies.</p>
+    <div class="cta">
+      <button class="pillbtn" onclick="openChat('inschrijven')">Schrijf je in als patiënt</button>
+      <a class="pillbtn white" href="#behandelingen">Bekijk behandelingen</a>
+    </div>
+  </div>
+</div>
+
+<div class="notice"><div class="wrap">
+  <span class="dot"></span>
+  <span><b>Kerstsluiting:</b> gesloten vanaf do 24 december 12:00 tot ma 4 januari 08:00. Spoed? Bel de Tandartsspoedpraktijk: <b>0900 – 8602</b>.</span>
+  <a href="#" onclick="openChat('spoed');return false">Twijfel je? Vraag de assistent →</a>
+</div></div>
+
+<section class="center">
+  <div class="wrap">
+    <span class="label">Over de praktijk</span>
+    <h2>Alle mondzorg. <em class="s">Onder één vertrouwd dak.</em></h2>
+    <p class="lead">Een ervaren team van tandartsen, mondhygiënisten en assistentes dat blijft bijleren, zodat je altijd de beste zorg en een eerlijk advies krijgt.</p>
+    <a class="pillbtn soft" href="#behandelingen">Ontdek onze zorg</a>
+    <div class="stats">
+      <div><b>8<em>+</em></b>specialismen onder één dak</div>
+      <div><b>2<em>×</em></b>per jaar controle, ons advies</div>
+      <div><b>3D</b>CBCT-scans in eigen praktijk</div>
+      <div><b>&lt;9<em>u</em></b>bellen bij pijn = vaak dezelfde dag geholpen</div>
+    </div>
+  </div>
+</section>
+
+<section class="lav">
+  <div class="wrap">
+    <span class="tag">AI · bezoekers vinden hun klacht, de assistent legt uit wat de opties zijn</span><br>
+    <span class="label">Waar kunnen we mee helpen?</span>
+    <h2>Zorg voor de glimlach die je hebt <em class="s">en de glimlach die je wilt.</em></h2>
+    <p class="lead">Iedere mond is anders. We nemen de tijd om je vraag te begrijpen, je opties uit te leggen en zorg te adviseren die bij jou past.</p>
+    <div class="two" id="concerns"></div>
+  </div>
+</section>
+
+<section id="behandelingen">
+  <div class="wrap">
+    <div class="svc-head">
+      <div>
+        <span class="label">Onze behandelingen</span>
+        <h2 style="margin:0">Complete mondzorg, <em class="s">met aandacht gegeven.</em></h2>
+      </div>
+      <button class="pillbtn ghost" onclick="openChat('vraag')">Welke behandeling past bij mij?</button>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="center" id="werkwijze" style="padding-top:20px">
+  <div class="wrap">
+    <span class="label">Je bezoek, eenvoudig geregeld</span>
+    <h2>Drie stappen. <em class="s">Eén team naast je.</em></h2>
+    <p class="lead">Van je inschrijving tot je nazorg: je weet altijd waar je aan toe bent.</p>
+    <div class="steps">
+      <div class="step"><div class="top"><span class="n">01</span><span class="c"><svg class="ico"><use href="#cal"/></svg></span></div><h3>Schrijf je in</h3><p>In twee minuten via de assistent. De praktijk neemt contact met je op voor je eerste afspraak.</p></div>
+      <div class="step"><div class="top"><span class="n">02</span><span class="c"><svg class="ico"><use href="#smile"/></svg></span></div><h3>Kennismaking &amp; controle</h3><p>We bekijken je gebit en tandvlees, bespreken je wensen en leggen je opties helder uit.</p></div>
+      <div class="step"><div class="top"><span class="n">03</span><span class="c"><svg class="ico"><use href="#doc"/></svg></span></div><h3>Plan &amp; begroting</h3><p>Behandelingen boven € 250 begroten we vooraf, zodat je bij je verzekeraar kunt nagaan wat vergoed wordt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lav" id="spoed">
+  <div class="wrap spoed">
+    <div>
+      <span class="tag">AI · helpt bepalen bij wie je moet zijn, zonder medisch advies</span><br>
+      <span class="label">Spoed</span>
+      <h2>Pijn of een ongeluk? <em class="s">Zo krijg je snel hulp.</em></h2>
+      <p class="lead">Bij hevige pijn, een nabloeding, zwelling of een ongeval helpen we je zo snel mogelijk. Twijfel je of het kan wachten? De assistent wijst je de weg.</p>
+      <button class="pillbtn" onclick="openChat('spoed')">Check waar je terecht kunt</button>
+    </div>
+    <div class="slist">
+      <div class="srow"><span class="ibox"><svg class="ico"><use href="#sun"/></svg></span><div><h3>Tijdens openingstijden</h3><p>Bel vóór 09:00 uur naar <a href="tel:+31715765351">071 – 576 53 51</a>, dan proberen we je dezelfde dag te helpen.</p></div></div>
+      <div class="srow"><span class="ibox"><svg class="ico"><use href="#moon"/></svg></span><div><h3>Avond en nacht</h3><p>Bel ons praktijknummer en volg de instructies voor de spoeddienst van de Leidse Tandartsen Vereniging.</p></div></div>
+      <div class="srow"><span class="ibox"><svg class="ico"><use href="#week"/></svg></span><div><h3>Weekend</h3><p>Tandartsspoedpraktijk, Simon Smitweg 14, Leiderdorp. <a href="tel:09008602">0900 – 8602</a> (€ 0,90 p/g).</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="assistent">
+  <div class="wrap assist">
+    <div>
+      <span class="tag">Nieuw · vervangt lange formulieren en een deel van de telefoontjes</span><br>
+      <span class="label">Digitale assistent</span>
+      <h2>Snel antwoord. <em class="s">Ook buiten openingstijden.</em></h2>
+      <p class="lead" style="margin-bottom:22px">De telefoon is alleen overdag bereikbaar. Onze assistent helpt je altijd verder.</p>
+      <div class="feat">
+        <div><svg class="ico"><use href="#check"/></svg>Inschrijven als nieuwe patiënt in een kort gesprek</div>
+        <div><svg class="ico"><use href="#check"/></svg>Afspraak afzeggen of verzetten</div>
+        <div><svg class="ico"><use href="#check"/></svg>Bij spoed: direct het juiste nummer</div>
+        <div><svg class="ico"><use href="#check"/></svg>Vragen over tarieven, vergoeding en behandelingen</div>
+      </div>
+    </div>
+    <div class="chat">
+      <div class="chat-head">
+        <span class="sq"><svg class="ico"><use href="#tooth"/></svg></span>
+        <div><b>Assistent Van Wijck</b><small>Online · AI</small></div>
+        <div class="tabs"><button data-m="vraag" class="on">Vraag</button><button data-m="inschrijven">Inschrijven</button><button data-m="spoed">Spoed</button></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="chips" id="chips"></div>
+      <div class="disc">De assistent geeft geen medisch advies. Bij twijfel: bel de praktijk.</div>
+      <form id="f"><input id="q" placeholder="Stel je vraag…" autocomplete="off"><button class="send" aria-label="Verstuur"><svg class="ico"><use href="#send"/></svg></button></form>
+    </div>
+  </div>
+</section>
+
+<section class="center lav" id="faq">
+  <div class="wrap">
+    <span class="label">Veelgestelde vragen</span>
+    <h2>Antwoord op veelgestelde <em class="s">vragen over je gebit.</em></h2>
+    <p class="lead">Staat je vraag er niet tussen? Stel hem aan de assistent of neem contact op.</p>
+    <div class="faq">
+      <details open><summary>Hoe vaak moet ik naar de tandarts?</summary><p>We adviseren om je gebit bij voorkeur twee keer per jaar te laten controleren. Zo kunnen eventuele problemen vroeg worden ontdekt en behandeld.</p></details>
+      <details><summary>Wat kost een behandeling?</summary><p>Tandartsen mogen hun tarieven niet zelf bepalen: we werken met de tarieven van de Nederlandse Zorgautoriteit (NZa). Behandelingen boven € 250 begroten we vooraf, zodat je weet waar je aan toe bent.</p></details>
+      <details><summary>Hoe schrijf ik me in?</summary><p>Via de assistent op deze pagina, of telefonisch. Neem bij je eerste bezoek altijd je verzekeringspas en legitimatiebewijs mee.</p></details>
+      <details><summary>Ik moet mijn afspraak afzeggen. Hoe doe ik dat?</summary><p>Via de assistent of telefonisch tijdens de bereikbaarheidsuren. Geef het zo vroeg mogelijk door, dan kan iemand anders de plek krijgen.</p></details>
+      <details><summary>Is de praktijk toegankelijk met een rolstoel?</summary><p>Ja, de praktijk is toegankelijk voor rolstoelgebruikers. Het klantentoilet is helaas niet rolstoeltoegankelijk.</p></details>
+      <details><summary>Waar kan ik parkeren?</summary><p>Parkeren aan de Diamantlaan is soms lastig. Je kunt uitwijken naar de Azurietkade, op een paar minuten lopen. In de omgeving geldt betaald parkeren.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#"><span class="sq"><svg class="ico"><use href="#tooth"/></svg></span><span>VAN WIJCK</span></a>
+        <h3>Begin vandaag <em class="s">met een gerust gevoel.</em></h3>
+        <p>Schrijf je in en ervaar mondzorg met persoonlijke aandacht, om de hoek in Leiden Zuidwest.</p>
+        <button class="pillbtn" style="margin:10px 0 18px" onclick="openChat('inschrijven')">Schrijf je in</button>
+        <span class="tag" style="display:block;width:max-content">Gerepareerd · belknop werkt nu correct op mobiel</span>
+        <div class="crow"><span class="c"><svg class="ico"><use href="#phone"/></svg></span><div><small>Bel de praktijk</small><b><a href="tel:+31715765351">071 – 576 53 51</a></b></div></div>
+        <div class="crow"><span class="c"><svg class="ico"><use href="#mail"/></svg></span><div><small>Mail ons</small><b>info@tandartspraktijkvanwijck.nl</b></div></div>
+        <div class="crow"><span class="c"><svg class="ico"><use href="#pin"/></svg></span><div><small>Adres</small><b>Diamantlaan 174E, 2332 GR Leiden</b></div></div>
+      </div>
+      <div class="hours">
+        <h4>Openingstijden</h4>
+        <div><span>Maandag – donderdag</span><span>08:00 – 17:00</span></div>
+        <div><span>Vrijdag</span><span>08:00 – 17:00</span></div>
+        <div><span>Weekend</span><span>Gesloten</span></div>
+        <h4 style="margin-top:26px">Telefonisch bereikbaar</h4>
+        <div><span>Maandag – donderdag</span><span>08:00 – 13:00 · 14:00 – 17:00</span></div>
+        <div><span>Vrijdag</span><span>08:00 – 12:00</span></div>
+        <div><span>Digitale assistent</span><span>24/7</span></div>
+      </div>
+    </div>
+    <div class="fbot"><span>© Tandarts- en Mondhygiënepraktijk van Wijck</span><span>Concept-ontwerp, december 2026</span></div>
+  </div>
+</footer>
+
+<button class="launcher" onclick="openChat('vraag')"><svg class="ico"><use href="#chat"/></svg>Vraag het de assistent</button>
+
+<script>
+const IMG='https://www.tandartspraktijkvanwijck.nl/wp-content/uploads/';
+const concerns=[
+  ["tooth","Ontbrekende tand of kies","Een implantaat, brug of (klik)gebit kan een ontbrekende tand vervangen. We bespreken welke oplossing bij je past.","Ik mis een tand, wat zijn de opties?"],
+  ["spark","Verkleurde of beschadigde tanden","Met facings of een kroon kan de vorm en kleur van je tanden mooier worden, na een goed onderzoek.","Wat zijn facings?"],
+  ["drop","Bloedend of terugtrekkend tandvlees","Onze mondhygiënisten behandelen tandvleesproblemen, indien nodig met laser.","Mijn tandvlees bloedt, wat nu?"],
+  ["bolt","Pijn of een gevoelige tand","Bel vóór 9 uur, dan proberen we je dezelfde dag te helpen. Buiten openingstijden wijst de assistent je de weg.","Ik heb kiespijn"]
+];
+document.getElementById('concerns').innerHTML=concerns.map(([i,t,d,q],n)=>`<div class="ccard"><div class="top"><span class="ibox"><svg class="ico"><use href="#${i}"/></svg></span><span class="num">0${n+1}</span></div><h3>${t}</h3><p>${d}</p><button class="ask" onclick="ask('${q}')">Vraag de assistent →</button></div>`).join('');
+
+const svc=[
+  ["smile","Controle & preventie","Halfjaarlijkse controle en advies om problemen vóór te zijn.","2020/04/foto-preventie-1.jpg"],
+  ["drop","Mondhygiëne","Professionele reiniging en tips voor je dagelijkse verzorging.","2020/04/Foto-mondhygiene.jpg"],
+  ["spark","Esthetische tandheelkunde","Facings, witte vullingen en een mooiere vorm of kleur.","2020/04/foto-esthetiekkopie.jpg"],
+  ["brace","Orthodontie","Een beugel voor een rechter gebit, voor jong en oud.","2020/04/Foto-Orthokopie.jpg"],
+  ["tooth","Implantologie","Een titanium kunstwortel als stevige basis voor een kroon, brug of gebit.",""],
+  ["crown","Kroon & brug","Een kunsttand over je eigen tand, of een brug over een lege plek.",""],
+  ["doc","Kunstgebit","Partiële of volledige prothese, die vaak nauwelijks opvalt.",""],
+  ["drop","Tandvleesbehandeling","Behandeling van ontstoken tandvlees, eventueel met laser.",""],
+  ["scan","3D CBCT-scan","Een driedimensionaal beeld van kaak en gebit, in eigen praktijk.",""]
+];
+document.getElementById('svc').innerHTML=svc.map(([i,t,d,img])=>`<div class="scard"><div class="ph"><svg class="ico"><use href="#${i}"/></svg>${img?`<img src="${IMG+img}" alt="" onerror="this.remove()">`:''}</div><div class="bd"><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+/* ---------- chat ---------- */
+const msgs=document.getElementById('msgs'),chips=document.getElementById('chips');
+function add(t,who='bot',cls=''){const d=document.createElement('div');d.className='m '+who+' '+cls;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function setChips(l){chips.innerHTML='';l.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>handle(c);chips.appendChild(b);});}
+function say(t,cls='',then){const ty=add('Aan het typen…','bot','typing');setTimeout(()=>{ty.remove();add(t,'bot',cls);then&&then();},650);}
+const base=["Ik wil me inschrijven","Afspraak afzeggen","Ik heb kiespijn","Wat kost een controle?"];
+
+const kb=[
+  [/kost|prijs|tarief|vergoed|begroting|verzeker/i,"Tandartsen werken met vaste tarieven van de Nederlandse Zorgautoriteit (NZa). Hoeveel je vergoed krijgt hangt af van je aanvullende verzekering. Voor kinderen tot 18 jaar wordt de meeste tandartszorg vergoed uit de basisverzekering.\n\nBehandelingen boven € 250 begroten we vooraf, zodat je het bij je verzekeraar kunt navragen."],
+  [/implant|ontbre|mis een tand|gat/i,"Er zijn een paar manieren om een ontbrekende tand te vervangen:\n• Implantaat: een titanium kunstwortel met een kroon erop\n• Brug: overbrugt de lege plek via de buurtanden\n• (Partiële) prothese: uitneembaar\n\nWelke past, bespreekt de tandarts na onderzoek. Zal ik je inschrijving of een afspraak starten?"],
+  [/facing|verklk|verkleur|wit|bleken|esthet/i,"Een facing is een dun schildje van porselein of composiet dat op de tand wordt gemaakt, zodat vorm of kleur mooier wordt. Of het bij jou past, bekijkt de tandarts tijdens een consult."],
+  [/tandvlees|bloed/i,"Bloedend tandvlees is vaak een teken van ontsteking. Onze mondhygiënisten kunnen dat behandelen, eventueel met laser. Plan een controle of mondhygiënebehandeling in; blijft het bloeden of wordt het erger, bel dan de praktijk."],
+  [/beugel|ortho|scheve/i,"Bij Van Wijck kun je terecht voor orthodontie. Na een eerste onderzoek krijg je uitleg over de behandeling, de duur en de kosten."],
+  [/cbct|scan|röntgen|rontgen|foto/i,"We hebben een 3D CBCT-scanner in de praktijk. Daarmee maken we een driedimensionaal beeld van je kaak en gebit, bijvoorbeeld voor implantaten."],
+  [/kunstgebit|prothese|klikgebit/i,"Een kunstgebit (prothese) kan een paar of alle tanden vervangen. Ook met een kunstgebit is het belangrijk om minstens één keer per jaar langs te komen voor controle."],
+  [/park/i,"Parkeren aan de Diamantlaan is soms lastig. Je kunt uitwijken naar de Azurietkade, een paar minuten lopen. Er geldt betaald parkeren."],
+  [/rolstoel|toegankelijk/i,"De praktijk is toegankelijk voor rolstoelgebruikers. Het klantentoilet is helaas niet rolstoeltoegankelijk."],
+  [/open|tijden|bereikbaar|kerst|vakantie/i,"De praktijk is ma–vr open van 08:00 tot 17:00. Telefonisch bereikbaar ma–do 08:00–13:00 en 14:00–17:00, vr 08:00–12:00.\n\nLet op: gesloten van do 24 december 12:00 tot ma 4 januari 08:00."],
+  [/hoe vaak|controle/i,"We adviseren twee keer per jaar een controle. Tijdens een controle kijkt de tandarts naar meer dan alleen je tanden, ook naar tandvlees en mondslijmvlies."],
+  [/adres|waar zit|locatie/i,"Je vindt ons aan de Diamantlaan 174E, 2332 GR Leiden, vlak bij winkelcentrum Diamantplein."]
+];
+
+let flow=null;
+const flows={
+  inschrijven:{
+    intro:"Leuk dat je je wilt inschrijven! Ik stel een paar korte vragen.",
+    qs:[["naam","Wat is je voor- en achternaam?"],
+        ["voor","Schrijf je jezelf in, of ook gezinsleden?",["Alleen mezelf","Met partner/kinderen"]],
+        ["laatst","Wanneer was je laatste tandartsbezoek?",["Minder dan een jaar","1 tot 3 jaar","Langer geleden"]],
+        ["wens","Heb je klachten of wensen waar we rekening mee moeten houden?",["Nee, alleen controle","Ik heb pijn","Ik wil iets aan mijn uiterlijk"]],
+        ["verz","Bij welke verzekeraar ben je verzekerd?",["CZ","VGZ","Zilveren Kruis","Menzis","Anders"]]],
+    done:a=>[`📋 Nieuwe inschrijving\nNaam: ${a.naam}\nVoor: ${a.voor}\nLaatste bezoek: ${a.laatst}\nWens: ${a.wens}\nVerzekeraar: ${a.verz}`,
+             "Dank je! Gevoelige gegevens zoals je BSN en polisnummer vul je daarna in via een beveiligde link, niet in de chat. De praktijk neemt contact met je op voor je eerste afspraak. (Demo: er wordt niets verstuurd.)"]
+  },
+  afzeggen:{
+    intro:"Geen probleem. Fijn dat je het op tijd laat weten.",
+    qs:[["naam","Wat is je naam en geboortedatum?"],
+        ["wanneer","Om welke afspraak gaat het?",["Morgen","Deze week","Later"]],
+        ["nieuw","Wil je meteen een nieuwe afspraak?",["Ja, graag","Nee, ik bel later"]]],
+    done:a=>[`📋 Afzegging\n${a.naam}\nAfspraak: ${a.wanneer}\nNieuwe afspraak: ${a.nieuw}`,
+             a.nieuw.startsWith('Ja')?"De praktijk neemt contact op om een nieuwe tijd te plannen. (Demo.)":"Je afspraak is doorgegeven. (Demo.)"]
+  },
+  spoed:{
+    intro:"Ik help je bepalen waar je het snelst terecht kunt. Ik geef geen medisch advies.",
+    qs:[["wat","Wat is er aan de hand?",["Hevige pijn","Nabloeding","Zwelling","Ongeluk / tand eruit","Iets anders"]],
+        ["wanneer","Wanneer is het nu?",["Doordeweeks overdag","Avond of nacht","Weekend"]]],
+    done:a=>{
+      let r;
+      if(a.wanneer.startsWith('Door')) r="Bel de praktijk: 071 – 576 53 51. Bel je vóór 09:00 uur, dan proberen we je dezelfde dag te helpen.";
+      else if(a.wanneer.startsWith('Avond')) r="Bel het praktijknummer 071 – 576 53 51 en volg de instructies voor de spoeddienst van de Leidse Tandartsen Vereniging. Houd pen en papier bij de hand.";
+      else r="Bel de Tandartsspoedpraktijk in Leiderdorp: 0900 – 8602 (€ 0,90 per gesprek). Simon Smitweg 14.";
+      const extra=/Ongeluk/.test(a.wat)?"\n\nIs er een tand uitgeslagen? Pak hem bij de kroon vast, niet bij de wortel, en neem hem mee.":"";
+      const ernst=/Zwelling/.test(a.wat)?"\n\nBij een snel groeiende zwelling, koorts of moeite met slikken of ademen: bel direct 112 of de huisartsenpost.":"";
+      return [r+extra+ernst,"Neem je BSN en legitimatiebewijs mee, en geef de naam van je eigen tandarts door."];
+    }
+  }
+};
+function startFlow(name){flow={f:flows[name],i:0,a:{}};say(flow.f.intro+"\n\n"+flow.f.qs[0][1],'',()=>setChips(flow.f.qs[0][2]||[]));}
+function flowStep(t){
+  const f=flow.f; flow.a[f.qs[flow.i][0]]=t; flow.i++;
+  if(flow.i<f.qs.length){const[,q,o]=f.qs[flow.i];say(q,'',()=>setChips(o||[]));return;}
+  const out=f.done(flow.a); const isSpoed=f===flows.spoed; flow=null; setChips([]);
+  say(out[0],isSpoed?'alert':'summary',()=>say(out[1],'',()=>setChips(base)));
+}
+function handle(t){
+  if(!t.trim())return; add(t,'me'); setChips([]);
+  if(flow){flowStep(t);return;}
+  if(/inschrij|nieuwe pati|aanmeld/i.test(t)) return startFlow('inschrijven');
+  if(/afzeg|verzet|annuleer|kan niet komen/i.test(t)) return startFlow('afzeggen');
+  if(/pijn|spoed|nabloed|zwel|ongeluk|uitgeslagen|afgebroken/i.test(t)) return startFlow('spoed');
+  if(/^(ja|afspraak)/i.test(t)) return startFlow('inschrijven');
+  const hit=kb.find(([r])=>r.test(t));
+  say(hit?hit[1]:"Goede vraag! Die stuur ik door naar het team; je krijgt binnen 1 werkdag antwoord. Kan ik je ergens anders mee helpen?",'',()=>setChips(base));
+}
+function setTab(m){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{setTab(b.dataset.m);flow=null;if(b.dataset.m==='vraag'){say("Waar kan ik je mee helpen?",'',()=>setChips(base));}else{add(b.dataset.m==='spoed'?'Ik heb spoed':'Ik wil me inschrijven','me');setChips([]);startFlow(b.dataset.m);}});
+function openChat(m){
+  document.getElementById('assistent').scrollIntoView({behavior:'smooth',block:'center'});
+  setTab(m||'vraag');
+  setTimeout(()=>{ if(m==='inschrijven'||m==='spoed'){ if(!flow){add(m==='spoed'?'Ik heb spoed':'Ik wil me inschrijven','me');setChips([]);startFlow(m);} } else document.getElementById('q').focus({preventScroll:true}); },500);
+}
+function ask(t){document.getElementById('assistent').scrollIntoView({behavior:'smooth',block:'center'});setTab('vraag');setTimeout(()=>handle(t),450);}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const q=document.getElementById('q');handle(q.value);q.value='';};
+add("Hoi! 👋 Ik ben de digitale assistent van Tandartspraktijk Van Wijck. Waarmee kan ik je helpen?");
+setChips(base);
+</script>
+</body>
+</html>
