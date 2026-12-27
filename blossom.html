@@ -245,7 +245,7 @@ h1{font-size:clamp(56px,10.5vw,168px);line-height:.95}
     <ul class="uren" id="uren"></ul>
     <address>Botermarkt 26, 2311 EN Leiden<br><a href="tel:+31617189739">06 17 18 97 39</a><br><a href="mailto:blossomleiden@gmail.com">blossomleiden@gmail.com</a></address>
     <div class="knop"><a class="k licht" href="https://bookings.zenchef.com/results?rid=382446&amp;pid=1001" target="_blank" rel="noopener">Reserveer een tafel</a><a class="k" style="border:1px solid rgba(255,255,255,.5)" href="https://www.google.com/maps/dir/?api=1&amp;destination=Blossom+by+KP+Botermarkt+26+Leiden" target="_blank" rel="noopener">Plan je route</a></div></div>
-  <svg class="bloem" viewBox="-500 -500 1000 1000" role="img" aria-label="Gedekte tafel aan de gracht"><defs><clipPath id="bl2" ><g id="b2"></g></clipPath></defs><image href="blossom/terrastafel.webp" x="-760" y="-500" width="1505" height="1000" preserveAspectRatio="xMidYMid slice"/></svg>
+  <svg class="bloem" viewBox="-500 -500 1000 1000" role="img" aria-label="Gedekte tafel aan de gracht"><defs><clipPath id="bl2" ><g id="b2"></g></clipPath></defs><image data-h="blossom/terrastafel.webp" x="-760" y="-500" width="1505" height="1000" preserveAspectRatio="xMidYMid slice"/></svg>
 </div>
 <div class="voet"><img src="blossom/logo.webp" width="300" height="276" alt="Blossom by KP" loading="lazy"><a href="https://www.instagram.com/blossombykp/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/blossomleiden" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@blossom.leiden" target="_blank" rel="noopener">TikTok</a><span>Concept, december 2026</span></div>
 </footer>
@@ -334,7 +334,7 @@ const KLEUR=[
  ['Oranje','#F0925F','#FBD8C0','zalm','Gerookte zalm avocado','Op geroosterd desembrood, met mierikdressing, ponzumayo en limoenpickles.'],
  ['Paars','#A878B8','#E6D5EC','hummus','Hummus à la Blossom','Met dukkah, ingemaakte roodlof en roze tahini. Vegan.']];
 const rad=$('#rad');let gekozen=0,hoek=0;
-rad.innerHTML=KLEUR.map((k,i)=>`<g data-i="${i}" transform="rotate(${i*60})"><g class="b" clip-path="url(#blad)"><image href="blossom/${k[3]}.webp" x="-225" y="-500" width="450" height="450" preserveAspectRatio="xMidYMid slice"/></g></g>`).join('');
+rad.innerHTML=KLEUR.map((k,i)=>`<g data-i="${i}" transform="rotate(${i*60})"><g class="b" clip-path="url(#blad)"><image data-h="blossom/${k[3]}.webp" x="-225" y="-500" width="450" height="450" preserveAspectRatio="xMidYMid slice"/></g></g>`).join('');
 $('#stalen').innerHTML=KLEUR.map((k,i)=>`<button style="--c:${k[1]}" data-i="${i}">${k[0]}</button>`).join('');
 function kies(i,feest=true){i=(i+6)%6;let d=((i-gekozen)%6+6)%6;if(d>3)d-=6;hoek-=d*60;gekozen=i;const k=KLEUR[i],rest=W<=900?0:-52;
   rad.style.transform=`rotate(${hoek+rest}deg)`;$('#kleur').style.setProperty('--tint',k[2]);
@@ -371,6 +371,10 @@ reken();$('#min').onclick=()=>{if(n>2){n--;reken()}};$('#plus').onclick=()=>{if(
 /* bloem onderaan */
 const NS='http://www.w3.org/2000/svg';for(let i=0;i<8;i++){const p=document.createElementNS(NS,'path');p.setAttribute('d','M0 0C190-150 215-505 0-495C-215-505-190-150 0 0Z');p.setAttribute('transform',`rotate(${i*45})`);$('#bl2').append(p)}$('#b2').remove();
 $('.kom image').setAttribute('clip-path','url(#bl2)');
+
+/* foto's in de bloemen pas laden als ze in de buurt komen */
+const kijk=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){kijk.unobserve(e.target);e.target.querySelectorAll('[data-h]').forEach(i=>i.setAttribute('href',i.dataset.h))}}),{rootMargin:'1200px'});
+kijk.observe(wiel);kijk.observe($('.kom'));
 
 /* chat */
 const ZEN='https://bookings.zenchef.com/results?rid=382446&pid=1001',msgs=$('#msgs'),chips=$('#chips'),chat=$('#chat'),q=$('#q');
