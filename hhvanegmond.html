@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!--
+  Ontwerp en code: Atelier Gretig, 2026. Dit is een demo, geen vrij te gebruiken sjabloon.
+  Overnemen of namaken, ook gedeeltelijk, mag alleen met schriftelijke toestemming vooraf: info@ateliergretig.nl
+  Logo, foto's en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H.H. van Egmond: infra, sloop, sanering en recycling in Rijnsburg (concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="H.H. van Egmond uit Rijnsburg sloopt, saneert, maakt bouwrijp en recyclet. Concept voor een nieuwe website.">
+<link rel="icon" href="hhvanegmond/logo.webp">
+<link rel="preload" as="font" type="font/woff2" href="hhvanegmond/rubik.woff2" crossorigin>
+<style>
+@font-face{font-family:Rubik;src:url(hhvanegmond/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(hhvanegmond/fira400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(hhvanegmond/fira600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{color-scheme:light;--geel:#fee000;--rood:#c2201e;--grijs:#4a4a4a;--licht:#efefef;--ink:#17191c;--gut:max(4vw,20px);--pad:clamp(72px,9vw,136px);--hd:80px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 "Fira Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,figure{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0}
+h1,h2,h3{font-family:Rubik,Arial,sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,72px)}
+h3{font-size:clamp(22px,2vw,28px);line-height:1.15}
+p{text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.dk :focus-visible{outline-color:var(--geel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 24px;border:0;border-radius:6px;background:var(--rood);color:#fff;font:700 17px/1.2 Rubik,Arial,sans-serif;text-decoration:none;transition:background .2s}
+.btn:hover{background:#811210}
+.btn.z{background:var(--ink)}.btn.z:hover{background:var(--grijs)}
+.btn.g{background:var(--geel);color:var(--ink)}.btn.g:hover{background:#fff}
+.btn[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}.dk .btn[aria-pressed=true]{box-shadow:none}
+.bar{background:#fff;font-size:13px;line-height:1.35;text-align:center;padding:2px 14px;border-bottom:1px solid #ddd}
+.bar button{background:none;border:0;text-decoration:underline;font-weight:600;padding:7px}
+.note{display:none;background:#fff;border:2px dashed var(--grijs);color:var(--ink);font-size:14px;line-height:1.45;padding:8px 13px;max-width:560px;margin-top:16px}
+.notes .note{display:block}
+
+header{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:stretch;height:var(--hd);padding-right:var(--gut)}
+header .lg{background:var(--geel);padding:0 20px 0 var(--gut);display:flex;align-items:center}header .lg img{height:var(--hd);width:auto}
+nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);margin-left:auto;font-weight:600;font-size:17px}
+nav a{text-decoration:none;padding:12px 0;box-shadow:inset 0 0 0 var(--geel);transition:box-shadow .2s}nav a:hover{box-shadow:inset 0 -4px 0 var(--geel)}
+header .btn{align-self:center;min-height:46px;padding:4px 18px;font-size:16px;margin-left:32px;white-space:nowrap}
+#mb{display:none}
+
+.hero{position:relative;height:min(calc(100svh - var(--hd) - 34px),860px);min-height:540px;overflow:hidden;background:var(--grijs)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:62% 38%}
+.hero .t{position:absolute;left:0;bottom:0;background:var(--geel);width:min(56%,860px);padding:clamp(26px,3vw,48px) clamp(24px,3vw,52px) clamp(28px,3vw,48px) var(--gut)}
+h1{font-size:clamp(44px,5.6vw,92px);line-height:.96}
+.hero p{font-size:clamp(18px,1.4vw,21px);line-height:1.45;margin-top:16px;max-width:38ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+/* één terrein: doorsnede */
+.ter{height:460svh;background:var(--licht)}
+.ter .s{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));min-height:520px;overflow:hidden}
+.ter svg{position:absolute;inset:0;width:100%;height:100%}
+.ter svg text{font:600 19px "Fira Sans",Arial,sans-serif}
+.ter .lucht{position:absolute;left:var(--gut);width:44%;bottom:calc(100% - var(--g,58%) + 28px)}
+.ter .lucht p{margin-top:16px;max-width:42ch;font-size:19px}
+.ter .aarde{position:absolute;left:var(--gut);width:42%;top:var(--g,58%);bottom:0;color:#fff;padding-top:22px}
+.ter ol{display:flex;gap:6px}
+.ter ol button{border:0;background:#fff2;color:#fff;font:700 15px/1.2 Rubik,Arial,sans-serif;padding:0 14px;min-height:44px;border-radius:6px}
+.ter ol button:hover{background:#fff4}.ter ol button[aria-current=step]{background:var(--geel);color:var(--ink)}
+.stap{margin-top:18px}.stap h3{font-size:clamp(24px,2.3vw,34px);color:var(--geel)}.stap p.d{margin-top:8px;max-width:52ch;font-size:17px;line-height:1.5}.stap .btn{margin-top:16px;min-height:48px}
+.lab{transition:opacity .3s}
+
+/* diensten */
+.di{padding:var(--pad) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start}
+.di .foto{position:sticky;top:calc(var(--hd) + 24px);aspect-ratio:1/1;max-height:calc(100svh - var(--hd) - 48px);width:100%;overflow:hidden;background:var(--licht)}
+.di .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.di .foto img.o{opacity:1}
+.di ul.a{margin-top:36px;border-top:3px solid var(--ink)}.di ul.a>li{border-bottom:1px solid #0003}
+.di h3 button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;font:inherit;letter-spacing:inherit;padding:19px 0;min-height:64px}
+.di h3 button::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(var(--rood) 0 0) center/20px 4px no-repeat,linear-gradient(var(--rood) 0 0) center/4px 20px no-repeat}
+.di h3 button[aria-expanded=true]::after{background:linear-gradient(var(--rood) 0 0) center/20px 4px no-repeat}
+.di h3 button:hover{color:var(--rood)}
+.di .p{padding:0 0 28px;max-width:58ch}.di .p .btn{margin-top:18px;min-height:48px}.di .p img{display:none}
+
+/* rekenhulp */
+.re{background:var(--geel);padding:var(--pad) var(--gut)}
+.re .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,104px);margin-top:44px}
+.re .kop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,5vw,80px);align-items:end}
+.re legend,.re label.v{font:700 18px Rubik,Arial,sans-serif;display:flex;justify-content:space-between;width:100%;padding:0;margin-bottom:10px}
+.mat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.mat label{position:relative}.mat input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.mat span{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:600}.mat input:checked+span{background:var(--ink);color:#fff}.mat input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+input[type=range]{width:100%;height:36px;margin:0 0 22px;accent-color:var(--rood)}
+.uit{border-top:3px solid var(--ink);padding-top:22px}
+.uit dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px}
+.uit dl div{display:flex;flex-direction:column-reverse}.uit dd{font:900 clamp(34px,4.6vw,72px)/1 Rubik,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.uit dt{font-weight:600;margin-top:6px}
+.vr{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 14px;margin:32px 0 8px;min-height:96px;align-content:start}
+.vr svg{width:100%;display:block}
+.re .kl{font-size:16px;border:2px solid var(--ink);border-radius:6px;padding:12px 16px;max-width:60ch;margin-top:16px}
+
+/* brengen */
+.br{background:var(--grijs);color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.br figure img{width:100%;height:100%;object-fit:cover;min-height:460px}
+.br .t{padding:var(--pad) var(--gut) var(--pad) clamp(28px,4.4vw,80px)}
+.br h2{font-size:clamp(34px,3.6vw,56px)}.br .t>p{margin-top:18px}
+.br ul{margin-top:24px}.br li{padding:12px 0;border-top:1px solid #fff4;font-weight:600;font-size:19px}
+
+/* historie */
+.hi{padding:var(--pad) 0}
+.hi h2{padding:0 var(--gut);max-width:17ch}
+.hi ol{display:flex;margin-top:48px;overflow-x:auto;padding:0 var(--gut) 18px;scroll-snap-type:x proximity;scroll-padding-left:var(--gut)}
+.hi li{flex:1 0 250px;scroll-snap-align:start;border-top:12px solid var(--geel);padding:18px 28px 0 0}.hi li.b{border-color:var(--rood)}
+.hi b{display:block;font:900 clamp(40px,3.8vw,60px)/1 Rubik,Arial,sans-serif;letter-spacing:-.02em}
+.hi p{margin-top:12px;font-size:17px;line-height:1.5}
+
+/* certificaten */
+.ce{background:var(--licht);padding:var(--pad) var(--gut);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,104px)}
+.ce h2{font-size:clamp(34px,3.6vw,56px)}.ce .l p{margin:18px 0 24px;max-width:40ch}
+.ce dl{border-top:3px solid var(--ink)}.ce dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;padding:15px 0;border-bottom:1px solid #0003}.ce dt{font:700 18px/1.35 Rubik,Arial,sans-serif}
+
+/* contact */
+.co{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.co form,.co .ok{padding:var(--pad) clamp(24px,5vw,96px) var(--pad) var(--gut)}
+.co .ad{background:var(--geel);display:flex;flex-direction:column}.co .ad img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.co .ad div{padding:clamp(28px,3.4vw,56px) var(--gut) clamp(40px,4vw,64px) clamp(24px,3.4vw,56px)}
+.co .ad .tel{display:inline-block;font:900 clamp(32px,3.6vw,56px)/1.1 Rubik,Arial,sans-serif;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}.co .ad p{margin-top:16px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px}.ch button{border:0;border-radius:6px;min-height:44px;padding:4px 14px;background:var(--licht);font-weight:600;font-size:16px}.ch button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.ch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.co form>p{margin-top:16px;max-width:52ch}.co .q{font:700 18px Rubik,Arial,sans-serif;margin-top:30px!important}
+.vv{display:grid;grid-template-columns:1fr 1fr;gap:16px}.vv .w{grid-column:1/-1}
+.vv label{font-weight:600;font-size:16px}.vv input,.vv textarea{display:block;width:100%;margin-top:6px;border:2px solid #767676;border-radius:6px;background:#fff;padding:11px 13px;min-height:52px;font-weight:400;font-size:17px}.vv textarea{min-height:120px;resize:vertical}
+form .btn{margin-top:22px}
+.ok h2{outline:0}.ok ul{margin:20px 0}.ok li{padding:8px 0;border-bottom:1px solid #0002}
+
+footer{background:var(--ink);color:#fff;padding:44px var(--gut) 84px;font-size:16px}
+footer .r{display:flex;flex-wrap:wrap;gap:12px 36px}footer .r a{padding:4px 0}
+.maker{margin-top:28px!important;max-width:84ch;font-size:14px;line-height:1.55;color:#ddd}.maker a,.maker b{color:var(--geel)}
+
+/* chat */
+#cb{position:fixed;right:20px;bottom:20px;z-index:30;box-shadow:0 6px 24px #0005}
+#cp{position:fixed;right:20px;bottom:20px;z-index:31;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100svh - 40px));background:#fff;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;box-shadow:0 14px 50px #0006}
+#cp .h{background:var(--geel);display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 18px;font:700 18px Rubik,Arial,sans-serif}#cp .h button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
+#cl{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.45}
+#cl div{background:var(--licht);padding:10px 14px;border-radius:8px;max-width:88%;align-self:flex-start}#cl .i{background:var(--ink);color:#fff;align-self:flex-end}
+#cq{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}#cq button{border:0;background:var(--geel);border-radius:6px;min-height:40px;padding:4px 12px;font-size:15px;font-weight:600}
+#cf{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid #ddd}#cf input{flex:1;min-height:48px;border:2px solid #767676;border-radius:6px;padding:6px 12px;font-size:16px}#cf .btn{min-height:48px;padding:4px 16px;margin:0}
+
+@media(max-width:1120px){nav{display:none;position:absolute;top:var(--hd);left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:6px var(--gut) 18px;font-size:20px;box-shadow:0 20px 30px #0002}nav.o{display:flex}header .btn{margin-left:auto}#mb{display:grid;place-items:center;align-self:center;width:46px;height:46px;border:0;border-radius:6px;background:var(--licht);margin-left:10px}#mb svg{width:22px}}
+@media(max-width:900px){
+ :root{--hd:64px}body{font-size:17px}
+ header{padding-right:14px}header .lg{padding:0 8px 0 10px}header .btn{padding:4px 13px;font-size:15px}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column}.hero img{height:min(50svh,420px);object-position:80% 40%}.hero .t{position:static;width:100%;padding:26px var(--gut) 30px}
+ .ter .s{display:flex;flex-direction:column;background:var(--grijs)}
+ .ter .lucht,.ter .aarde{position:static;width:auto}
+ .ter .lucht{background:var(--licht);padding:20px var(--gut) 0}.ter .lucht p{display:none}.ter h2{font-size:clamp(28px,8.4vw,44px)}
+ .ter svg{position:static;flex:none;height:min(82vw,40svh);background:var(--licht)}.ter .lucht{order:-1}.ter svg text{font-size:32px}
+ .ter .aarde{padding:4px var(--gut) 0;flex:1}.ter ol{overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}.ter ol button{white-space:nowrap}.ter ol li{flex:none}
+ .stap{margin-top:14px}.stap p.d{font-size:16px;line-height:1.42}.stap .btn{margin-top:12px}
+ .di,.re .g,.re .kop,.br,.ce,.co{grid-template-columns:1fr}
+ .di .foto{display:none}.di .p img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:16px}
+ .br figure img{min-height:0;aspect-ratio:3/2}.br .t{padding:52px var(--gut) 60px}
+ .co form,.co .ok{padding-right:var(--gut)}
+}
+@media(max-width:560px){.vv{grid-template-columns:1fr}.ce dl div{grid-template-columns:1fr;gap:2px}.vr{grid-template-columns:repeat(4,1fr)}.uit dl{gap:10px}}
+@media(max-height:759px) and (min-width:901px){.ter .lucht p{font-size:17px;margin-top:10px}.ter h2{font-size:clamp(34px,3.8vw,52px)}.ter .aarde{padding-top:16px}.stap{margin-top:14px}}
+@media(max-height:739px) and (max-width:900px){.ter .s{min-height:0}.ter h2{font-size:26px}.ter .lucht{padding-top:12px}.ter svg{height:34svh}.stap h3{font-size:21px}.stap .btn{min-height:44px;margin-top:10px}.inter #cb{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bar">Concept, niet de officiële website van H.H. van Egmond. Formulier en chat zijn een demo. <button id="tog" type="button" aria-pressed="false">Toon uitleg</button></div>
+<header>
+ <a class="lg" href="#top"><img src="hhvanegmond/logo.webp" alt="H.H. van Egmond bv" width="573" height="212"></a>
+ <nav id="nav"><a href="#terrein">Werkwijze</a><a href="#diensten">Diensten</a><a href="#materiaal">Zand en granulaat</a><a href="#brengen">Puin brengen</a><a href="#historie">Historie</a><a href="#certificaten">Certificaten</a></nav>
+ <a class="btn" href="tel:+31714024241">071 402 42 41</a>
+ <button id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</header>
+<main id="top">
+<section class="hero">
+ <img src="hhvanegmond/sloop.webp" alt="Gele graafmachine van H.H. van Egmond sloopt een pand van vier verdiepingen" width="1280" height="720" fetchpriority="high">
+ <div class="t">
+  <h1>Werk waar je op kunt bouwen</h1>
+  <p>Sloop, bodemsanering, infra en recycling. Van Egmond uit Rijnsburg doet het al sinds 1959, met een vast team en eigen machines.</p>
+  <div class="acts"><a class="btn" href="#contact">Vertel over uw terrein</a><a class="btn z" href="#terrein">Bekijk hoe het gaat</a></div>
+  <p class="note">De eigen gele machine is het beste reclamebord dat Van Egmond heeft. Daarom vult die foto nu het hele scherm, met de eigen slogan in het geel van het logo.</p>
+ </div>
+</section>
+
+<section class="ter dk" id="terrein" aria-label="Werkwijze">
+ <div class="s">
+  <svg id="sc" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Doorsnede van een terrein: een oud pand wordt gesloopt, vervuilde grond gaat eruit, zand en riool gaan erin en er komt een nieuwe straat">
+   <defs>
+    <pattern id="gr" width="16" height="12" patternUnits="userSpaceOnUse"><rect width="16" height="12" fill="#9b9b9b"/><path d="M1 3l5-2 3 3-4 3zM10 8l4-2 2 3-4 2zM11 1l3 1-2 2z" fill="#efefef"/><path d="M3 9l3-1 1 3-3 0z" fill="#4a4a4a"/></pattern>
+    <clipPath id="cg"><rect x="0" y="0" width="1600" height="521"/></clipPath>
+    <clipPath id="pit"><path id="pitc"/></clipPath>
+   </defs>
+   <g id="nieuw" clip-path="url(#cg)"></g>
+   <path id="hoop" fill="url(#gr)" d="M1385 520L1430 470 1462 452 1490 428 1530 436 1562 462 1600 476 1660 520Z"/>
+   <g id="pand"></g>
+   <path fill="#4a4a4a" d="M-800 520H2400V1700H-800Z"/>
+   <path fill="#c2201e" d="M812 520H1096C1112 566 1080 590 1064 628 1050 664 1010 690 962 688 912 690 884 660 862 640 826 612 800 566 812 520Z"/>
+   <path id="gat" fill="#efefef"/>
+   <g clip-path="url(#pit)"><path id="zand" fill="#fee000"/><rect id="gran" y="534" height="32" x="760" width="0" fill="url(#gr)"/><g id="best"></g></g>
+   <g id="buis"><path d="M825 640H1095M880 640V560M1040 640V560" stroke="#17191c" stroke-width="34" fill="none"/><path d="M829 640H1091M880 640V564M1040 640V564" stroke="#fff" stroke-width="25" fill="none"/><path id="kab" stroke="#17191c" stroke-width="3" fill="none"/></g>
+   <g id="labs"></g>
+   <g id="kraan">
+    <g id="romp">
+     <rect x="-122" y="-46" width="250" height="46" rx="23" fill="#17191c"/><g fill="#6c6c6c"><circle cx="-98" cy="-23" r="14"/><circle cx="-54" cy="-19" r="11"/><circle cx="-14" cy="-19" r="11"/><circle cx="26" cy="-19" r="11"/><circle cx="66" cy="-19" r="11"/><circle cx="104" cy="-23" r="14"/></g>
+     <path fill="#4a4a4a" d="M-34-62H50V-44H-34Z"/>
+     <path fill="#fee000" d="M-20-150H118Q152-150 154-120V-62H-20Z"/><path fill="#4a4a4a" d="M-70-78H154V-60Q154-56 148-56H-70ZM40-168H128Q146-166 150-150H40Z"/>
+     <path fill="#c2201e" d="M116-126H150V-116H128L118-104H104Z"/>
+     <path fill="#4a4a4a" d="M-84-70V-128L-62-186Q-60-192-52-192H-6V-70Z"/><path fill="#fff" d="M-74-128L-55-180H-38V-104H-74Z"/><path fill="#fff" d="M-30-180H-14V-104H-30Z"/>
+     <g transform="translate(24,-128) scale(.0)"/><g transform="translate(20,-136) scale(.34)"><use href="#je"/></g>
+    </g>
+    <g id="giek"><path d="M-2-18C60 58 196 86 304 16L306-14C206 26 108 8 22-22Z" fill="#fee000"/><circle r="13" fill="#17191c"/></g>
+    <path id="cil" stroke="#17191c" stroke-width="11" stroke-linecap="round"/><path id="cil2" stroke="#6c6c6c" stroke-width="10" stroke-linecap="round"/>
+    <g id="steel"><path d="M-44 14L-34 26 20 22 230 11V-10L10-20-24-14Z" fill="#fee000"/><circle r="10" fill="#17191c"/><circle cx="228" r="8" fill="#17191c"/></g>
+    <g id="bak"><path fill="#17191c" d="M-16-10H18L36 24 32 66 22 58 14 66 5 60C-28 62-50 42-46 16Z"/></g>
+    <g id="grijp"><path fill="#17191c" d="M-15-12H15V8H34L46 40 22 70 14 64 26 42 12 26H-12L-26 42-14 64-22 70-46 40-34 8H-15Z"/></g>
+   </g>
+   <defs><g id="je"><path fill="#17191c" d="M0 0H22V3H18C36 49 76 65 96 65 121 65 126 49 126 29V3H148V34C148 69 126 85 96 85 51 85 26 39 9 3H0Z"/><path fill="#ec2227" d="M151 3H207V22H171V34H207V53H171V64H207V82H134C146 71 151 59 151 34Z"/></g></defs>
+  </svg>
+  <div class="lucht"><h2>Eén terrein, één partij</h2><p>Sloop maakt ruimte, sanering geeft een schone start en infra legt de basis. Scroll mee en zie wat er boven en onder de grond gebeurt.</p></div>
+  <div class="aarde">
+   <ol id="st"></ol>
+   <div class="stap"><h3 id="sh"></h3><p class="d" id="sd"></p><button class="btn g" type="button" id="sb"></button>
+   <p class="note">De bezoeker ziet het hele werk van oud pand tot nieuwe straat en kiest wat hij nodig heeft. Dat staat straks al ingevuld in de aanvraag. Het puin dat bij de sloop vrijkomt, komt terug als fundering onder de weg: precies het verhaal van Van Egmond.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="di" id="diensten">
+ <div><h2>Alles onder één dak</h2><ul class="a" id="dl"></ul></div>
+ <div class="foto" id="df"></div>
+</section>
+
+<section class="re" id="materiaal">
+ <div class="kop"><h2>Hoeveel zand of granulaat heeft u nodig?</h2><p>U haalt het op in Rijnsburg of wij brengen het. Vul de maten in, dan ziet u meteen hoeveel vrachten het ongeveer zijn.</p></div>
+ <div class="g">
+  <div>
+   <fieldset><legend>Materiaal</legend><div class="mat" id="mat"></div></fieldset>
+   <label class="v" for="m2">Oppervlakte <output id="o1"></output></label><input type="range" id="m2" min="50" max="3000" step="50" value="800">
+   <label class="v" for="cm">Dikte van de laag <output id="o2"></output></label><input type="range" id="cm" min="10" max="60" step="5" value="25">
+  </div>
+  <div class="uit">
+   <dl><div><dt>m³ in het werk</dt><dd id="u1"></dd></div><div><dt>ton</dt><dd id="u2"></dd></div><div><dt id="ut">vrachten</dt><dd id="u3"></dd></div></dl>
+   <div class="vr" id="vr" aria-hidden="true"></div>
+   <div class="acts"><button class="btn" type="button" id="rb">Zet in mijn aanvraag</button></div>
+   <p class="kl"><b>De gewichten in deze rekenhulp zijn een schatting.</b> Nu rekent hij met 1,75 ton per m³ voor zand, 1,9 voor betongranulaat, 1,85 voor hydraulisch granulaat en 30 ton per vracht. In de echte website komen hier de eigen cijfers van Van Egmond.</p>
+  </div>
+ </div>
+</section>
+
+<section class="br dk" id="brengen">
+ <figure><img src="hhvanegmond/breker.webp" alt="De gele puinbreker van Van Egmond tussen het puin in Rijnsburg" width="1280" height="720" loading="lazy"></figure>
+ <div class="t"><h2>Uw puin wordt nieuwe grondstof</h2><p>Bouw- en sloopafval brengt u naar ons terrein in Rijnsburg. We wegen het op de weegbrug, beoordelen het en regelen het afvalstroomnummer. Onze eigen breker maakt er gecertificeerd granulaat van.</p>
+ <ul><li>Steenachtig materiaal</li><li>Zand, grind en grond</li><li>Plantsoenafval</li><li>Asbest</li></ul>
+ <p>Lees vooraf het <a href="https://hhvanegmond.nl/wp-content/uploads/2025/10/Acceptatiereglement-afvalcontainers-en-bewerkingsinrichting-17-juni-2025-def.pdf">acceptatiereglement (pdf)</a>.</p></div>
+</section>
+
+<section class="hi" id="historie">
+ <h2>Begonnen met één tractor en een kar</h2>
+ <ol tabindex="0" aria-label="Historie">
+  <li><b>1959</b><p>Huib van Egmond helpt boeren in de streek met allerlei klussen.</p></li>
+  <li><b>1985</b><p>Jack van Rijn komt erbij. Samen breiden ze uit met bodemsanering en gebiedsinrichting.</p></li>
+  <li><b>1995</b><p>Nieuwe regels voor asbest komen eraan. Het bedrijf richt Asbestzorg Holland op.</p></li>
+  <li class="b"><b>2006</b><p>Een grote brand verwoest het pand en de werkplaats. Opgeven is geen optie.</p></li>
+  <li><b>2011</b><p>Op dezelfde plek gaat een nieuw kantoor met werkplaats open. Jack neemt de leiding over.</p></li>
+ </ol>
+</section>
+
+<section class="ce" id="certificaten">
+ <div class="l"><h2>Voor uw inkoop op orde</h2><p>Welk certificaat hoort bij welk werk? Dat ziet u hier in één oogopslag.</p><a class="btn z" href="https://hhvanegmond.nl/certificaten-downloads/">Certificaten downloaden</a></div>
+ <dl>
+  <div><dt>BRL SVMS-007</dt><dd>Veilig en zorgvuldig slopen</dd></div>
+  <div><dt>BRL SIKB 7000</dt><dd>Bodemsanering, protocol 7005 en 7007</dd></div>
+  <div><dt>BRL 2506</dt><dd>Granulaat uit eigen recycling</dd></div>
+  <div><dt>VCA**</dt><dd>Veiligheid op het werk</dd></div>
+  <div><dt>ISO 9001</dt><dd>Kwaliteit van de organisatie</dd></div>
+ </dl>
+</section>
+
+<section class="co" id="contact">
+ <form id="fo">
+  <h2>Vertel over uw terrein</h2><p>We denken mee vanaf het eerste gesprek, ook over onderzoek en vergunningen.</p>
+  <p class="q" id="ql">Wat heeft u nodig?</p><div class="ch" id="ch" role="group" aria-labelledby="ql"></div>
+  <div class="vv">
+   <label>Naam<input name="naam" required autocomplete="name"></label><label>Bedrijf (mag leeg)<input name="bedrijf" autocomplete="organization"></label>
+   <label>E-mailadres<input type="email" name="mail" required autocomplete="email"></label><label>Telefoon (mag leeg)<input type="tel" name="tel" autocomplete="tel"></label>
+   <label class="w">Waar ligt het terrein?<input name="plaats"></label>
+   <label class="w">Wat moet er gebeuren?<textarea name="uitleg"></textarea></label>
+  </div>
+  <button class="btn">Aanvraag versturen</button>
+ </form>
+ <div class="ok" id="ok" hidden></div>
+ <div class="ad"><img src="hhvanegmond/kantoor.webp" alt="Het kantoor van H.H. van Egmond in Rijnsburg" width="1280" height="720" loading="lazy"><div>
+  <a class="tel" href="tel:+31714024241">071 402 42 41</a>
+  <p><a href="mailto:info@hhvanegmond.nl">info@hhvanegmond.nl</a></p>
+  <p>Rijnsburgerweg 84B<br>2231 AG Rijnsburg</p><p>Naast Royal FloraHolland en de afrit van de A44. <a href="https://www.google.com/maps/search/?api=1&query=Rijnsburgerweg+84B+Rijnsburg">Plan uw route</a></p></div></div>
+</section>
+</main>
+<footer>
+ <div class="r"><span>H.H. van Egmond B.V.</span><span>KvK 28019748</span><a href="https://hhvanegmond.nl/">Naar de huidige website</a></div>
+ <p class="maker" id="maker"><b>Dit ontwerp is gemaakt door Atelier Gretig.</b> Vind je het mooi? Dan maak ik het graag met je af: <a href="mailto:info@ateliergretig.nl">info@ateliergretig.nl</a>. Het ontwerp of de code overnemen of laten namaken, ook gedeeltelijk, mag alleen met mijn schriftelijke toestemming. Wie dat zonder toestemming doet of laat doen, stel ik aansprakelijk voor de schade. Logo, foto’s en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.</p>
+</footer>
+<button class="btn z" id="cb" type="button">Stel uw vraag</button>
+<div id="cp" role="dialog" aria-label="Vraag het Van Egmond" hidden><div class="h">Vraag het Van Egmond<button type="button" id="cx" aria-label="Sluiten">×</button></div><div id="cl" aria-live="polite"></div><div id="cq"></div><form id="cf"><input aria-label="Uw vraag" placeholder="Typ uw vraag"><button class="btn">Vraag</button></form></div>
+
+<script>
+const $=s=>document.querySelector(s),I='hhvanegmond/',NS='http://www.w3.org/2000/svg';
+const kl=(a,b,x)=>Math.min(b,Math.max(a,x)),ss=x=>(x=kl(0,1,x),x*x*(3-2*x)),lp=(a,b,t)=>a+(b-a)*t;
+const rust=matchMedia('(prefers-reduced-motion:reduce)');
+/* aanvraag: alles wat de bezoeker kiest komt hier samen */
+const W=['Sloop','Asbest','Bodemsanering','Bouwrijp maken','Woonrijp maken','Recycling','Zand of granulaat','Boren en zagen','Bedrijfsvloer','Tuin en landschap'],kies=new Set();let mat='';
+function zet(w,aan){(aan??!kies.has(w))?kies.add(w):kies.delete(w);if(w=='Zand of granulaat'&&!kies.has(w))mat='';toon()}
+function toon(){$('#ch').innerHTML=W.map(w=>`<button type="button" data-w="${w}" aria-pressed="${kies.has(w)}">${w=='Zand of granulaat'&&mat?mat:w}</button>`).join('');
+ document.querySelectorAll('.di [data-w]').forEach(b=>{const a=kies.has(b.dataset.w);b.setAttribute('aria-pressed',a);b.textContent=a?'Staat in uw aanvraag':'Zet in mijn aanvraag'});knop()}
+$('#ch').onclick=e=>{const w=e.target.dataset.w;if(w){zet(w);$(`#ch [data-w="${w}"]`).focus()}};
+
+/* de stappen */
+const S=[['Nu','Dit ligt er nu','Een oud pand, met vervuilde grond eronder. Wat komt u tegen en wat mag er? Wij zoeken het uit, met bodemonderzoek, vergunningen en een haalbaarheidsscan.'],
+['Sloop','Het oude pand gaat eraf','We scheiden het materiaal meteen, zodat zo veel mogelijk opnieuw gebruikt wordt. Asbest halen gecertificeerde partners vooraf weg.','Sloop'],
+['Sanering','De vervuilde grond gaat eruit','We graven gericht weg wat vervuild is en voeren het af. Onze mensen werken in cabines met overdruk en filters.','Bodemsanering'],
+['Bouwrijp','Zand en riool gaan erin','Schoon zand, riool, kabels en leidingen. Alles wat straks onder de grond verdwijnt, ligt goed voordat de bouw begint.','Bouwrijp maken'],
+['Woonrijp','De straat komt erop','Het puin van de sloop kan als granulaat terugkomen onder de weg. Daarop komen bestrating, verlichting en groen.','Woonrijp maken']];
+let idx=-1;
+$('#st').innerHTML=S.map((s,i)=>`<li><button type="button" data-i="${i}">${s[0]}</button></li>`).join('');
+function knop(){const w=S[idx]?.[3],b=$('#sb');b.hidden=false;if(!w){b.textContent='Start met de sloop';b.removeAttribute('aria-pressed');return}const a=kies.has(w);b.setAttribute('aria-pressed',a);b.textContent=a?'Staat in uw aanvraag':'Dit heb ik nodig'}
+function stap(i){if(i==idx)return;idx=i;$('#sh').textContent=S[i][1];$('#sd').textContent=S[i][2];document.querySelectorAll('#st button').forEach((b,n)=>{n==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+ const ol=$('#st'),b=ol.children[i];if(ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:b.offsetLeft-20,behavior:rust.matches?'auto':'smooth'});
+ document.querySelectorAll('.lab').forEach(l=>l.style.opacity=+(l.dataset.s==i));knop()}
+
+/* tekening */
+const G=520,el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const bl=[];for(let r=0;r<3;r++)for(let c=3;c>=0;c--){const x=800+c*80,y=280+r*80,g=el('g',{},$('#pand'));el('rect',{x,y,width:80.5,height:80.5,fill:'#8a8a8a'},g);el('rect',{x,y,width:80.5,height:9,fill:'#6c6c6c'},g);
+ if(r==2&&c==1)el('path',{d:`M${x+18} ${y+80}V${y+24}H${x+62}V${y+80}Z`,fill:'#4a4a4a'},g);else{el('rect',{x:x+14,y:y+24,width:52,height:36,fill:'#fff'},g);el('path',{d:`M${x+40} ${y+24}v36`,stroke:'#8a8a8a','stroke-width':5},g);if((r+c)%3==0)el('path',{d:`M${x+14} ${y+24}l24 36h-24z`,fill:'#4a4a4a'},g)}
+ bl.push([g,x+40,y+40])}
+/* nieuwe huizen, bomen, lantaarn */
+const nw=$('#nieuw'),nb=[];const N=(x,d,f)=>{const g=el('g',{},nw);el('path',{d,fill:f||'#4a4a4a'},g);nb.push([g,x]);return g};
+for(const x of[800,968]){const g=N(x,`M${x} 520V404L${x+26} 352H${x+104}L${x+130} 404V520Z`);el('path',{d:`M${x+10} 520V408L${x+32} 363H${x+98}L${x+120} 408V520Z`,fill:'#fff'},g);el('path',{d:`M${x+24} 520V440H${x+62}V520ZM${x+72} 440h34v34h-34ZM${x+46} 380h38v28h-38Z`,fill:'#4a4a4a'},g)}
+{const g=N(1128,'M1125 520V360H1131V520Z','#17191c');el('path',{d:'M1128 362h-34',stroke:'#17191c','stroke-width':6},g);el('path',{d:'M1082 362h26v9h-26z',fill:'#fee000'},g)}
+{const g=N(756,'M753 520V420H759V520Z','#17191c');el('circle',{cx:756,cy:400,r:36,fill:'#8a8a8a'},g);el('circle',{cx:738,cy:424,r:22,fill:'#8a8a8a'},g)}
+for(let i=0;i<13;i++)el('rect',{x:764+i*30,y:520,width:27,height:14,fill:'#17191c'},$('#best'));
+[[2,962,770,'Vervuilde grond eruit','#fff','middle'],[3,962,770,'Schoon zand en riool','#fff','middle'],[4,962,770,'Granulaat onder de weg','#fff','middle'],[1,1600,410,'','#17191c','end'],[0,962,600,'Vervuilde grond','#fff','middle']].forEach(([s,x,y,t,f,a])=>{const e=el('text',{x,y,fill:f,'text-anchor':a,class:'lab','data-s':s},$('#labs'));e.textContent=t});
+
+const K=[[0,1180,330]];bl.forEach((b,i)=>K.push([.1+.8*(i+.5)/12,b[1],b[2]]));K.push([1,1010,450]);
+const nk=9,px=k=>1108-k*36;for(let r=0;r<2;r++)for(let k=0;k<nk;k++)K.push([1.12+.78*(r*nk+k+.5)/(2*nk),px(k),G+95*(r+1)-8]);
+K.push([2,1010,440],[2.2,960,470],[2.32,960,400],[2.62,960,520],[2.72,960,430],[2.85,900,470],[3,1010,440],[3.3,800,500],[3.6,1090,500],[4,1290,430]);
+const X=[[0,1420],[1,1330],[1.12,1300],[3,1300],[3.55,1400],[4,1490]];
+function inter(T,p,n){let i=0;while(i<T.length-2&&p>T[i+1][0])i++;const a=T[i],b=T[i+1],t=ss((p-a[0])/(b[0]-a[0]));return n?[lp(a[1],b[1],t),lp(a[2],b[2],t)]:lp(a[1],b[1],t)}
+function teken(p){
+ const u=(p-.1)/.8*12;bl.forEach(([g,x,y],i)=>{const t=kl(0,1,(u-i-.5)/1.5);g.setAttribute('transform',`translate(${t*24} ${(480-y+20)*t*t}) rotate(${t*50} ${x} ${y})`);g.style.opacity=1-ss((t-.6)/.4)});
+ const h=p<=2?ss((p-.15)/.8):1-.75*ss((p-3.05)/.5);$('#hoop').setAttribute('transform',`translate(0 ${G*(1-h)}) scale(1 ${h})`);
+ const q=(p-1.12)/.78*2*nk,dep=k=>{let d=0;for(let r=0;r<2;r++)d+=95*ss((q-(r*nk+k))/1.4);return d};
+ let d='M1152 518';for(let k=0;k<nk;k++)d+=`L${px(k)+(k==0?18*(1-dep(0)/190):0)} ${G+dep(k)}`;d+='L776 518Z';const leeg=p<1.12;$('#gat').setAttribute('d',leeg?'':d);$('#pitc').setAttribute('d',d);
+ const z=lp(712,640,ss((p-2.05)/.25))-lp(0,74,ss((p-2.66)/.28));$('#zand').setAttribute('d',p>2.02?`M740 ${z}Q960 ${z-(z>568?14:0)} 1200 ${z}V760H740Z`:'');
+ const bz=lp(-260,0,ss((p-2.3)/.34));$('#buis').setAttribute('transform',`translate(0 ${bz})`);$('#buis').style.opacity=ss((p-2.22)/.08);
+ $('#gran').setAttribute('width',420*ss((p-3.05)/.4));[...$('#best').children].forEach((e,i)=>e.style.opacity=+(p>3.4+i*.025));
+ nb.forEach(([g,x],i)=>{const t=ss((p-3.45-i*.07)/.28);g.setAttribute('transform',`translate(0 ${(1-t)*190})`);g.style.opacity=+(t>0)});
+ const ex=inter(X,p);let[tx,ty]=inter(K,p,1);const gr=p<1.02,ax=ex-62,ay=G-112;
+ const wx=tx,wy=ty-(gr?56:62);let dx=wx-ax,dy=wy-ay,D=Math.hypot(dx,dy);const a=302,b=228,m=kl(120,a+b-6,D);dx*=m/D;dy*=m/D;const cx=ax+dx,cy=ay+dy;
+ const th=Math.atan2(dy,dx),al=Math.acos(kl(-1,1,(a*a+m*m-b*b)/(2*a*m))),t1=th+al,bx=ax+a*Math.cos(t1),by=ay+a*Math.sin(t1),t2=Math.atan2(cy-by,cx-bx),dg=180/Math.PI;
+ $('#romp').setAttribute('transform',`translate(${ex} ${G})`);$('#giek').setAttribute('transform',`translate(${ax} ${ay}) rotate(${t1*dg})`);
+ $('#steel').setAttribute('transform',`translate(${bx} ${by}) rotate(${t2*dg})`);
+ const mid=(f,o)=>[ax+a*f*Math.cos(t1)-o*Math.sin(t1),ay+a*f*Math.sin(t1)+o*Math.cos(t1)],m1=mid(.42,14),m2=mid(.5,62),s1=[bx-40*Math.cos(t2)-20*Math.sin(t2),by-40*Math.sin(t2)+20*Math.cos(t2)];
+ $('#cil').setAttribute('d',`M${ax-26} ${ay+34}L${m1}`);$('#cil2').setAttribute('d',`M${m2}L${s1}`);
+ $('#bak').style.display=gr?'none':'';$('#grijp').style.display=gr?'':'none';
+ const zw=gr?0:Math.sin(p*46)*9*(p<2?1:0);$('#bak').setAttribute('transform',`translate(${cx} ${cy}) rotate(${zw})`);$('#grijp').setAttribute('transform',`translate(${cx} ${cy})`);
+ $('#kab').setAttribute('d',p>2.2&&p<2.68?`M880 ${560}L${cx} ${cy+56-bz}L1040 560`:'');
+}
+/* logo op de giek */
+{const g=el('g',{transform:'translate(186 49) rotate(180) scale(.32)'},$('#giek'));el('use',{href:'#je'},g)}
+const ter=$('#terrein'),sv=$('#sc');let doel=0,nu=0,loopt=0;
+function maat(){let laag=0;const m=innerWidth<=900;sv.setAttribute('viewBox',m?'725 100 840 690':`0 ${laag=innerHeight<760?45:0} 1600 900`);if(!m){const r=sv.getBoundingClientRect(),s=Math.max(r.width/1600,r.height/900);ter.style.setProperty('--g',(r.height/2+(G-450-laag)*s)+'px')}lees()}
+function lees(){const r=ter.getBoundingClientRect(),hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hd')),L=r.height-$('.ter .s').offsetHeight;document.body.classList.toggle('inter',r.top<hd+40&&r.bottom>innerHeight*.6);const f=kl(0,1,(hd-r.top)/L)*4.25,i=Math.min(3,Math.floor(f)),q=Math.min(4,i+ss((f-i-.04)/.8));
+ doel=rust.matches?Math.round(q):q;stap(Math.min(4,Math.ceil(q-.06)));if(!loopt){loopt=1;requestAnimationFrame(tik)}}
+function tik(){const v=doel-nu;if(Math.abs(v)<.002||rust.matches){nu=doel;loopt=0}else nu+=v*.14;teken(nu);if(loopt)requestAnimationFrame(tik)}
+function naar(i){const L=ter.offsetHeight-$('.ter .s').offsetHeight;scrollTo({top:ter.offsetTop-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hd'))+L*(i?Math.min(4.2,i-.02):0)/4.25+1,behavior:rust.matches?'auto':'smooth'})}
+$('#st').onclick=e=>{const i=e.target.dataset.i;if(i)naar(+i)};
+$('#sb').onclick=()=>idx?zet(S[idx][3]):naar(1);
+addEventListener('scroll',lees,{passive:true});addEventListener('resize',maat);
+
+/* diensten */
+const Q=[['Infra en wegenbouw','truck','Bouwrijp en woonrijp maken, van de eerste schep tot de laatste steen. Grondwerk, riolering, damwanden, wegen en bestrating voor nieuwbouw, bedrijventerreinen en vakantieparken.','Bouwrijp maken','Graafmachine van Van Egmond laadt een gele kipwagen'],
+['Sloop en asbest','hamer','Van één muur netjes eruit tot een heel pand tegen de grond. Met eigen minigravers, rupskranen en sorteergrijpers. Asbest halen gecertificeerde partners weg.','Sloop','Graafmachine met sloophamer breekt een betonnen vloer'],
+['Bodemsanering','sanering','Van verkennend onderzoek tot een schoon terrein, ook oude tanks. Vaak te combineren met de sloop of het grondwerk, dat scheelt tijd en kosten.','Bodemsanering','Saneringsunit en kipwagen van Van Egmond'],
+['Recycling','puin','Onze mobiele breker verwerkt puin op uw eigen terrein of bij ons in Rijnsburg. Zo wordt afval weer grondstof voor de volgende weg.','Recycling','Twee graafmachines en een breker tussen het puin'],
+['Grond en zand','shovel','Grond over of zand tekort? We brengen vraag en aanbod bij elkaar en regelen keuring, melding en vervoer.','Zand of granulaat','Shovel en graafmachine bij een berg grond'],
+['Boren, vloeren en landschap','park','Boren en zagen in beton, sterke bedrijfsvloeren en de inrichting van parken, pleinen en bedrijfsterreinen.','Tuin en landschap','Vakantiepark met pas aangelegd terrein']];
+$('#df').innerHTML=Q.map((q,i)=>`<img src="${I}${q[1]}.webp" alt="${q[4]}" loading="lazy" class="${i?'':'o'}">`).join('');
+$('#dl').innerHTML=Q.map((q,i)=>`<li><h3><button type="button" aria-expanded="${!i}" aria-controls="p${i}">${q[0]}</button></h3><div class="p" id="p${i}" ${i?'hidden':''}><img src="${I}${q[1]}.webp" alt="${q[4]}" loading="lazy"><p>${q[2]}</p><button type="button" class="btn z" data-w="${q[3]}"></button></div></li>`).join('');
+$('#dl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)return zet(b.dataset.w);const open=b.getAttribute('aria-expanded')=='true';
+ [...$('#dl').children].forEach((li,i)=>{const h=li.querySelector('h3 button'),a=h==b&&!open;h.setAttribute('aria-expanded',a);li.querySelector('.p').hidden=!a;if(h==b)[...$('#df').children].forEach((f,n)=>f.classList.toggle('o',n==i))})};
+
+/* rekenhulp */
+const M=[['Zand',1.75],['Betongranulaat',1.9],['Hydraulisch granulaat',1.85]],nl=n=>n.toLocaleString('nl-NL');
+$('#mat').innerHTML=M.map((m,i)=>`<label><input type="radio" name="m" value="${i}" ${i==1?'checked':''}><span>${m[0]}</span></label>`).join('');
+const TR='<svg viewBox="0 0 84 34"><path fill="#17191c" d="M24 6H82L78 24H24Z"/><path fill="#c2201e" d="M2 24V13L7 5H20V24Z"/><path fill="#fff" d="M5 13l4-5h6v5z"/><path fill="#17191c" d="M1 23H80V27H1Z"/><g fill="#17191c" stroke="#fee000" stroke-width="2"><circle cx="10" cy="28" r="5"/><circle cx="22" cy="28" r="5"/><circle cx="49" cy="28" r="5"/><circle cx="60" cy="28" r="5"/><circle cx="71" cy="28" r="5"/></g></svg>';let R;
+function reken(){const m=M[document.querySelector('[name=m]:checked').value],a=+$('#m2').value,c=+$('#cm').value,v=a*c/100,t=Math.round(v*m[1]),n=Math.ceil(t/30);R=[m[0],t];
+ $('#o1').textContent=nl(a)+' m²';$('#o2').textContent=c+' cm';$('#u1').textContent=nl(Math.round(v));$('#u2').textContent=nl(t);$('#u3').textContent=nl(n);$('#ut').textContent=n==1?'vracht':'vrachten';
+ const mx=innerWidth<=560?16:21;$('#vr').innerHTML=TR.repeat(Math.min(n,mx))+(n>mx?`<b style="align-self:center">+ ${nl(n-mx)}</b>`:'');$('#rb').textContent='Zet in mijn aanvraag'}
+$('#materiaal').addEventListener('input',reken);
+$('#rb').onclick=()=>{mat=`${R[0]}, ± ${nl(R[1])} ton`;zet('Zand of granulaat',true);$('#rb').textContent='Staat in uw aanvraag'};
+
+/* formulier (demo) */
+$('#fo').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),o=$('#ok');o.innerHTML='<h2 tabindex="-1"></h2><p style="margin-top:16px">Dit is een demo, er is niets verstuurd. In de echte website krijgt Van Egmond nu dit bericht:</p><ul></ul><button class="btn z" type="button">Terug naar het formulier</button>';
+ o.querySelector('h2').textContent='Dank u, '+f.get('naam');const rij=[['Nodig',[...kies].map(w=>w=='Zand of granulaat'&&mat?mat:w).join(', ')],['Bedrijf',f.get('bedrijf')],['E-mail',f.get('mail')],['Telefoon',f.get('tel')],['Terrein',f.get('plaats')],['Uitleg',f.get('uitleg')]];
+ rij.filter(r=>r[1]).forEach(r=>{const l=document.createElement('li');l.textContent=r[0]+': '+r[1];o.querySelector('ul').append(l)});e.target.hidden=true;o.hidden=false;o.querySelector('h2').focus();$('#contact').scrollIntoView();o.querySelector('button').onclick=()=>{o.hidden=true;$('#fo').hidden=false}};
+
+/* chat met vaste antwoorden (demo) */
+const A=[[/puin|afval|breng|stort|container|asbest/i,'U kunt steenachtig materiaal, zand, grind, grond, plantsoenafval en asbest brengen op ons terrein in Rijnsburg. We wegen het en regelen het afvalstroomnummer. Bel vooraf even: 071 402 42 41.'],[/zand|granul|grond/i,'U kunt zand en granulaat ophalen in Rijnsburg of laten brengen. Met de rekenhulp op deze pagina ziet u hoeveel u ongeveer nodig heeft.'],[/sloop|slopen/i,'We doen totaalsloop en renovatiesloop, met eigen machines. Laat uw gegevens achter in het formulier, dan denken we mee.'],[/saner|vervuil|tank/i,'We begeleiden het hele traject, van bodemonderzoek tot een schoon terrein. We zijn gecertificeerd volgens BRL SIKB 7000.'],[/certif|vca|iso|brl/i,'We werken met ISO 9001, VCA**, BRL 2506, BRL SIKB 7000 en BRL SVMS-007. De documenten staan bij Certificaten.'],[/waar|adres|route/i,'Rijnsburgerweg 84B in Rijnsburg, naast Royal FloraHolland en de afrit van de A44.'],[/prijs|kost|offerte/i,'Dat hangt af van het werk. Vertel in het formulier wat er moet gebeuren, dan nemen we contact op.']];
+const zeg=(t,i)=>{const d=document.createElement('div');if(i)d.className='i';d.textContent=t;$('#cl').append(d);$('#cl').scrollTop=1e6},vraag=t=>{zeg(t,1);const a=A.find(a=>a[0].test(t));zeg(a?a[1]:'Dat weet ik niet zeker. Bel 071 402 42 41 of mail info@hhvanegmond.nl, dan krijgt u antwoord van een collega.')};
+$('#cq').innerHTML=['Kan ik puin brengen?','Verkoopt u zand?','Waar zit u?'].map(t=>`<button type="button">${t}</button>`).join('');$('#cq').onclick=e=>e.target.matches('button')&&vraag(e.target.textContent);
+$('#cb').onclick=()=>{$('#cp').hidden=false;$('#cb').hidden=true;if(!$('#cl').children.length)zeg('Goedendag. Ik ben de digitale hulp van Van Egmond (demo). Waar kan ik u mee helpen?');$('#cf input').focus()};
+const dicht=()=>{$('#cp').hidden=true;$('#cb').hidden=false;$('#cb').focus()};$('#cx').onclick=dicht;$('#cp').onkeydown=e=>e.key=='Escape'&&dicht();
+$('#cf').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input'),t=i.value.trim();if(t){vraag(t);i.value=''}};
+$('#mb').onclick=()=>$('#mb').setAttribute('aria-expanded',$('#nav').classList.toggle('o'));$('#nav').onclick=()=>{$('#nav').classList.remove('o');$('#mb').setAttribute('aria-expanded',false)};
+$('#tog').onclick=()=>{const a=document.body.classList.toggle('notes');$('#tog').setAttribute('aria-pressed',a);$('#tog').textContent=a?'Verberg uitleg':'Toon uitleg'};
+toon();reken();maat();document.fonts.ready.then(maat);
+</script>
+</body>
+</html>
