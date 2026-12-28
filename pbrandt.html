@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!--
+  Ontwerp en code: Atelier Gretig, 2026. Dit is een demo, geen vrij te gebruiken sjabloon.
+  Overnemen of namaken, ook gedeeltelijk, mag alleen met schriftelijke toestemming vooraf: info@ateliergretig.nl
+  Logo, foto's en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P. Brandt Installatiebedrijf: cv-ketels, onderhoud en storingen (concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Cv-ketel onderhoud plannen, een storing melden of een nieuwe ketel kiezen bij P. Brandt Installatiebedrijf. Concept voor een nieuwe website.">
+<link rel="icon" href="pbrandt/rond.png">
+<link rel="preload" as="font" type="font/woff2" href="pbrandt/archivo.woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(pbrandt/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--blue:#0e7aba;--deep:#0a5f92;--ink:#231f20;--wall:#d5dade;--flame:#ff8a3d;--line:#231f2026;--gut:max(4.4vw,20px);--pad:clamp(76px,9vw,144px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,fieldset{margin:0;padding:0}ol,ul{list-style:none}fieldset{border:0}
+h1,h2{font-weight:760;font-stretch:112%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,76px)}
+h3{font-size:22px;font-weight:700;line-height:1.2}
+p{text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;transition:background .2s,transform .15s}
+.btn:hover{background:var(--deep)}.btn:active{transform:translateY(2px)}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:#dcebf5}
+.bar{background:#fff3c4;color:#4d3d00;font-size:13px;line-height:1.35;text-align:center;padding:3px 14px}
+.bar button{background:none;border:0;text-decoration:underline;font-weight:700;padding:7px}
+.note{display:none;background:#fff3c4;color:#4d3d00;font:500 14px/1.45 Archivo,Arial,sans-serif;letter-spacing:0;padding:8px 13px;max-width:520px;width:fit-content;border-radius:6px;margin:14px 0}
+.notes .note{display:block}
+
+header{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;gap:30px;height:74px;padding-inline:var(--gut)}
+header img{height:46px;width:auto}
+nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:16px}
+nav a{text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--blue)}
+header .btn{min-height:46px;padding:4px 18px;font-size:16px;white-space:nowrap}
+#mb{display:none}
+
+/* het logo in het groot: monteur bij de ketel */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;--h:clamp(600px,calc(100svh - 108px),820px);height:var(--h)}
+.hero .t{position:absolute;left:var(--gut);top:clamp(44px,9svh,96px);width:min(45vw,690px);z-index:2}
+h1{font-size:clamp(42px,min(4.75vw,10svh),84px)}h1 span{white-space:nowrap}
+.hero .t p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;margin-top:22px;max-width:30ch}
+.ket{--w:min(400px,30vw);position:absolute;width:var(--w);left:52vw;top:96px;height:calc(var(--h) - 196px);background:#fff;color:var(--ink);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;z-index:3}
+.ket::before{content:"";position:absolute;left:50%;bottom:calc(100% - 4px);width:74px;height:400px;translate:-50%;background:#fff}
+.ket .merk{font-weight:700;font-stretch:112%;font-size:19px;letter-spacing:-.01em;color:var(--blue);text-align:center;line-height:1}
+.scr{flex:1;background:var(--ink);color:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;overflow:auto}
+.scr h2{font-size:21px;letter-spacing:-.01em;font-stretch:100%;line-height:1.2;font-weight:700}
+.scr p{font-size:16px;line-height:1.45;margin-top:8px}
+.scr .o{margin-top:auto;display:grid;gap:8px;padding-top:12px}
+.scr .o button,.scr .o a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:6px 16px;border:0;border-radius:9px;background:#ffffff1c;color:#fff;font-weight:650;font-size:17px;text-align:left;text-decoration:none;transition:background .15s,color .15s}
+.scr .o button:hover,.scr .o a:hover{background:#fff;color:var(--ink)}
+.scr .o .main{background:var(--blue)}
+.scr .o .b{background:none;min-height:40px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.scr .o.big{flex:1;grid-auto-rows:1fr;padding-top:18px}.scr .o.big button{font-size:21px}
+.scr .o svg{flex:none;width:20px;height:20px}
+.knop{display:flex;align-items:center;justify-content:space-between;height:62px}
+#reset{position:relative;width:62px;height:62px;border:0;border-radius:50%;background:conic-gradient(var(--flame) calc(var(--p,0)*1%),#d5dade 0);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#reset span{width:46px;height:46px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:scale .15s}
+#reset:active span{scale:.92}#reset svg{width:22px}
+.storing #reset::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--flame);animation:puls 1.4s infinite}
+@keyframes puls{to{inset:-18px;opacity:0}}
+.knop p{font-size:14px;line-height:1.3;color:#5b5557}
+.vlam{width:30px;height:40px;color:#c4c9cd;transition:color .4s}.aan .vlam{color:var(--flame)}
+.monteur{position:absolute;z-index:4;pointer-events:none;height:min(calc(var(--h)*.47),calc((48vw - min(400px,30vw) + 14px)*1.2));width:auto;max-width:none;bottom:34px;left:calc(52vw + min(400px,30vw) - 22px);animation:in 1s cubic-bezier(.2,.8,.2,1) both .15s}
+@keyframes in{from{translate:60vw 0}}
+.buis{position:absolute;left:0;bottom:0;width:100%;height:102px;z-index:1}
+.buis i{position:absolute;background:#fff}
+.buis .a{left:-30px;width:calc(52vw + 30px + 74px);height:90px;top:-30px;background:none;border:solid #fff;border-width:0 24px 24px 0;border-radius:0 0 40px 0}
+.buis .b{left:calc(52vw + 150px);width:13px;height:84px;top:0}.buis .c{left:calc(52vw + 182px);width:13px;height:58px;top:0}
+
+section{padding:var(--pad) var(--gut)}
+.lead{font-size:clamp(18px,1.45vw,21px);max-width:56ch;margin-top:20px}
+
+/* plannen */
+.plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px clamp(36px,6vw,100px);align-items:start}
+.plan>.k{grid-column:1/-1}
+.cal .m{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal .m b{font-size:24px;font-weight:700;text-transform:capitalize}
+.cal .m button{width:48px;height:48px;border:0;border-radius:10px;background:#eef1f3;display:grid;place-items:center}
+.cal .m button:hover:enabled{background:var(--wall)}.cal .m button:disabled{opacity:.35;cursor:default}
+.cal svg{width:20px;height:20px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.g small{font-size:14px;text-align:center;color:#5b5557;padding:4px 0}
+.g button{position:relative;aspect-ratio:1/.86;border:0;border-radius:10px;background:#e6f1f8;font-weight:650;font-size:clamp(16px,1.5vw,21px);padding:0;transition:background .15s,color .15s}
+.g button:hover:enabled{background:#bcdcef}
+.g button:disabled{background:none;color:#8b8688;font-weight:400;cursor:default}
+.g button[aria-pressed=true]{background:var(--blue);color:#fff}
+.g button em{position:absolute;right:-4px;top:-6px;font:700 12px/18px Archivo,sans-serif;width:18px;border-radius:9px;background:var(--ink);color:#fff}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pk div{border-top:3px solid var(--wall);padding-top:9px;line-height:1.35}.pk div.ok{border-color:var(--blue)}
+.pk small{display:block;color:#5b5557;font-size:15px}.pk b{font-weight:700}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label,.f fieldset{grid-column:1/-1;font-weight:600;font-size:16px}.f .h{grid-column:auto}
+.f input:not([type=radio]),.f textarea{display:block;width:100%;min-height:52px;margin-top:5px;padding:10px 14px;border:1.5px solid #8b9196;border-radius:10px;background:#fff;font-weight:400;font-size:17px}
+.f textarea{min-height:88px;resize:vertical}
+.f legend{padding:0;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative;grid-column:auto;font-weight:600}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:50px;border:1.5px solid #8b9196;border-radius:10px}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--flame);outline-offset:3px}
+.f .btn,.f .err{grid-column:1/-1}.err{color:#b3261e;font-weight:600;font-size:16px}
+.klaar{background:#e6f1f8;border-radius:16px;padding:clamp(24px,3vw,40px)}.klaar p{margin-top:12px}.klaar .btn{margin-top:22px}
+
+/* contract */
+.con{background:var(--ink);color:#fff}
+.con .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+.sw{display:flex;background:#ffffff1c;border-radius:12px;padding:5px}
+.sw button{border:0;background:none;color:#fff;border-radius:8px;min-height:46px;padding:4px 18px;font-weight:650;font-size:16px}
+.sw button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.con table{width:100%;border-collapse:collapse;margin-top:clamp(36px,4vw,60px);table-layout:fixed}
+.con th,.con td{text-align:left;padding:17px 16px 17px 0;border-bottom:1px solid #ffffff30;font-weight:400;vertical-align:top}
+.con thead th{border-bottom:3px solid #fff;padding-bottom:22px;font-size:clamp(18px,1.6vw,23px);font-weight:700}
+.con .pr{display:block;font-size:clamp(34px,5.4vw,84px);font-weight:760;font-stretch:112%;letter-spacing:-.035em;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
+.con thead small{font-size:16px;font-weight:400}
+.con td.no{color:#b9b3b5}
+.con .act{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:34px}.con .act p{font-size:16px;max-width:62ch;color:#dcd8d9}
+
+/* ketelmuur */
+.muur{background:linear-gradient(#cbd1d6,#dde1e4 62%,#d0d5da);padding-inline:0;overflow:hidden}
+.muur .top{padding-inline:var(--gut)}
+.vr{margin-top:30px}.vr legend{font-weight:700;padding:0;margin-bottom:10px;font-size:20px}
+.vr .r{display:flex;flex-wrap:wrap;gap:8px}
+.vr button{min-height:50px;border:0;border-radius:10px;background:#ffffffb3;padding:6px 20px;font-weight:650}
+.vr button:hover{background:#fff}.vr button[aria-pressed=true]{background:var(--ink);color:#fff}
+#rij{--mm:clamp(.36px,.042vw,.62px);display:flex;align-items:flex-end;gap:clamp(34px,4.4vw,74px);overflow-x:auto;padding:46px var(--gut) 12px;scrollbar-width:thin;scrollbar-color:#8b9196 transparent;scroll-padding-inline:var(--gut);position:relative}
+#rij li{flex:none;position:relative;animation:op .45s both;animation-delay:calc(var(--i)*45ms)}
+@keyframes op{from{opacity:0;translate:0 -16px}}
+#rij button{display:block;border:0;background:none;padding:0;text-align:left}
+#rij img{height:calc(var(--mm)*var(--hh));width:auto;max-width:none;filter:drop-shadow(-14px 12px 12px #434c5a66);transition:translate .25s}
+#rij button:hover img{translate:0 -6px}
+#rij .p{display:block;height:56px;margin-top:-4px;position:relative;z-index:-1;background:linear-gradient(90deg,#fff 9px,transparent 0) 24% 0/9px 100% no-repeat,linear-gradient(90deg,#fff 9px,transparent 0) 42% 0/9px 100% no-repeat,linear-gradient(90deg,#fff 9px,transparent 0) 60% 0/9px 100% no-repeat}
+#rij .p::after{content:"";position:absolute;left:-60vw;width:200vw;bottom:0;height:13px;background:#fff}
+#rij .x{display:block;padding-top:16px;line-height:1.35;min-width:190px}
+#rij .x b{display:block;font-size:19px}#rij .x small{font-size:15px;color:#474143;display:block}
+#rij .x strong{display:block;font-size:26px;font-stretch:112%;margin-top:4px}
+.sc{display:flex;gap:8px;padding:18px var(--gut) 0}.sc button{flex:none;width:52px;height:52px;border:0;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center}.sc svg{width:22px}
+.sc p{align-self:center;margin-left:12px;font-size:16px;max-width:60ch}
+dialog{border:0;border-radius:20px;padding:0;width:min(820px,calc(100vw - 28px));color:var(--ink);max-height:calc(100dvh - 28px)}
+dialog::backdrop{background:#231f20b8}
+dialog .d{display:grid;grid-template-columns:.8fr 1fr}
+dialog .im{background:linear-gradient(#cbd1d6,#dde1e4);display:grid;place-items:center;padding:34px}
+dialog .im img{max-height:380px;width:auto;filter:drop-shadow(-12px 12px 12px #434c5a66)}
+dialog .c{padding:34px}dialog .c h2{font-size:30px}dialog .c .prijs{font-size:34px;font-weight:760;font-stretch:112%;margin-top:8px;line-height:1.15}
+dialog dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:18px 0;font-size:16px}dialog dt{color:#5b5557}dialog dd{font-weight:600}
+dialog .c p{font-size:16px}dialog .btn{margin-top:20px;width:100%}
+dialog .sl{position:absolute;right:12px;top:12px;width:46px;height:46px;border:0;border-radius:50%;background:#eef1f3;font-size:19px}
+
+/* storing */
+.st{background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(36px,6vw,100px);align-items:start}
+.st .tel{display:inline-block;font-size:clamp(32px,4.5vw,68px);font-weight:760;font-stretch:112%;letter-spacing:-.03em;text-decoration:none;line-height:1.1;margin-top:26px;white-space:nowrap;border-bottom:6px solid #ffffff59;transition:border-color .2s}.st .tel:hover{border-color:#fff}
+.st ol{counter-reset:s}.st li{counter-increment:s;display:grid;grid-template-columns:62px 1fr;padding:22px 0;border-bottom:1px solid #ffffff59}
+.st li:first-child{padding-top:4px}.st li::before{content:counter(s);font-size:44px;font-weight:760;font-stretch:112%;line-height:1}
+.st li p{margin-top:4px}
+
+/* warmtepomp, ventilatie */
+.wp{padding:0;background:var(--ink);color:#fff;display:grid;grid-template-columns:1.5fr 1fr}
+.wp img{width:100%;height:100%;min-height:clamp(320px,46vw,720px);object-fit:cover;object-position:62% 50%}
+.wp>div{padding:var(--pad) var(--gut) var(--pad) clamp(28px,4vw,64px);align-self:center}
+.wp h2{font-size:clamp(34px,3.9vw,60px)}.wp .btn{margin-top:28px}
+.wp ul{margin-top:20px}.wp li{padding:9px 0;border-bottom:1px solid #ffffff30}
+.ven{display:grid;grid-template-columns:1fr 1.25fr;gap:40px clamp(36px,6vw,100px);align-items:center}
+.ven img{width:100%;max-width:560px}
+.ven dl{margin-top:32px}.ven dl div{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:22px 0;border-top:2px solid var(--ink)}
+.ven dt{font-size:22px;font-weight:700;line-height:1.25}.ven .pr{font-size:26px;font-weight:760;font-stretch:112%;line-height:1.1}.ven dd:last-child{grid-column:1/-1;max-width:54ch}
+
+.ov{background:#eef1f3;display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(36px,6vw,100px);align-items:center}
+.ov .bus{width:100%;border-radius:18px;aspect-ratio:7/5.6;object-fit:cover}
+.ov .co{display:flex;gap:20px;align-items:center;margin-top:28px}.ov .co img{width:96px;border-radius:10px;flex:none}
+.ov p+p{margin-top:14px}
+footer{background:var(--ink);color:#fff;padding:var(--pad) var(--gut)}
+footer .r{display:flex;flex-wrap:wrap;gap:36px clamp(36px,7vw,120px);align-items:center}
+footer .r img{width:150px;border-radius:50%}footer a{text-underline-offset:4px}footer .big{font-size:clamp(20px,1.9vw,27px);line-height:1.45;font-weight:600}
+footer{padding-bottom:104px}footer>p.maker{margin-top:26px;padding-top:24px;border-top:1px solid #ffffff30;max-width:84ch}.maker b{color:#fff}footer>p{margin-top:60px;font-size:15px;color:#cfc9cb}
+
+#ask{position:fixed;right:18px;bottom:18px;z-index:25;background:var(--ink);box-shadow:0 6px 24px #0005;border:2px solid #ffffff40;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s,background .2s}#ask.v{visibility:visible;opacity:1}
+#chat{position:fixed;right:18px;bottom:18px;z-index:26;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 110px));background:#fff;border-radius:18px;box-shadow:0 14px 60px #0006;display:flex;flex-direction:column;overflow:hidden}
+#chat .hd{background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 12px}#chat .hd img{width:40px;border-radius:50%}#chat .hd b{flex:1;line-height:1.2}#chat .hd small{display:block;font-weight:400}
+#chat .hd button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:19px}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px;font-size:16px;line-height:1.45}
+#log p{background:#eef1f3;border-radius:14px 14px 14px 4px;padding:9px 14px;max-width:88%;align-self:start}#log p.u{background:var(--blue);color:#fff;align-self:end;border-radius:14px 14px 4px 14px}
+#sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}#sug button{border:1.5px solid var(--blue);background:#fff;color:var(--deep);border-radius:9px;min-height:42px;padding:4px 12px;font-size:15px;font-weight:600}
+#cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}#cf input{flex:1;min-height:48px;border:1.5px solid #8b9196;border-radius:10px;padding:6px 12px;font-size:16px}#cf .btn{min-height:48px;padding:4px 16px}
+
+@media(max-width:1180px){.scr .o.big button{font-size:18px}.scr{padding:14px}nav{display:none;position:absolute;top:74px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:4px var(--gut) 18px;font-size:19px;box-shadow:0 20px 30px #0002}nav.o{display:flex}nav a{padding:13px 0}header .btn{margin-left:auto}#mb{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:10px;background:#eef1f3;margin-left:-18px}#mb svg{width:22px}}
+@media(max-width:900px){
+ body{font-size:17px}.plan,.st,.wp,.ven,.ov,dialog .d{grid-template-columns:1fr}
+ .hero{height:auto;padding:34px var(--gut) 176px}
+ .hero .t{position:static;width:auto}h1{font-size:clamp(28px,9.3vw,64px)}h2,.wp h2{font-size:clamp(28px,8.2vw,60px)}.scr h2{font-size:21px}.hero .t p{margin-top:12px}
+ .ket{position:relative;left:auto;top:auto;width:min(100%,430px);height:492px;margin-top:62px;padding:16px;border-radius:20px}
+ .ket::before{height:66px;bottom:calc(100% - 4px);width:46px}.knop p{max-width:11em}
+ .monteur{height:182px;bottom:12px;left:auto;right:calc(var(--gut) - 4px)}
+ .buis{height:180px}.buis .a{width:calc(var(--gut) + 90px);height:96px;top:0;border-width:0 18px 18px 0;border-radius:0 0 30px 0;left:-30px}.buis .b{left:calc(var(--gut) + 92px);width:10px;height:92px}.buis .c{left:calc(var(--gut) + 116px);width:10px;height:68px}
+ .wp>div{padding:44px var(--gut) var(--pad)}
+ dialog .im{padding:20px}dialog .im img{max-height:200px}dialog .c{padding:24px 20px}
+ .con th,.con td{padding-right:10px;font-size:16px}.con thead small{font-size:14px}
+ .con table,.con tbody,.con thead{display:block}.con tr{display:grid;grid-template-columns:1fr 1fr}.con tbody th{grid-column:1/-1;border:0;padding:16px 0 0;color:#cfc9cb}.con tbody td{padding-top:3px}.con thead td{display:none}
+ .g{gap:4px}.g button{aspect-ratio:1}
+}
+@media(max-width:420px){header{gap:12px}header img{height:36px}header .btn{padding:4px 13px;font-size:15px}#mb{margin-left:0}form.f .h{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Concept, niet de officiële website van P. Brandt. Formulier en chat zijn een demo. <button id="tog" type="button" aria-pressed="false">Toon uitleg</button></div>
+<header>
+<a href="#top"><img src="pbrandt/logo.png" width="489" height="149" alt="P. Brandt Installatiebedrijf"></a>
+<nav id="nav" aria-label="Hoofdmenu"><a href="#plannen">Onderhoud plannen</a><a href="#contract">Contract</a><a href="#ketels">Nieuwe ketel</a><a href="#storing">Storing</a><a href="#warmtepomp">Warmtepomp</a><a href="#ventilatie">Ventilatie</a><a href="#over">Over ons</a></nav>
+<a class="btn" href="tel:+31624911241">06 249 112 41</a>
+<button id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</header>
+<main id="top">
+<div class="hero">
+<div class="t"><h1>De <span>cv-ketelspecialist</span> in de Randstad</h1><p>Voor onderhoud, storingen en een nieuwe ketel. Vanuit Valkenburg, bij Leiden.</p>
+<div class="note">Jullie eigen logo in het groot: de monteur bij de ketel. Het scherm op de ketel werkt echt en brengt klanten meteen naar de goede plek.</div></div>
+<div class="ket aan" id="ket"><div class="merk">P. Brandt</div>
+<div class="scr" id="scr" aria-live="polite"></div>
+<div class="knop"><svg class="vlam" viewBox="0 0 30 40" fill="currentColor" aria-hidden="true"><path d="M16 0c2 8 13 13 13 25 0 9-6 15-14 15S1 34 1 26c0-6 4-9 6-14 2 2 3 4 3 6 4-4 7-10 6-18zm-1 36c4 0 7-3 7-7 0-5-4-7-6-11-1 5-8 6-8 11 0 4 3 7 7 7z"/></svg><p id="kt">Reset, 2 seconden<br>ingedrukt houden</p>
+<button id="reset" type="button" aria-label="Resetknop, houd 2 seconden ingedrukt"><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></span></button></div></div>
+<img class="monteur" src="pbrandt/monteur.svg" alt="">
+<div class="buis" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+</div>
+
+<section id="plannen" class="plan">
+<div class="k"><h2>Onderhoudsbeurt plannen</h2><p class="lead">Kies twee dagen die u goed uitkomen. Wij doen ons uiterste best om daar rekening mee te houden.</p>
+<div class="note">Dezelfde vragen als jullie huidige formulier, maar met een kalender. Weekenden staan nu uit. Op welke dagen jullie rijden, vullen we samen in.</div></div>
+<div class="cal"><div class="m"><button type="button" id="mv" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 4l-8 8 8 8"/></svg></button><b id="mn" aria-live="polite"></b><button type="button" id="mx" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<div class="g" id="g"></div><div class="pk" id="pk"></div></div>
+<div><form class="f" id="pf" novalidate>
+<fieldset><legend>Bent u al klant bij ons?</legend><div class="seg"><label><input type="radio" name="klant" value="Ja" checked><span>Ja</span></label><label><input type="radio" name="klant" value="Nee"><span>Nee</span></label></div></fieldset>
+<label>Naam<input name="naam" autocomplete="name" required></label>
+<label class="h">Adres<input name="adres" autocomplete="street-address" required></label><label class="h">Woonplaats<input name="plaats" autocomplete="address-level2" required></label>
+<label class="h">Telefoonnummer<input name="tel" type="tel" autocomplete="tel" required></label><label class="h">E-mailadres<input name="mail" type="email" autocomplete="email" required></label>
+<label>Bijzonderheden (niet verplicht)<textarea name="bij"></textarea></label>
+<p class="err" id="err" role="alert" hidden></p><button class="btn">Onderhoud aanvragen</button></form>
+<div class="klaar" id="ok" tabindex="-1" hidden></div></div>
+</section>
+
+<section id="contract" class="con">
+<div class="top"><div><h2>Onderhoudscontract</h2><p class="lead">Elke twee jaar een onderhoudsbeurt, en onze storingsdienst als er toch iets is.</p></div>
+<div class="sw" role="group" aria-label="Voor welke installatie"><button type="button" aria-pressed="true">Cv-ketel</button><button type="button" aria-pressed="false">Ketel en warmtepomp</button></div></div>
+<div class="note">Let op: op jullie huidige pagina staat in de lijst dat Standaard onderdelen dekt, en in de tabel dat dat niet zo is. Hier staat de tabel. Klopt dat?</div>
+<table><thead><tr><td></td><th scope="col">Standaard<span class="pr" data-p="9,99|19,98">€ 9,99</span><small>per maand</small></th><th scope="col">All-in<span class="pr" data-p="14,99|29,98">€ 14,99</span><small>per maand</small></th></tr></thead>
+<tbody><tr><th scope="row">Onderhoud</th><td>Elke twee jaar</td><td>Elke twee jaar</td></tr><tr><th scope="row">Storingsdienst</th><td>Inbegrepen</td><td>Inbegrepen</td></tr><tr><th scope="row">Arbeidskosten</th><td>Volledig gedekt</td><td>Volledig gedekt</td></tr><tr><th scope="row">Onderdelen</th><td class="no">Niet gedekt</td><td>Volledig gedekt</td></tr></tbody></table>
+<div class="act"><a class="btn" href="https://pbrandtinstallatiebedrijf.nl/cv-ketel-onderhoud/">Contract afsluiten</a><p>All-in is er voor ketels en warmtepompen die wij zelf hebben geplaatst. U sluit het af binnen een maand na de installatie. Betalen gaat per maandelijkse incasso.</p></div>
+</section>
+
+<section id="ketels" class="muur">
+<div class="top"><h2>Welke ketel past bij u?</h2>
+<div class="note">Jullie eigen ketels en prijzen, op ware verhouding naast elkaar. Klik op een ketel voor de gegevens. De indeling per douche of bad is een richtlijn van ons, graag nakijken.</div>
+<fieldset class="vr"><legend>Hoe gebruikt u warm water?</legend><div class="r" id="cw"></div></fieldset></div>
+<ul id="rij" tabindex="0" aria-label="Cv-ketels"></ul>
+<div class="sc"><button type="button" id="sl" aria-label="Vorige ketels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="sr" aria-label="Volgende ketels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 4l8 8-8 8"/></svg></button><p id="cn"></p></div>
+</section>
+<dialog id="dl" aria-labelledby="dn"></dialog>
+
+<section id="storing" class="st">
+<div><h2>Storing aan uw ketel?</h2><p class="lead">Probeer eerst deze drie stappen. Lukt het niet, bel ons dan.</p><a class="tel" href="tel:+31624911241">06 249 112 41</a>
+<p style="margin-top:22px">Liever schrijven? <a href="https://pbrandtinstallatiebedrijf.nl/cv-ketel-storing-melden/">Meld uw storing via het formulier</a>.</p></div>
+<ol><li><div><h3>Zoek het bedieningspaneel</h3><p>Zorg dat u het display van de ketel goed kunt zien.</p></div></li><li><div><h3>Houd reset 2 seconden ingedrukt</h3><p>De ketel start opnieuw op. U hoort hem weer ontsteken.</p></div></li><li><div><h3>Ziet u nog steeds een code?</h3><p>Schrijf de storingscode op, samen met het merk en type van de ketel. Dan kunnen wij u sneller helpen.</p></div></li></ol>
+</section>
+
+<section id="warmtepomp" class="wp"><img src="pbrandt/garage.webp" width="1440" height="720" alt="Een Remeha Elga Ace warmtepomp naast een cv-ketel aan een bakstenen muur" loading="lazy">
+<div><h2>Hybride warmtepomp vanaf € 4.200</h2><p class="lead">De Remeha Elga Ace werkt samen met uw cv-ketel, van welk merk die ook is. De prijs is inclusief installatie.</p><ul><li>Tot 70% minder gasverbruik</li><li>Zeer laag geluidsniveau</li><li>Klein formaat, eenvoudig te plaatsen</li></ul><a class="btn w" href="https://pbrandtinstallatiebedrijf.nl/warmtepomp-installateur-leiden/">Offerte aanvragen</a></div></section>
+
+<section id="ventilatie" class="ven"><img src="pbrandt/mvbox.webp" width="765" height="500" alt="Itho Daalderop CVE-S ECO ventilatiebox" loading="lazy">
+<div><h2>Frisse lucht in huis</h2><dl><div><dt>Nieuwe ventilatiebox met kanaalreiniging</dt><dd class="pr">€ 600</dd><dd>De Itho Daalderop CVE-S ECO heeft een vochtsensor en gaat vanzelf harder werken als u doucht. Met draadloze afstandsbediening.</dd></div><div><dt>Kanaalreiniging</dt><dd class="pr">€ 200</dd><dd>Vuil in het kanaal remt de luchtstroom. Na een reiniging kan de lucht er weer goed door.</dd></div></dl></div></section>
+
+<section id="over" class="ov"><img class="bus" src="pbrandt/bus.webp" width="732" height="607" alt="De bus van P. Brandt Installatiebedrijf voor de werkplaats" loading="lazy">
+<div><h2>Piet Brandt en twintig vakmensen</h2><p class="lead">Na jaren bij grote installatiebedrijven begon Piet Brandt voor zichzelf. Nu werkt hij met een team van 20 vakmensen in de hele Randstad.</p>
+<div class="co"><img src="pbrandt/co.webp" width="302" height="380" alt="CO-vrij: koolmonoxide vrij, veilige installatie" loading="lazy"><p>Wij zijn erkend installateur en voeren het CO-vrij-keurmerk.</p></div>
+<div class="note">Op de foto van de bus staat nog een contract van € 7,50. Een nieuwe foto, het liefst met Piet en het team erbij, zou hier goed staan.</div></div></section>
+</main>
+<footer id="contact"><div class="r"><img src="pbrandt/rond.png" width="256" height="256" alt=""><p class="big">Voorschoterweg 49F<br>2235 SE Valkenburg (ZH)</p><p class="big"><a href="tel:+31624911241">06 249 112 41</a><br><a href="mailto:info@pbrandtinstallatiebedrijf.nl">info@pbrandtinstallatiebedrijf.nl</a></p></div><p>P. Brandt Installatiebedrijf, KvK 83148310. Ook voor <a href="https://pbrandtinstallatiebedrijf.nl/zonnepanelen/">zonnepanelen</a>.</p><p class="maker" id="maker"><b>Dit ontwerp is gemaakt door Atelier Gretig.</b> Vind je het mooi? Dan maak ik het graag met je af: <a href="mailto:info@ateliergretig.nl">info@ateliergretig.nl</a>. Het ontwerp of de code overnemen of laten namaken, ook gedeeltelijk, mag alleen met mijn schriftelijke toestemming. Wie dat zonder toestemming doet of laat doen, stel ik aansprakelijk voor de schade. Logo, foto’s en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.</p></footer>
+
+<button class="btn" id="ask" type="button">Stel een vraag</button>
+<div id="chat" role="dialog" aria-label="Digitale assistent van P. Brandt" hidden><div class="hd"><img src="pbrandt/rond.png" alt=""><b>P. Brandt<small>Digitale assistent (AI), demo</small></b><button id="cx" type="button" aria-label="Sluit chat">✕</button></div><div id="log" aria-live="polite"></div><div id="sug"></div><form id="cf"><input id="ci" aria-label="Typ uw vraag" placeholder="Typ uw vraag" autocomplete="off" maxlength="300"><button class="btn">Stuur</button></form></div>
+
+<script>
+const $=i=>document.getElementById(i),TEL='<a class="main" href="tel:+31624911241">Bel 06 249 112 41</a>';
+/* ---------- ketels: [naam, foto, {CW:[hoogte mm, kW, liter p/m, prijs, afmetingen]}], stand website 28-12-2026 ---------- */
+const K=[
+["Nefit Proline NxT","proline",{4:[580,"22,8","12,5",1650],5:[580,"28,5","15",1850]}],
+["Nefit Trendline 2","trend",{4:[695,"24,5","13,8",1950],5:[695,"29,5","17",2100]}],
+["Nefit TrendLine Plus II","trendplus",{6:[1007,"28,9","23",2800]}],
+["Remeha Calenta Ace","calenta",{4:[690,"25,5","14,5",1800],5:[690,"34,5","20,3",2000],6:[900,"34,5","24",2750]}],
+["Remeha Avanta Ace","avanta",{4:[600,"26,7","13,4",1500],5:[600,"31,2","16,7",1650]}],
+["Remeha Tzerra Ace","tzerra",{3:[550,"24,8","13",1500]}],
+["Remeha Tzerra Ace Matic","matic",{4:[700,"24,7","13,4",1550],5:[700,"31","16,7",1650]}],
+["Vaillant ecoTEC classic","classic",{3:[720,"21,2","11",1450],4:[720,"27,2","13,4",1475],5:[720,"32,1","15,8",1575]}],
+["Vaillant ecoTEC plus","plus",{3:[720,"20,3","12,2",1600],4:[720,"25","15,1",1700],5:[720,"30","17,6",1800],6:[720,"30","23,3",2500]}],
+["Intergas HRE","hre",{3:[590,"18","10",1450],4:[650,"22,8","12,5",1500],5:[650,"26,3","15",1650]}],
+["Intergas Xtreme","xtreme",{4:[766,"19","12,5",1800],5:[826,"32,1","17",1900]}]];
+const CW=[[3,"Alleen een douche"],[4,"Douche en een bad"],[5,"Regendouche of groot bad"],[6,"Meerdere badkamers"]],eu=n=>"€ "+n.toLocaleString("nl-NL");
+$("cw").innerHTML=CW.map(([c,t])=>`<button type="button" data-c="${c}">${t}</button>`).join("");
+const pijl=()=>{$("sl").hidden=$("sr").hidden=$("rij").scrollWidth<=innerWidth+4};addEventListener("resize",pijl);
+function muur(c){const l=K.filter(k=>k[2][c]).sort((a,b)=>a[2][c][3]-b[2][c][3]);
+ $("cw").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==c));
+ $("rij").innerHTML=l.map((k,i)=>{const d=k[2][c];return `<li style="--i:${i}"><button type="button" data-k="${K.indexOf(k)}" data-c="${c}"><img src="pbrandt/${k[1]}.webp" alt="" style="--hh:${d[0]}"><span class="p"></span><span class="x"><b>${k[0]}</b><small>CW${c}, ${d[2]} liter per minuut</small><strong>vanaf ${eu(d[3])}</strong></span></button></li>`}).join("");
+ $("rij").scrollLeft=0;$("cn").textContent=`${l.length} ketels in klasse CW${c}. Prijzen zijn inclusief installatie.`;pijl()}
+$("cw").onclick=e=>{const b=e.target.closest("button");if(b)muur(b.dataset.c)};muur(4);
+$("sl").onclick=()=>$("rij").scrollBy({left:-innerWidth*.6,behavior:"smooth"});$("sr").onclick=()=>$("rij").scrollBy({left:innerWidth*.6,behavior:"smooth"});
+$("rij").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=K[b.dataset.k],c=b.dataset.c,d=k[2][c];
+ $("dl").innerHTML=`<div class="d"><div class="im"><img src="pbrandt/${k[1]}.webp" alt="${k[0]}"></div><div class="c"><h2 id="dn">${k[0]} CW${c}</h2><p class="prijs">vanaf ${eu(d[3])}</p><p>inclusief installatie</p><dl><dt>Vermogen</dt><dd>${d[1]} kW</dd><dt>Warm water</dt><dd>${d[2]} liter per minuut</dd><dt>Hoogte</dt><dd>${d[0]/10} cm</dd></dl><p>Met nieuwe gaskraan, vulkraan, overstortventiel, expansievat en inlaatcombinatie. Al het leidingwerk binnen een meter rond de ketel wordt vernieuwd.</p><a class="btn" href="https://pbrandtinstallatiebedrijf.nl/offerte-aanvragen/">Offerte aanvragen</a></div></div><button class="sl" type="button" aria-label="Sluiten">✕</button>`;$("dl").showModal()};
+$("dl").onclick=e=>{if(e.target==$("dl")||e.target.closest(".sl"))$("dl").close()};
+
+/* ---------- scherm op de ketel ---------- */
+const ar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>',rij=(g,t)=>`<button type="button" data-g="${g}">${t}${ar}</button>`,terug='<button type="button" class="b" data-g="start">Terug</button>';
+const S={start:()=>`<h2>Waarmee kunnen we u helpen?</h2><div class="o big">${rij("plan","Onderhoud plannen")}${rij("storing","Storing melden")}${rij("ketel","Nieuwe cv-ketel")}</div>`,
+storing:()=>`<h2>Start uw ketel opnieuw op</h2><p>Houd op uw eigen ketel de resetknop 2 seconden ingedrukt. Probeer het hier maar eens.</p><div class="o">${TEL}${terug}</div>`,
+klaar:()=>`<h2>De ketel start weer</h2><p>Bij uw eigen ketel hoort u hem nu ontsteken. Ziet u nog een storingscode? Schrijf die op en bel ons.</p><div class="o">${TEL}${terug}</div>`,
+ketel:()=>`<h2>Hoe gebruikt u warm water?</h2><div class="o">${CW.map(([c,t])=>rij("cw"+c,t)).join("")}${terug}</div>`};
+let scherm;function toon(s,f){scherm=s;$("scr").innerHTML=S[s]();$("ket").classList.toggle("storing",s=="storing");$("ket").classList.toggle("aan",s!="storing");if(f){const b=$("scr").querySelector("button,a");b&&b.focus({preventScroll:true})}}
+$("scr").onclick=e=>{const g=e.target.closest("[data-g]")?.dataset.g;if(!g)return;if(g=="plan")$("plannen").scrollIntoView();else if(/^cw/.test(g)){muur(g.slice(2));$("ketels").scrollIntoView()}else toon(g,1)};
+toon("start");
+let t0,raf;const R=$("reset"),stop=()=>{cancelAnimationFrame(raf);t0=0;R.style.setProperty("--p",0)},houd=()=>{if(t0)return;if(scherm!="storing")toon("storing");t0=performance.now();const s=()=>{const p=Math.min(100,(performance.now()-t0)/20);R.style.setProperty("--p",p);if(p<100)raf=requestAnimationFrame(s);else{stop();t0=1;toon("klaar")}};s()};
+R.onpointerdown=houd;R.onpointerup=R.onpointerleave=R.onpointercancel=stop;R.oncontextmenu=e=>e.preventDefault();
+R.onkeydown=e=>{if((e.key==" "||e.key=="Enter")){e.preventDefault();if(!e.repeat)houd()}};R.onkeyup=R.onblur=stop;
+
+/* ---------- kalender ---------- */
+const nu=new Date();nu.setHours(0,0,0,0);let m=new Date(nu.getFullYear(),nu.getMonth(),1),keus=[];
+const lang=d=>d.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});
+if([...Array(32).keys()].filter(i=>{const d=new Date(nu);d.setDate(d.getDate()+i+1);return d.getMonth()==m.getMonth()&&d.getDay()%6}).length<5)m.setMonth(m.getMonth()+1);
+function kal(){$("mn").textContent=m.toLocaleDateString("nl-NL",{month:"long",year:"numeric"});$("mv").disabled=m<=nu;
+ let h=["ma","di","wo","do","vr","za","zo"].map(d=>`<small>${d}</small>`).join("")+"<i></i>".repeat((m.getDay()+6)%7);
+ const n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+ for(let i=1;i<=n;i++){const d=new Date(m.getFullYear(),m.getMonth(),i),k=keus.indexOf(+d);h+=`<button type="button" data-d="${+d}" aria-label="${lang(d)}${k>=0?", voorkeur "+(k+1):""}" aria-pressed="${k>=0}"${d<=nu||d.getDay()%6==0?" disabled":""}>${i}${k>=0?`<em>${k+1}</em>`:""}</button>`}
+ $("g").innerHTML=h;$("pk").innerHTML=[0,1].map(i=>`<div class="${keus[i]?"ok":""}"><small>${i?"Tweede":"Eerste"} voorkeur</small><b>${keus[i]?lang(new Date(keus[i])):"Kies een dag"}</b></div>`).join("")}
+$("g").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=+b.dataset.d,i=keus.indexOf(d);if(i>=0)keus.splice(i,1);else{if(keus.length>1)keus.pop();keus.push(d)}$("err").hidden=true;kal();$("g").querySelector(`[data-d="${d}"]`).focus({preventScroll:true})};
+$("mv").onclick=()=>{m.setMonth(m.getMonth()-1);kal()};$("mx").onclick=()=>{m.setMonth(m.getMonth()+1);kal()};kal();
+$("pf").onsubmit=e=>{e.preventDefault();const f=e.target,mis=[...f.elements].find(x=>x.willValidate&&!x.checkValidity()),er=$("err");
+ if(keus.length<2||mis){er.textContent=keus.length<2?"Kies nog "+(keus.length?"een tweede dag":"twee dagen")+" in de kalender.":mis.type=="email"&&mis.value?"Dit e-mailadres klopt niet. Controleer het nog even.":"Vul nog in: "+mis.closest("label").firstChild.textContent.toLowerCase()+".";er.hidden=false;if(keus.length>1)mis.focus();return}
+ const o=$("ok");o.innerHTML='<h3>Uw aanvraag is klaar</h3><p></p><p>Dit is een demo, er is niets verstuurd. Op de echte website krijgt P. Brandt nu een bericht en neemt contact met u op.</p><button class="btn" type="button">Opnieuw invullen</button>';
+ o.querySelector("p").textContent=`${f.naam.value}, uw voorkeur is ${lang(new Date(keus[0]))} of ${lang(new Date(keus[1]))}.`;o.querySelector("button").onclick=()=>{o.hidden=true;f.hidden=false};f.hidden=true;o.hidden=false;o.focus()};
+
+document.querySelectorAll(".sw button").forEach((b,i,a)=>b.onclick=()=>{a.forEach(x=>x.setAttribute("aria-pressed",x==b));document.querySelectorAll("[data-p]").forEach(p=>p.textContent="€ "+p.dataset.p.split("|")[i])});
+$("mb").onclick=()=>$("mb").setAttribute("aria-expanded",$("nav").classList.toggle("o"));$("nav").onclick=()=>{$("nav").classList.remove("o");$("mb").setAttribute("aria-expanded",false)};
+$("tog").onclick=()=>{const o=document.body.classList.toggle("notes");$("tog").textContent=o?"Verberg uitleg":"Toon uitleg";$("tog").setAttribute("aria-pressed",o)};
+
+/* ---------- assistent met vaste antwoorden ---------- */
+const QA=[[/gaslucht|ruik.*gas|koolmonoxide|\bco\b/i,"Ruikt u gas of vermoedt u koolmonoxide? Ga naar buiten en bel 112 of het Nationaal Storingsnummer Gas en Stroom: 0800 9009."],[/storing|kapot|doet het niet|koud|code|reset|geen warm/i,"Vervelend. Houd de resetknop op de ketel 2 seconden ingedrukt. Blijft er een storingscode staan? Schrijf die op en bel 06 249 112 41."],[/contract|abonnement|all-in|maand/i,"Een onderhoudscontract kost € 9,99 per maand (Standaard) of € 14,99 (All-in, ook onderdelen). Met warmtepomp erbij is dat € 19,98 of € 29,98."],[/onderhoud|beurt|plannen|afspraak/i,"Een onderhoudsbeurt plant u bovenaan deze pagina. Kies twee dagen in de kalender en vul uw gegevens in."],[/warmtepomp|elga|hybride/i,"De Remeha Elga Ace is er vanaf € 4.200, inclusief installatie. Hij werkt met elk merk cv-ketel."],[/ventilatie|mv|kanaal|itho/i,"Een nieuwe ventilatiebox met kanaalreiniging kost € 600. Alleen kanaalreiniging kost € 200."],[/ketel|vaillant|remeha|nefit|intergas|prijs|kost/i,"Nieuwe ketels zijn er vanaf € 1.450, inclusief installatie. Heeft u een douche en een bad, kijk dan bij klasse CW4. Die begint bij € 1.475."],[/waar|adres|gebied|randstad|leiden/i,"We zitten aan de Voorschoterweg 49F in Valkenburg en werken in de hele Randstad."],[/zon/i,"Voor zonnepanelen maken we een vrijblijvende offerte. Bel 06 249 112 41 of mail info@pbrandtinstallatiebedrijf.nl."]];
+const say=(t,u)=>{const p=document.createElement("p");p.textContent=t;if(u)p.className="u";$("log").append(p);$("log").scrollTop=1e6},vraag=t=>{say(t,1);const a=QA.find(a=>a[0].test(t));setTimeout(()=>say(a?a[1]:"Dat weet ik in deze demo nog niet. De echte assistent leert de antwoorden van P. Brandt zelf. Bellen kan ook: 06 249 112 41."),350)};
+$("ask").onclick=()=>{$("chat").hidden=false;$("ask").hidden=true;if(!$("log").children.length){say("Goedendag! Ik ben de digitale assistent van P. Brandt. Waarmee kan ik u helpen?");$("sug").innerHTML=["Mijn ketel doet het niet","Wat kost een contract?","Welke ketel past bij mij?"].map(s=>`<button type="button">${s}</button>`).join("")}$("ci").focus()};
+const av=()=>$("ask").classList.toggle("v",scrollY>420);addEventListener("scroll",av,{passive:true});av();
+$("cx").onclick=()=>{$("chat").hidden=true;$("ask").hidden=false;$("ask").focus()};$("sug").onclick=e=>{const b=e.target.closest("button");if(b){vraag(b.textContent);b.remove()}};
+$("cf").onsubmit=e=>{e.preventDefault();const v=$("ci").value.trim();if(v){vraag(v);$("ci").value=""}};
+addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("chat").hidden)$("cx").click()});
+</script>
+</body>
+</html>
