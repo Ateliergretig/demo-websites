@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!--
+  Ontwerp en code: Atelier Gretig, 2026. Dit is een demo, geen vrij te gebruiken sjabloon.
+  Overnemen of namaken, ook gedeeltelijk, mag alleen met schriftelijke toestemming vooraf: info@ateliergretig.nl
+  Logo, foto's en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KJ Aannemers: verbouw en renovatie in Amsterdam (concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="KJ Aannemers verbouwt en renoveert monumenten, woningen, kantoren en winkels in en om Amsterdam. Concept voor een nieuwe website.">
+<link rel="icon" href="kjaannemers/logo.svg">
+<link rel="preload" as="font" type="font/woff2" href="kjaannemers/encodesans.woff2" crossorigin>
+<style>
+@font-face{font-family:"Encode Sans";src:url(kjaannemers/encodesans.woff2) format("woff2");font-weight:100 900;font-stretch:75% 125%;font-display:swap}
+:root{color-scheme:light;--oker:#d39e10;--ink:#241c09;--bruin:#5a481b;--grijs:#e9e9e7;--line:#241c0930;--gut:max(4.2vw,20px);--pad:clamp(72px,9vw,140px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 "Encode Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0}
+h1,h2{font-weight:800;font-stretch:75%;line-height:.98;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(40px,5.4vw,84px)}
+h3{font-size:22px;font-weight:700;font-stretch:88%;line-height:1.2}
+p{text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%;height:auto}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.dk :focus-visible{outline-color:var(--oker)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 24px;border:2px solid var(--ink);border-radius:0;background:var(--ink);color:#fff;font-weight:700;font-stretch:88%;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.l{background:none;color:var(--ink)}.btn.l:hover,.btn.l[aria-pressed=true]{background:#fff}
+.bar{background:#fff;color:var(--ink);font-size:13px;line-height:1.35;text-align:center;padding:2px 14px;border-bottom:1px solid var(--line)}
+.bar button{background:none;border:0;text-decoration:underline;font-weight:700;padding:7px}
+.note{display:none;background:#fff;border:2px dashed var(--bruin);color:var(--ink);font-size:14px;line-height:1.45;padding:8px 13px;max-width:560px;width:fit-content;margin:14px 0}
+.notes .note{display:block}
+
+header{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;gap:28px;height:76px;padding-inline:var(--gut)}
+header .lg{display:block;line-height:0}header .lg img{height:60px;width:auto}
+nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-stretch:88%;font-size:17px}
+nav a{text-decoration:none;padding:12px 0;border-bottom:3px solid transparent}nav a:hover{border-color:var(--oker)}
+header .btn{min-height:46px;padding:4px 18px;font-size:16px;white-space:nowrap}
+#mb{display:none}
+
+/* opening: doorsnede van een grachtenpand */
+.hero{background:var(--oker);display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);column-gap:3vw;padding-left:var(--gut);overflow:hidden}
+.hero .t{padding:clamp(34px,6svh,72px) 0 40px;display:flex;flex-direction:column}
+h1{font-size:clamp(52px,min(5.7vw,10.4svh),104px)}
+.hero .in{font-weight:500;font-size:clamp(17px,1.35vw,21px);line-height:1.5;margin-top:20px;max-width:36ch}
+.det{margin-top:auto;padding-top:28px}
+.det .k{border-top:3px solid var(--ink);padding-top:16px;min-height:218px}
+.det h2{font-size:clamp(28px,2.6vw,40px)}
+.det .d{margin-top:8px;max-width:44ch}.det .p{margin-top:6px;font-weight:700;font-stretch:88%}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.huis{align-self:end;line-height:0}.huis svg{width:100%;height:auto;max-height:calc(100svh - 112px);min-height:520px;display:block}
+.kamer{cursor:pointer;outline:none}
+.kamer .c{opacity:0;transition:opacity .35s}.kamer:hover .c{opacity:.55}.kamer[aria-pressed=true] .c{opacity:1}
+.kamer .r{fill:none;stroke:var(--ink);stroke-width:3}.kamer[aria-pressed=true] .r{stroke:#fff;stroke-width:6}
+.kamer:focus-visible .r{stroke:#fff;stroke-width:6;stroke-dasharray:14 7}
+.kamer .v{display:none}.kamer.op .v{display:block}
+#g-gevel .muur{fill:var(--ink);transition:fill .25s}#g-gevel:hover .muur,#g-gevel[aria-pressed=true] .muur,#g-gevel:focus-visible .muur{fill:#fff}
+#steiger{opacity:0;transition:opacity .35s}.gv #steiger{opacity:1}
+.lagen{display:none}
+
+.sec{padding:var(--pad) var(--gut)}
+.kop{display:grid;grid-template-columns:1.15fr 1fr;gap:24px 6vw;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.kop p{max-width:52ch}
+
+/* sloop, bouw, klaar */
+.wip{position:relative;aspect-ratio:1280/760;max-height:82svh;width:100%;overflow:hidden;background:var(--ink);touch-action:pan-y;cursor:ew-resize}
+.wip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.wip i{position:absolute;top:0;bottom:0;width:4px;background:var(--oker);translate:-2px;pointer-events:none}
+.wip i::after{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;translate:-50% -50%;background:var(--oker) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241c09' stroke-width='2.4'%3E%3Cpath d='M8 6l-6 6 6 6M16 6l6 6-6 6'/%3E%3C/svg%3E") center/28px no-repeat}
+.fase{display:grid;grid-template-columns:repeat(3,1fr);border-top:0}
+.fase button{border:0;background:none;text-align:left;padding:20px 24px 0 0;border-top:6px solid var(--grijs);transition:border-color .25s}
+.fase button b{display:block;font-size:clamp(20px,2vw,30px);font-weight:800;font-stretch:75%;line-height:1.1}
+.fase button span{display:block;margin-top:6px;max-width:34ch;font-size:17px;line-height:1.5}
+.fase button[aria-pressed=true]{border-color:var(--oker)}
+
+/* monumenten */
+.mon{background:var(--ink);color:#fff;display:grid;grid-template-columns:1.2fr 1fr}
+.mon figure{margin:0;position:relative;min-height:560px}.mon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.mon .t{padding:var(--pad) var(--gut) var(--pad) 5vw;align-self:center}.mon h2{color:var(--oker)}
+.mon p{margin-top:22px;max-width:48ch}.mon ul{margin-top:28px;border-top:1px solid #ffffff3d}.mon li{border-bottom:1px solid #ffffff3d;padding:13px 0}
+.mon .btn{margin-top:30px;background:var(--oker);color:var(--ink);border-color:var(--oker)}.mon .btn:hover{background:#fff;border-color:#fff}
+
+/* projecten */
+.fil{display:flex;flex-wrap:wrap;gap:8px}.fil button{min-height:46px;padding:4px 18px;border:2px solid var(--ink);background:#fff;font-weight:600;font-stretch:88%}.fil button[aria-pressed=true]{background:var(--oker)}
+.pro{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:start}
+.pro li{border-top:2px solid var(--ink)}.pro li:last-child{border-bottom:2px solid var(--ink)}
+.pro li button{width:100%;border:0;background:none;text-align:left;padding:15px 12px 15px 0;display:grid;grid-template-columns:1.15fr 1fr;gap:4px 20px;align-items:baseline;transition:padding .2s,background .2s}
+.pro li b{font-size:clamp(24px,2.35vw,36px);font-weight:800;font-stretch:75%;line-height:1.05}
+.pro li button:hover,.pro li button[aria-pressed=true]{background:var(--oker);padding-left:16px}
+.pro figure{margin:0;position:sticky;top:100px}.pro figure img{width:100%;aspect-ratio:4/5;max-height:calc(100svh - 190px);object-fit:cover;background:var(--grijs)}
+.pro figcaption{margin-top:10px;font-size:16px}
+.meer{margin-top:34px;max-width:90ch;font-size:16px}
+
+/* werkwijze */
+.wk{background:var(--grijs)}
+.wk .g{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;align-items:start}
+.wk ol{counter-reset:s}.wk ol li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;padding:22px 0;border-top:2px solid var(--ink)}
+.wk ol li::before{content:counter(s);font-weight:800;font-stretch:75%;font-size:44px;line-height:.9}
+.wk ol p{margin-top:5px}
+.gar{margin-top:36px;padding:24px;background:#fff}.gar p{margin-top:6px}
+
+/* aanvraag */
+.of{display:grid;grid-template-columns:1fr 1.25fr;gap:6vw}
+.of .bel{display:block;font-size:clamp(34px,3.6vw,56px);font-weight:800;font-stretch:75%;line-height:1.1;margin-top:26px;text-decoration-thickness:4px;text-underline-offset:8px;text-decoration-color:var(--oker)}
+form{display:grid;gap:26px}legend,label.f{font-weight:700;font-stretch:88%;margin-bottom:8px;display:block;padding:0}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{position:relative;cursor:pointer}.ch input{position:absolute;opacity:0;inset:0}
+.ch span{display:block;min-height:46px;padding:9px 16px;border:2px solid var(--ink);line-height:24px;font-stretch:88%;font-weight:600}
+.ch input:checked+span{background:var(--oker)}.ch input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+form input[type=text],form input[type=email],form input[type=tel],textarea{width:100%;min-height:54px;padding:10px 14px;border:2px solid var(--ink);border-radius:0;background:#fff}
+textarea{min-height:110px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .btn{justify-self:start}.err{color:#a01708;font-weight:600}
+#ok{background:var(--oker);padding:32px;align-self:start}#ok p{margin-top:12px}#ok .btn{margin-top:20px}
+
+footer{background:var(--ink);color:#fff;padding:var(--pad) var(--gut) 110px}
+footer .r{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:40px 5vw;align-items:start}
+footer .r img{width:132px}footer h3{color:var(--oker);margin-bottom:8px}footer a{text-underline-offset:4px}
+.maker{margin-top:54px;padding-top:24px;border-top:1px solid #ffffff3d;font-size:15px;color:#d9d3c4;max-width:88ch}.maker b{color:#fff}
+
+#ask{position:fixed;right:18px;bottom:18px;z-index:25;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s,background .2s;border-color:#fff;box-shadow:0 4px 20px #0004}#ask.v{visibility:visible;opacity:1}#ask:hover{border-color:var(--ink)}
+#chat{position:fixed;right:18px;bottom:18px;z-index:26;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 110px));background:#fff;border:2px solid var(--ink);box-shadow:0 14px 60px #0006;display:flex;flex-direction:column}
+#chat .hd{background:var(--oker);display:flex;align-items:center;gap:12px;padding:10px 12px}#chat .hd img{width:42px}#chat .hd b{flex:1;line-height:1.2}#chat .hd small{display:block;font-weight:400}
+#chat .hd button{width:44px;height:44px;border:0;background:none;font-size:19px}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px;font-size:16px;line-height:1.45}
+#log p{background:var(--grijs);padding:9px 14px;max-width:88%;align-self:start}#log p.u{background:var(--ink);color:#fff;align-self:end}
+#sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}#sug button{border:2px solid var(--ink);background:#fff;min-height:42px;padding:4px 12px;font-size:15px;font-weight:600;font-stretch:88%}
+#cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}#cf input{flex:1;min-height:48px;border:2px solid var(--ink);padding:6px 12px;font-size:16px}#cf .btn{min-height:48px;padding:4px 16px}
+
+@media(max-width:1120px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:4px var(--gut) 18px;font-size:20px;box-shadow:0 20px 30px #0002}nav.o{display:flex}header .btn{margin-left:auto}#mb{display:grid;place-items:center;width:46px;height:46px;border:0;background:var(--grijs);margin-left:-16px}#mb svg{width:22px}}
+@media(max-width:900px){
+ body{font-size:17px}
+ .hero{display:flex;flex-direction:column;padding:30px 0 34px}.hero .t{display:contents}
+ .hero h1,.hero .in,.det,.lagen{margin-inline:var(--gut)}h1{font-size:clamp(46px,14.5vw,96px)}.hero .in{margin-top:14px}
+ .huis{order:1;align-self:auto;margin-top:18px}.huis svg{min-height:0;max-height:none}
+ .lagen{order:2;display:flex;gap:8px;overflow-x:auto;padding:16px var(--gut) 4px;margin-inline:0;scrollbar-width:none}
+ .lagen button{flex:none;min-height:46px;padding:4px 15px;border:2px solid var(--ink);background:none;font-weight:600;font-stretch:88%}.lagen button[aria-pressed=true]{background:#fff}
+ .det{order:3;margin-top:0;padding-top:18px}.det .k{min-height:0}.acts .btn{flex:1 1 auto}
+ h2{font-size:clamp(38px,11vw,72px)}
+ .kop,.mon,.pro,.wk .g,.of{grid-template-columns:1fr}
+ .wip{aspect-ratio:4/4.2}.mon figure{min-height:0;aspect-ratio:1/1}.mon .t{padding:56px var(--gut)}
+ .pro figure{order:-1;position:static}.pro figure img{aspect-ratio:1/1;max-height:none}
+ footer .r{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){header{gap:14px}header .btn{padding:4px 13px;font-size:15px}header .lg img{height:54px}.two{grid-template-columns:1fr}
+ .fase button{padding-right:10px}.fase button span{display:none}.fase button[aria-pressed=true] span{display:block;width:calc(100vw - 2*var(--gut))}.fase{padding-bottom:110px}.fase button{height:0}.fase button:nth-child(2) span{margin-left:calc(-1*(100vw - 2*var(--gut))/3)}.fase button:nth-child(3) span{margin-left:calc(-2*(100vw - 2*var(--gut))/3)}
+ .pro li button{grid-template-columns:1fr}footer .r{grid-template-columns:1fr}.wk ol li{grid-template-columns:50px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bar">Concept, niet de officiële website van KJ Aannemers. Formulier en chat zijn een demo. <button id="tog" type="button" aria-pressed="false">Toon uitleg</button></div>
+<header>
+ <a class="lg" href="#top"><img src="kjaannemers/logo.svg" alt="KJ Aannemers" width="63" height="60"></a>
+ <nav id="nav"><a href="#stap">Van sloop tot klaar</a><a href="#mon">Monumenten</a><a href="#pro">Projecten</a><a href="#wk">Werkwijze</a><a href="#of">Contact</a></nav>
+ <a class="btn" href="tel:+31203547806">020 - 354 78 06</a>
+ <button id="mb" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</header>
+<main id="top">
+<section class="hero" id="hero">
+ <div class="t">
+  <h1>Uw pand verbouwd, van paal tot nok</h1>
+  <p class="in">KJ Aannemers renoveert monumenten, woningen, kantoren en winkels in en om Amsterdam. Kies in de doorsnede waar uw klus zit.</p>
+  <div class="det"><div class="k" aria-live="polite"><h2 id="dh"></h2><p class="d" id="dd"></p><p class="p" id="dp"></p>
+   <div class="acts"><button class="btn l" type="button" id="zet" aria-pressed="false"></button><a class="btn" href="#of" id="naar">Offerte aanvragen</a></div></div>
+   <p class="note">Elke ruimte in het pand is een echt project van KJ. De bezoeker wijst aan waar de klus zit, en dat staat daarna ingevuld in de aanvraag. KJ weet dus al voor het eerste telefoontje waar het over gaat.</p></div>
+ </div>
+ <div class="huis"><svg viewBox="60 78 900 842" role="group" aria-label="Doorsnede van een grachtenpand. Kies een ruimte."><defs><clipPath id="ck"><path d="M264 196H646L754 348H264Z"/></clipPath><pattern id="hs" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#241c09" stroke-width="1.6"/></pattern></defs><g fill="none" stroke="#241c09" stroke-width="3"><path fill="url(#hs)" d="M118 668H250V806H118Z" stroke="none"/><path fill="url(#hs)" d="M768 668H960V806H768Z" stroke="none"/><path d="M60 716h50M60 732h50M60 750h50" stroke-width="2.4"/><path d="M112 806V654h16V668H204M932 668H960" stroke-width="5"/><path d="M60 806H112"/><path fill="#241c09" stroke="none" d="M112 652h18v154h-18z"/><path fill="#241c09" stroke="none" d="M274 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M318 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M362 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M406 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M450 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M494 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M538 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M582 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M626 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M670 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M714 830h11v68l-5.5 10-5.5-10z"/><path fill="#241c09" stroke="none" d="M758 830h11v68l-5.5 10-5.5-10z"/><path d="M60 884H270M764 884H960" stroke-dasharray="3 9" stroke-linecap="round"/><path d="M60 896H264M770 896H960" stroke-dasharray="3 9" stroke-dashoffset="6" stroke-linecap="round"/><path stroke-width="6" d="M158 666V470"/><path stroke-width="3" d="M158 560l-34-52M158 540l36-60M158 505l-20-54M158 492l22-62M124 508l-14-40M124 508l6-44M194 480l12-38M194 480l-8-44M138 451l-14-30M180 430l-4-36M158 470v-62"/><path fill="#241c09" d="M250 622h-22v12h-9v12h-9v12h-9v12h49z"/><path d="M228 622v-34M201 668v-34M228 588l-27 46"/></g><g fill="#241c09"><path d="M640 184h11l117 160v284h-14V350L642 196H250v-12z"/><path d="M754 628h14v200h-14zM250 736h518v12H250zM250 822h518v14H250z"/><path d="M768 478h176v14H768zM930 492h14v176h-14zM768 624h176v10H768z"/><path d="M600 184v-44h30v44z"/></g><path d="M812 478l14-20h62l14 20" fill="none" stroke="#241c09" stroke-width="4"/><path fill="#241c09" d="M264 350h490v3H264z"/><path d="M270 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M297 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M324 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M351 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M378 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M405 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M432 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M459 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M486 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M513 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M540 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M567 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M594 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M621 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M648 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M675 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M702 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M729 354h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path fill="#241c09" d="M264 480h490v3H264z"/><path d="M270 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M297 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M324 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M351 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M378 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M405 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M432 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M459 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M486 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M513 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M540 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M567 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M594 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M621 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M648 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M675 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M702 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M729 484h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path fill="#241c09" d="M264 622h490v3H264z"/><path d="M270 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M297 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M324 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M351 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M378 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M405 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M432 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M459 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M486 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M513 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M540 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M567 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M594 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M621 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M648 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M675 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M702 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path d="M729 626h9v9h-9z" fill="none" stroke="#241c09" stroke-width="2"/><path fill="#241c09" d="M530 366h5v110h-5z"/><g class="kamer" id="g-kap" data-k="kap" role="button" tabindex="0" aria-pressed="false" aria-label="Kap en zolder"><g clip-path="url(#ck)"><image href="kjaannemers/r-kap-d.webp" x="260" y="196" width="498" height="152" preserveAspectRatio="xMidYMid slice"/><image class="c" href="kjaannemers/r-kap.webp" x="260" y="196" width="498" height="152" preserveAspectRatio="xMidYMid slice"/></g><path class="r" d="M264 197H645L752 347H264Z"/><g class="v" transform="translate(290 226)"><rect x="-17" y="-17" width="34" height="34" fill="#fff"/><path d="M-8 0l6 7 11-13" fill="none" stroke="#241c09" stroke-width="5"/></g></g><g class="kamer" id="g-verdieping" data-k="verdieping" role="button" tabindex="0" aria-pressed="false" aria-label="Kantoor"><g><image href="kjaannemers/r-verdieping-d.webp" x="264" y="366" width="266" height="111" preserveAspectRatio="xMidYMid slice"/><image class="c" href="kjaannemers/r-verdieping.webp" x="264" y="366" width="266" height="111" preserveAspectRatio="xMidYMid slice"/></g><rect class="r" x="264" y="366" width="266" height="111"/><g class="v" transform="translate(500 396)"><rect x="-17" y="-17" width="34" height="34" fill="#fff"/><path d="M-8 0l6 7 11-13" fill="none" stroke="#241c09" stroke-width="5"/></g></g><g class="kamer" id="g-appartement" data-k="appartement" role="button" tabindex="0" aria-pressed="false" aria-label="Appartementen"><g><image href="kjaannemers/r-appartement-d.webp" x="535" y="366" width="219" height="111" preserveAspectRatio="xMidYMid slice"/><image class="c" href="kjaannemers/r-appartement.webp" x="535" y="366" width="219" height="111" preserveAspectRatio="xMidYMid slice"/></g><rect class="r" x="535" y="366" width="219" height="111"/><g class="v" transform="translate(724 396)"><rect x="-17" y="-17" width="34" height="34" fill="#fff"/><path d="M-8 0l6 7 11-13" fill="none" stroke="#241c09" stroke-width="5"/></g></g><g class="kamer" id="g-winkel" data-k="winkel" role="button" tabindex="0" aria-pressed="false" aria-label="Winkel"><g><image href="kjaannemers/r-winkel-d.webp" x="264" y="496" width="490" height="125" preserveAspectRatio="xMidYMid slice"/><image class="c" href="kjaannemers/r-winkel.webp" x="264" y="496" width="490" height="125" preserveAspectRatio="xMidYMid slice"/></g><rect class="r" x="264" y="496" width="490" height="125"/><g class="v" transform="translate(724 526)"><rect x="-17" y="-17" width="34" height="34" fill="#fff"/><path d="M-8 0l6 7 11-13" fill="none" stroke="#241c09" stroke-width="5"/></g></g><g class="kamer" id="g-souterrain" data-k="souterrain" role="button" tabindex="0" aria-pressed="false" aria-label="Souterrain"><g><image href="kjaannemers/r-souterrain-d.webp" x="264" y="638" width="490" height="98" preserveAspectRatio="xMidYMid slice"/><image class="c" href="kjaannemers/r-souterrain.webp" x="264" y="638" width="490" height="98" preserveAspectRatio="xMidYMid slice"/></g><rect class="r" x="264" y="638" width="490" height="98"/><g class="v" transform="translate(724 668)"><rect x="-17" y="-17" width="34" height="34" fill="#fff"/><path d="M-8 0l6 7 11-13" fill="none" stroke="#241c09" stroke-width="5"/></g></g><g class="kamer" id="g-fundering" data-k="fundering" role="button" tabindex="0" aria-pressed="false" aria-label="Fundering"><g><image href="kjaannemers/r-fundering-d.webp" x="264" y="749" width="490" height="72" preserveAspectRatio="xMidYMid slice"/><image class="c" href="kjaannemers/r-fundering.webp" x="264" y="749" width="490" height="72" preserveAspectRatio="xMidYMid slice"/></g><rect class="r" x="264" y="749" width="490" height="72"/><g class="v" transform="translate(724 779)"><rect x="-17" y="-17" width="34" height="34" fill="#fff"/><path d="M-8 0l6 7 11-13" fill="none" stroke="#241c09" stroke-width="5"/></g></g><g class="kamer" id="g-uitbouw" data-k="uitbouw" role="button" tabindex="0" aria-pressed="false" aria-label="Aanbouw en opbouw"><g><image href="kjaannemers/r-uitbouw-d.webp" x="768" y="493" width="162" height="130" preserveAspectRatio="xMidYMid slice"/><image class="c" href="kjaannemers/r-uitbouw.webp" x="768" y="493" width="162" height="130" preserveAspectRatio="xMidYMid slice"/></g><rect class="r" x="768" y="493" width="162" height="130"/><g class="v" transform="translate(900 523)"><rect x="-17" y="-17" width="34" height="34" fill="#fff"/><path d="M-8 0l6 7 11-13" fill="none" stroke="#241c09" stroke-width="5"/></g></g><g class="kamer" id="g-gevel" data-k="gevel" role="button" tabindex="0" aria-pressed="false" aria-label="Gevel en onderhoud"><rect x="196" y="110" width="66" height="512" fill="transparent"/><path class="muur" d="M250 828V622h-3v-8h3V506h-4v-8h4V376h-4v-8h4V226h-7v-9h7v-72h-8v-8h4c0-12 6-19 14-19v710z"/><path class="muur" d="M212 150h42v9h-42z"/><path d="M219 159v14m0 0a6 6 0 1 1-6 6" fill="none" stroke="#241c09" stroke-width="2.6"/><path d="M252.500 240h5v84h-5z" fill="#d39e10"/><path d="M252.500 382h5v84h-5z" fill="#d39e10"/><path d="M252.500 514h5v84h-5z" fill="#d39e10"/><g class="v" transform="translate(228 340)"><rect x="-17" y="-17" width="34" height="34" fill="#fff"/><path d="M-8 0l6 7 11-13" fill="none" stroke="#241c09" stroke-width="5"/></g></g><g id="steiger" fill="none" stroke="#fff" stroke-width="4" pointer-events="none"><path d="M206 668V196M240 612V196M198 250h48M198 370h48M198 490h48M198 606h48"/><path stroke-width="2.4" d="M206 370l34-120M206 490l34-120M206 606l34-116"/></g></svg></div>
+ <div class="lagen" id="lagen" role="group" aria-label="Onderdeel van het pand"></div>
+</section>
+
+<section class="sec" id="stap">
+ <div class="kop"><h2>Eén zolder, drie momenten</h2><p>In de Westerstraat maakten wij van de zolder van een rijksmonument een woonverdieping. Sleep de streep naar links en zie hoe dat ging.</p></div>
+ <div class="wip" id="wip"><img src="kjaannemers/sloop.webp" alt="Sloopfase: kale zolder met oude spanten en bakstenen muur"><img src="kjaannemers/bouw.webp" alt="Bouwfase: nieuwe balken, stapels hout en een timmerman aan het werk" id="w1"><img src="kjaannemers/kap.webp" alt="Opgeleverd: open woonverdieping met zichtbare spanten en witte vloer" id="w2"><i id="wl"></i></div>
+ <div class="fase" id="fase" role="group" aria-label="Fase van de verbouwing"><button type="button" data-v="0"><b>Sloop</b><span>Alles gaat eruit tot de constructie zichtbaar is. Dan zien we wat goed is en wat niet.</span></button><button type="button" data-v="100"><b>Bouw</b><span>Nieuwe balken komen naast en aan de oude. Wat goed is, blijft zitten.</span></button><button type="button" data-v="200"><b>Opgeleverd</b><span>Keuken, trap en vloer erin. De oude spanten blijven in het zicht.</span></button></div>
+ <p class="note">Deze foto's staan nu verstopt in een aparte fotogalerij van 50 beelden. Hier vertellen drie foto's het hele verhaal.</p>
+</section>
+
+<section class="mon dk" id="mon">
+ <figure><img src="kjaannemers/schaaf.webp" alt="Timmerman schaaft een balk waarin oud en nieuw hout aan elkaar zijn gezet" loading="lazy"></figure>
+ <div class="t"><h2>Nieuw hout aan een oude balk</h2>
+ <p>Een monument verbouwen vraagt een eigen aanpak. Originele details behouden of herstellen we zoveel mogelijk. Wat nieuw is, zoals een sierlijst of vensterbank, maken we passend bij wat er al zit.</p>
+ <ul><li>Overleg vooraf met monumentenzorg</li><li>Afstemming met bouwtoezicht tijdens het werk</li><li>Grachtenpanden, villa’s en boerderijen</li></ul>
+ <a class="btn" href="#of" data-mon>Bespreek uw monument</a></div>
+</section>
+
+<section class="sec" id="pro">
+ <div class="kop"><h2>Hier bouwde KJ</h2><div class="fil" id="fil" role="group" aria-label="Filter projecten"></div></div>
+ <div class="pro"><ul id="pl"></ul><figure><img id="pf" src="kjaannemers/oudezijds.webp" alt=""><figcaption id="pc" aria-live="polite"></figcaption></figure></div>
+ <p class="meer">Ook van KJ: vast onderhoud voor het Marriott Hotel Amsterdam en Randstad in Almere, Waxbar Rotterdam, een villa in Aerdenhout met Allard Architecture, een monumentale boerderij en woonhuizen aan de Leidsegracht en de Teniersstraat.</p>
+</section>
+
+<section class="sec wk" id="wk">
+ <div class="g"><div><h2>Eén van de eigenaren leidt uw project</h2><p style="margin-top:24px;max-width:46ch">Ivo Kemmink of Thomas Joosten is uw projectleider. Eén aanspreekpunt, van de eerste rondgang tot de oplevering.</p>
+ <img src="kjaannemers/tekening.webp" alt="Bouwtekening op de werkbank met werkhandschoenen ernaast" loading="lazy" style="margin-top:36px"></div>
+ <div><ol><li><div><h3>Wij komen kijken</h3><p>U vraagt een offerte aan en wij bekijken het pand ter plekke.</p></div></li><li><div><h3>U krijgt een offerte</h3><p>Vrijblijvend en zo compleet mogelijk, om meerwerk te vermijden.</p></div></li><li><div><h3>We plannen samen</h3><p>Startdatum, opleverdatum en de momenten waarop we tussentijds opleveren.</p></div></li><li><div><h3>We bouwen</h3><p>Met vakbekwame en gecertificeerde mensen. Voor vragen kunt u ons altijd bereiken.</p></div></li></ol>
+ <div class="gar"><h3>BouwGarant</h3><p>KJ Aannemers heeft het BouwGarant-keurmerk. U kunt zelf een VerBOUW garantie afsluiten voor uw verbouwing.</p></div>
+ <p class="note">Overgenomen van de huidige website. Nakijken of keurmerk, eigenaren en garantie nog kloppen.</p></div></div>
+</section>
+
+<section class="sec of" id="of">
+ <div><h2>Vertel waar uw klus zit</h2><p style="margin-top:22px;max-width:40ch">Bel gerust, of vul het formulier in. De offerte is vrijblijvend.</p>
+ <a class="bel" href="tel:+31203547806">020 - 354 78 06</a><p style="margin-top:20px"><a href="mailto:info@kj-aannemers.nl">info@kj-aannemers.nl</a></p></div>
+ <form id="f" novalidate>
+  <fieldset><legend>Waar zit de klus?</legend><div class="ch" id="fk"></div></fieldset>
+  <fieldset><legend>Is het pand een monument?</legend><div class="ch" id="fm"><label><input type="radio" name="mon" value="een monument"><span>Ja</span></label><label><input type="radio" name="mon" value="geen monument"><span>Nee</span></label><label><input type="radio" name="mon" value="misschien een monument"><span>Weet ik niet</span></label></div></fieldset>
+  <div><label class="f" for="oms">Wat wilt u laten doen?</label><textarea id="oms" name="oms"></textarea></div>
+  <div class="two"><div><label class="f" for="naam">Naam</label><input type="text" id="naam" name="naam" autocomplete="name"></div><div><label class="f" for="tel">Telefoon</label><input type="tel" id="tel" name="tel" autocomplete="tel"></div></div>
+  <p class="err" id="err" role="alert" hidden></p>
+  <button class="btn">Vraag offerte aan</button>
+ </form>
+ <div id="ok" tabindex="-1" hidden></div>
+</section>
+</main>
+<footer class="dk">
+ <div class="r"><img src="kjaannemers/logo.svg" alt="KJ Aannemers" width="132" height="127">
+ <div><h3>Bezoek</h3><p>Industrieweg 43<br>1115 AD Duivendrecht</p></div>
+ <div><h3>Contact</h3><p><a href="tel:+31203547806">020 - 354 78 06</a><br><a href="tel:+31614990476">06 - 14 99 04 76</a><br><a href="mailto:info@kj-aannemers.nl">info@kj-aannemers.nl</a></p></div>
+ <div><h3>Werken bij KJ</h3><p>KJ is een erkend leerbedrijf. Goed in uw vak, of op zoek naar een stage in de bouw? Stuur een mail.</p></div></div>
+ <p class="maker" id="maker"><b>Dit ontwerp is gemaakt door Atelier Gretig.</b> Vind je het mooi? Dan maak ik het graag met je af: <a href="mailto:info@ateliergretig.nl">info@ateliergretig.nl</a>. Het ontwerp of de code overnemen of laten namaken, ook gedeeltelijk, mag alleen met mijn schriftelijke toestemming. Wie dat zonder toestemming doet of laat doen, stel ik aansprakelijk voor de schade. Logo, foto’s en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.</p>
+</footer>
+<button class="btn" id="ask" type="button">Stel een vraag</button>
+<div id="chat" role="dialog" aria-label="Digitale assistent van KJ Aannemers" hidden><div class="hd"><img src="kjaannemers/logo.svg" alt=""><b>KJ Aannemers<small>Digitale assistent (AI), demo</small></b><button id="cx" type="button" aria-label="Sluit chat">✕</button></div><div id="log" aria-live="polite"></div><div id="sug"></div><form id="cf"><input id="ci" aria-label="Typ uw vraag" placeholder="Typ uw vraag" autocomplete="off" maxlength="300"><button class="btn">Stuur</button></form></div>
+<script>
+const $=i=>document.getElementById(i),B="kjaannemers/";
+const K={
+ kap:["Kap en zolder","Aangetaste balken vervangen en van een kale zolder een woonverdieping maken.","Rijksmonument, Westerstraat"],
+ verdieping:["Kantoor","Een complete kantoorverdieping, met de oude balkconstructie in het zicht.","Monumentaal kantoorpand, Herengracht"],
+ appartement:["Appartementen","Een heel pand opnieuw ingedeeld, met eigen keukens en badkamers.","Monument, Oudezijds Voorburgwal"],
+ winkel:["Winkel","Verbouwen of herindelen, met aandacht voor snelheid en afwerking.","Twee panden samengevoegd voor De Klaproos, Middenweg"],
+ souterrain:["Souterrain","Van kelder naar lichte werk- of woonruimte.","Souterrain van een monument, Oud-Zuid"],
+ fundering:["Fundering","Funderingsherstel en daarna meteen de renovatie erboven.","Monument, Oude Spiegelstraat"],
+ uitbouw:["Aanbouw en opbouw","Meer ruimte aan de achterkant, of een extra verdieping erop.","Aanbouw en vernieuwbouw, Rombout Hogerbeetsstraat"],
+ gevel:["Gevel en onderhoud","Buitenschilderwerk, lekkages, vocht en periodiek onderhoud, ook voor beheerders.","Buitengevel woonhuis, Muiderberg"]};
+let nu="kap";const lijst=new Set();
+$("lagen").innerHTML=Object.keys(K).map(k=>`<button type="button" data-k="${k}">${K[k][0]}</button>`).join("");
+$("fk").innerHTML=Object.keys(K).map(k=>`<label><input type="checkbox" value="${k}"><span>${K[k][0]}</span></label>`).join("");
+const toon=()=>{const [h,d,p]=K[nu];$("dh").textContent=h;$("dd").textContent=d;$("dp").textContent=p;
+ document.querySelectorAll(".kamer,#lagen button").forEach(e=>e.setAttribute("aria-pressed",e.dataset.k==nu));$("hero").classList.toggle("gv",nu=="gevel");merk()};
+const merk=()=>{document.querySelectorAll(".kamer").forEach(e=>e.classList.toggle("op",lijst.has(e.dataset.k)));document.querySelectorAll("#fk input").forEach(i=>i.checked=lijst.has(i.value));
+ const a=lijst.has(nu);$("zet").textContent=a?"✓ Op uw lijst":"Zet op mijn lijst";$("zet").setAttribute("aria-pressed",a);$("naar").textContent=lijst.size?`Offerte aanvragen (${lijst.size})`:"Offerte aanvragen"};
+document.querySelectorAll(".kamer").forEach(e=>{e.onclick=()=>{nu=e.dataset.k;toon()};e.onkeydown=v=>{if(v.key=="Enter"||v.key==" "){v.preventDefault();nu=e.dataset.k;toon()}}});
+$("lagen").onclick=e=>{const b=e.target.closest("button");if(b){nu=b.dataset.k;toon()}};
+$("zet").onclick=()=>{lijst.has(nu)?lijst.delete(nu):lijst.add(nu);merk()};
+$("naar").onclick=()=>{if(!lijst.size){lijst.add(nu);merk()}};
+$("fk").onchange=e=>{e.target.checked?lijst.add(e.target.value):lijst.delete(e.target.value);merk()};
+document.querySelector("[data-mon]").onclick=()=>{document.querySelector("#fm input").checked=true};toon();
+
+/* sloop, bouw, opgeleverd */
+let v=45,raf;const zetV=n=>{v=Math.max(0,Math.min(200,n));const a=Math.min(v,100),b=Math.max(0,v-100),x=v==200?0:100-v%100;
+ $("w1").style.clipPath=`inset(0 0 0 ${100-a}%)`;$("w2").style.clipPath=`inset(0 0 0 ${100-b}%)`;$("wl").style.left=`clamp(29px,${x}%,calc(100% - 29px))`;
+ const s=Math.round(v/100)*100;document.querySelectorAll("#fase button").forEach(k=>k.setAttribute("aria-pressed",+k.dataset.v==s))};
+const gaV=t=>{cancelAnimationFrame(raf);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return zetV(t);const f=v,s=performance.now(),d=Math.max(300,Math.abs(t-f)*7),st=n=>{const p=Math.min(1,(n-s)/d);zetV(f+(t-f)*(1-(1-p)**3));if(p<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)};
+$("fase").onclick=e=>{const b=e.target.closest("button");if(b)gaV(+b.dataset.v)};
+{const w=$("wip");let x0=null,v0;w.onpointerdown=e=>{cancelAnimationFrame(raf);x0=e.clientX;v0=v;w.setPointerCapture(e.pointerId)};
+ w.onpointermove=e=>{if(x0!==null)zetV(v0-(e.clientX-x0)/w.clientWidth*100)};
+ w.onpointerup=w.onpointercancel=()=>{x0=null}}zetV(v);
+
+/* projecten: naam, soort, plaats, foto, groepen */
+const P=[["Oudezijds Voorburgwal","Heel monument verbouwd","Amsterdam","oudezijds","mw"],["Herengracht","Monumentaal kantoorpand","Amsterdam","herengracht","mk"],["Westerstraat","Renovatie rijksmonument","Amsterdam","kap","mw"],["Zandhoek","Geboortehuis van Jacob Olie","Amsterdam","zandhoek","mw"],["Oude Spiegelstraat","Funderingsherstel en renovatie","Amsterdam","spiegelstraat","m"],["Nieuwendammerdijk","Verbouwing monument","Amsterdam-Noord","nieuwendam","m"],["Prinsengracht","Verbouwing grachtenpand","Amsterdam","tekening","w"],["De Klaproos, Middenweg","Twee panden worden één winkel","Amsterdam","winkel","k"],["Rombout Hogerbeetsstraat","Aanbouw en vernieuwbouw","Amsterdam","uitbouw","w"],["Dubbele dakopbouw","Een extra verdieping erop","Almere","opbouw","w"]];
+const F=[["","Alles"],["m","Monumenten"],["w","Wonen"],["k","Kantoor en winkel"]];
+$("fil").innerHTML=F.map((f,i)=>`<button type="button" data-f="${f[0]}" aria-pressed="${!i}">${f[1]}</button>`).join("");
+const kies=i=>{const p=P[i];$("pf").src=B+p[3]+".webp";$("pf").alt=`${p[1]}, ${p[0]}`;$("pc").textContent=`${p[0]}, ${p[2]}. ${p[1]}.`;document.querySelectorAll("#pl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i))};
+const lijstP=f=>{$("pl").innerHTML=P.map((p,i)=>p[4].includes(f)?`<li><button type="button" data-i="${i}"><b>${p[0]}</b><span>${p[1]}</span></button></li>`:"").join("");kies(P.findIndex(p=>p[4].includes(f)))};
+$("fil").onclick=e=>{const b=e.target.closest("button");if(b){document.querySelectorAll("#fil button").forEach(x=>x.setAttribute("aria-pressed",x==b));lijstP(b.dataset.f)}};
+$("pl").onclick=e=>{const b=e.target.closest("button");if(b){kies(b.dataset.i);if(innerWidth<=900)$("pf").scrollIntoView({block:"center"})}};
+$("pl").onpointerover=e=>{const b=e.target.closest("button");if(b&&e.pointerType=="mouse")kies(b.dataset.i)};lijstP("");
+
+/* aanvraag */
+$("f").onsubmit=e=>{e.preventDefault();const f=e.target,m=!f.naam.value.trim()?["naam","Vul uw naam in."]:f.tel.value.replace(/\D/g,"").length<10?["tel","Vul een telefoonnummer van 10 cijfers in."]:null;
+ $("err").hidden=!m;if(m){$("err").textContent=m[1];$(m[0]).focus();return}
+ const w=[...lijst].map(k=>K[k][0].toLowerCase()).join(", "),mo=f.mon.value,o=$("ok");o.innerHTML='<h3>Uw aanvraag is klaar</h3><p></p><p>Dit is een demo, er is niets verstuurd. Op de echte website krijgt KJ Aannemers nu een bericht.</p><button class="btn" type="button">Opnieuw invullen</button>';
+ o.querySelector("p").textContent=`${f.naam.value.trim()}, uw klus: ${w||"nog niet gekozen"}${mo?`. Het is ${mo}`:""}.`;o.querySelector("button").onclick=()=>{o.hidden=true;f.hidden=false};f.hidden=true;o.hidden=false;o.focus()};
+
+$("mb").onclick=()=>$("mb").setAttribute("aria-expanded",$("nav").classList.toggle("o"));$("nav").onclick=()=>{$("nav").classList.remove("o");$("mb").setAttribute("aria-expanded",false)};
+$("tog").onclick=()=>{const o=document.body.classList.toggle("notes");$("tog").textContent=o?"Verberg uitleg":"Toon uitleg";$("tog").setAttribute("aria-pressed",o)};
+
+/* assistent met vaste antwoorden */
+const T="020 - 354 78 06",QA=[[/lek|vocht|spoed|calamiteit|schimmel/i,`Bij een lekkage of vochtprobleem kunt u het beste direct bellen: ${T}.`],[/vergunning|monument|welstand|erfgoed/i,"Verbouwt u een monument, dan heeft u vaak een vergunning nodig. Wij overleggen vooraf met monumentenzorg en bouwtoezicht. Wat voor uw pand geldt, bekijken we bij het eerste bezoek."],[/kost|prijs|offerte|duur|budget/i,"Dat hangt af van het pand en de staat ervan. We komen eerst kijken, daarna krijgt u een vrijblijvende offerte. Onderaan de pagina kunt u die aanvragen."],[/fundering|paal|palen|verzak/i,"Ja, funderingsherstel doen we. In de Oude Spiegelstraat combineerden we dat met de renovatie van het hele pand."],[/lang|planning|wanneer|tijd/i,"De planning maken we samen zodra u akkoord geeft op de offerte. Dan spreken we de start, de oplevering en de tussenopleveringen af."],[/garantie|keurmerk|bouwgarant/i,"KJ Aannemers heeft het BouwGarant-keurmerk. U kunt zelf een VerBOUW garantie afsluiten voor uw verbouwing."],[/onderhoud|schilder|vve|beheer/i,"Voor vastgoed- en beheermaatschappijen doen we vast onderhoud, zoals buitenschilderwerk en het verhelpen van lekkages."],[/zolder|kap|dak|opbouw|aanbouw|uitbouw/i,"Een zolder verbouwen, een aanbouw of een extra verdieping: dat doen we allemaal. Klik in de doorsnede bovenaan op het deel van uw pand, dan staat het meteen in uw aanvraag."],[/waar|gebied|adres|amsterdam|almere/i,"Ons kantoor staat aan de Industrieweg 43 in Duivendrecht. We werken vooral in Amsterdam, en ook in de omgeving."],[/stage|vacature|werken bij/i,"KJ is een erkend leerbedrijf. Stuur uw motivatie en cv naar info@kj-aannemers.nl."]];
+const say=(t,u)=>{const p=document.createElement("p");p.textContent=t;if(u)p.className="u";$("log").append(p);$("log").scrollTop=1e6},vraag=t=>{say(t,1);const a=QA.find(a=>a[0].test(t));setTimeout(()=>say(a?a[1]:`Dat weet ik in deze demo nog niet. De echte assistent leert de antwoorden van KJ zelf. Bellen kan ook: ${T}.`),350)};
+$("ask").onclick=()=>{$("chat").hidden=false;$("ask").hidden=true;if(!$("log").children.length){say("Goedendag! Ik ben de digitale assistent van KJ Aannemers. Waarmee kan ik u helpen?");$("sug").innerHTML=["Heb ik een vergunning nodig?","Wat kost een verbouwing?","Doen jullie funderingsherstel?"].map(s=>`<button type="button">${s}</button>`).join("")}$("ci").focus()};
+const av=()=>$("ask").classList.toggle("v",scrollY>420);addEventListener("scroll",av,{passive:true});av();
+$("cx").onclick=()=>{$("chat").hidden=true;$("ask").hidden=false;$("ask").focus()};$("sug").onclick=e=>{const b=e.target.closest("button");if(b){vraag(b.textContent);b.remove()}};
+$("cf").onsubmit=e=>{e.preventDefault();const t=$("ci").value.trim();if(t){vraag(t);$("ci").value=""}};
+addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("chat").hidden)$("cx").click()});
+</script>
+</body>
+</html>
