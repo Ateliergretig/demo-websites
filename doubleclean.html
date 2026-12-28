@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!--
+  Ontwerp en code: Atelier Gretig, 2026. Dit is een demo, geen vrij te gebruiken sjabloon.
+  Overnemen of namaken, ook gedeeltelijk, mag alleen met schriftelijke toestemming vooraf: info@ateliergretig.nl
+  Logo, foto's en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Clean Services: schoonmaak in Leiden (concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Double Clean Services: schoonmaak met z'n tweeën voor kantoor, bedrijf en woning in Leiden en omgeving. Concept voor een nieuwe website.">
+<link rel="preload" as="font" type="font/woff2" href="doubleclean/lora.woff2" crossorigin>
+<link rel="preload" as="image" href="doubleclean/duo.webp">
+<style>
+@font-face{font-family:Lora;src:url(doubleclean/lora.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Lato;src:url(doubleclean/lato.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url(doubleclean/lato-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--lr:4.373;--berry:#850f52;--deep:#4a0830;--hot:#c4236f;--blush:#fce6ef;--rose:#f3bfd4;--gut:max(5vw,20px);--pad:clamp(84px,10vw,150px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--deep);font:400 18px/1.55 Lato,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;margin:0;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,84px)}h2{font-size:clamp(36px,4.8vw,70px)}
+p{margin:0;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.berry :focus-visible{outline-color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 28px;border:0;border-radius:99px;background:var(--hot);color:#fff;font-weight:700;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--berry)}.btn:active{transform:scale(.97)}
+.berry .btn{background:#fff;color:var(--berry)}.berry .btn:hover{background:var(--rose)}
+.berry{background:var(--berry);color:#fff}
+.bar{background:#fff3c4;color:#4d3d00;font-size:13px;line-height:1.35;text-align:center;padding:3px 14px}
+.bar button{background:none;border:0;text-decoration:underline;font-weight:700;padding:7px;min-height:36px}
+.note{display:none;background:#fff3c4;color:#4d3d00;font:700 14px/1.4 Lato,sans-serif;padding:8px 12px;max-width:560px;width:fit-content;position:relative;z-index:6;margin-top:20px}
+.notes .note{display:block}
+section{position:relative;padding:var(--pad) var(--gut)}
+
+header{position:sticky;top:0;z-index:20;background:var(--berry);color:#fff}
+header>div{display:flex;align-items:center;gap:30px;height:76px;padding-inline:var(--gut)}
+.logo{display:block;width:170px;aspect-ratio:var(--lr);background:currentColor;-webkit-mask:url(doubleclean/logo.png) center/contain no-repeat;mask:url(doubleclean/logo.png) center/contain no-repeat;margin-right:auto;flex:none}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;padding:12px 0;font-weight:700}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+header .btn{min-height:46px;padding:6px 22px;white-space:nowrap}
+
+/* opening */
+.hero{padding:0;display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);height:calc(100svh - 118px);min-height:600px;max-height:940px;overflow:hidden}
+.hero .t{padding:0 clamp(20px,4vw,70px) 0 var(--gut);align-self:center;position:relative;z-index:3}
+.hero .t p{font-size:20px;margin:24px 0 32px;max-width:32em}
+.act{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.act a:not(.btn){font-weight:700;padding:12px 0;text-underline-offset:5px;white-space:nowrap}
+.pic{position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 0}
+
+/* schoonvegen */
+.veeg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,5vw,90px);align-items:center}
+.veeg ul{list-style:none;margin:28px 0 0;padding:0}
+.veeg li{display:flex;gap:16px;align-items:center;padding:13px 0;border-top:2px solid var(--rose);font-weight:700;font-size:20px}
+.veeg li::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--rose);transition:background .25s,border-color .25s}
+.veeg li.ok::before{border-color:var(--hot);background:var(--hot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/20px no-repeat}
+.kost{margin-top:26px;font:700 clamp(28px,2.7vw,40px)/1.15 Lora,serif;color:var(--berry);font-variant-numeric:lining-nums}
+.kost small{display:block;font:400 17px/1.5 Lato,sans-serif;color:var(--deep);margin-top:6px}
+.vlak{position:relative;aspect-ratio:3/2;border-radius:24px;overflow:hidden;cursor:grab;touch-action:pan-y}
+.vlak img,.vlak canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sponge{position:absolute;left:0;top:0;width:clamp(90px,9vw,136px);pointer-events:none;will-change:transform;opacity:0;transition:opacity .3s}
+#again{position:absolute;left:20px;bottom:20px;background:#fff;color:var(--berry);border:0;border-radius:99px;font-weight:700;padding:10px 20px;min-height:46px}
+#again:hover{background:var(--blush)}
+
+/* prijs */
+.prijs{background:var(--blush)}
+.prijs h2{max-width:13em}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);margin-top:clamp(34px,4vw,60px);align-items:start}
+.kies{display:flex;flex-wrap:wrap;gap:10px}
+.kies button{background:#fff;border:0;border-radius:99px;min-height:48px;padding:8px 20px;font-weight:700}
+.kies button:hover{background:var(--rose)}
+.kies button[aria-pressed=true]{background:var(--berry);color:#fff}
+.calc label{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-top:40px;font-weight:700}
+.calc output{flex:none;white-space:nowrap;font:700 30px/1 Lora,serif}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:6px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:linear-gradient(to right,var(--hot) var(--v),#fff var(--v))}
+input[type=range]::-moz-range-track{height:14px;border-radius:9px;background:linear-gradient(to right,var(--hot) var(--v),#fff var(--v))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:36px;margin-top:-11px;border-radius:10px;border:0;background:radial-gradient(circle at 25% 35%,#c4236f 3px,#0000 3.5px),radial-gradient(circle at 60% 65%,#c4236f 4px,#0000 4.5px),radial-gradient(circle at 80% 28%,#c4236f 2.5px,#0000 3px),#f58ab8;box-shadow:0 5px 0 var(--hot)}
+input[type=range]::-moz-range-thumb{width:52px;height:36px;border-radius:10px;border:0;background:#f58ab8;box-shadow:0 5px 0 var(--hot)}
+.som{font:700 clamp(58px,8vw,124px)/1 Lora,serif;letter-spacing:-.03em;color:var(--berry);font-variant-numeric:lining-nums;white-space:nowrap}
+.som small{font-size:.3em;letter-spacing:0;display:block;margin-bottom:10px}
+.calc .uit>p{margin-top:14px;max-width:34em}
+.duur{margin-top:34px;display:grid;gap:14px}
+.duur div{display:grid;gap:5px}
+.duur i{display:block;height:34px;border-radius:9px;background:var(--rose);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.duur div+div i{background:var(--hot)}
+.uit .btn{margin-top:32px}
+
+/* diensten */
+.kopd{max-width:14em}
+.tegels{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(18px,2.4vw,40px);margin-top:clamp(34px,4vw,60px)}
+.tegels article:nth-child(1),.tegels article:nth-child(4){grid-column:span 7}.tegels article:nth-child(2),.tegels article:nth-child(3){grid-column:span 5}
+.tegels img{width:100%;height:clamp(240px,30vw,460px);object-fit:cover;border-radius:24px}
+.tegels div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin:20px 0 8px}
+.tegels h3,.ook h3{font-size:clamp(25px,2.5vw,36px)}
+.tegels b{color:var(--hot)}.tegels p{max-width:34em}
+.ook{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(30px,6vw,100px);margin-top:clamp(44px,5vw,76px)}
+.ook div{border-top:2px solid var(--rose);padding-top:22px}.ook p{margin-top:8px}
+
+.eerlijk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,6vw,110px);align-items:end}
+.eerlijk p+p{margin-top:16px}
+.vragen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,6vw,110px)}
+details{border-top:2px solid var(--rose)}details:last-child{border-bottom:2px solid var(--rose)}
+summary{font:700 21px/1.3 Lora,serif;padding:20px 44px 20px 0;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;top:14px;font-size:30px;line-height:1.2;color:var(--hot)}
+details[open] summary::after{content:"\2013"}
+details p{padding:0 44px 24px 0;max-width:40em}
+
+.contact{background:var(--blush)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px)}
+.cg .tel{font:700 clamp(34px,4.4vw,62px)/1.1 Lora,serif;display:block;margin:20px 0 6px;color:var(--hot);text-decoration:none;white-space:nowrap}
+.cg .tel:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;margin:28px 0 0}dt{font-weight:700}dd{margin:0}
+form.f{display:grid;gap:16px}form.f label{font-weight:700;display:grid;gap:6px}
+form.f input,form.f textarea{font-weight:400;border:2px solid #fff;background:#fff;border-radius:10px;padding:13px 16px;font-size:17px;width:100%}
+form.f textarea{min-height:130px;resize:vertical}
+form.f input:focus,form.f textarea:focus{border-color:var(--hot);outline:0}
+form.f .btn{justify-self:start}
+footer{background:var(--deep);color:#fff;padding:34px var(--gut) 100px;display:flex;flex-wrap:wrap;gap:24px clamp(30px,6vw,100px);align-items:flex-start;font-size:15px}
+.maker{flex:1 1 300px;max-width:76ch;color:#f6d3e3}.maker b{color:#fff}
+
+#ask{position:fixed;right:20px;bottom:20px;z-index:25;box-shadow:0 6px 24px #4a083055}
+#chat{position:fixed;right:20px;bottom:20px;z-index:26;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100svh - 110px));background:#fff;border-radius:18px;box-shadow:0 16px 60px #4a083066;display:flex;flex-direction:column;overflow:hidden}
+#chat>div:first-child{background:var(--berry);color:#fff;padding:10px 10px 10px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#cx{background:none;border:0;padding:10px 14px;font-weight:700}
+#log{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.45}
+#log p{background:var(--blush);padding:10px 14px;border-radius:14px;max-width:86%;align-self:start}#log .me{background:var(--hot);color:#fff;align-self:end}
+#sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}#sug button{background:#fff;border:2px solid var(--rose);border-radius:99px;padding:7px 14px;font-size:15px;min-height:40px}
+#cf{display:flex;gap:8px;padding:12px;border-top:2px solid var(--blush)}#cf input{flex:1;border:0;background:var(--blush);border-radius:99px;padding:10px 18px;font-size:16px}#cf .btn{min-height:46px;padding:6px 20px}
+
+@media(max-width:1000px){nav{display:none}}
+@media(max-width:800px){
+.hero{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0}
+.hero .t{padding:36px var(--gut) 40px;align-self:stretch}.hero .t p{font-size:18px;margin:18px 0 24px}
+.pic{height:min(118vw,68svh)}
+.calc,.veeg,.eerlijk,.vragen,.cg,.ook{grid-template-columns:minmax(0,1fr)}
+.vlak{aspect-ratio:1/1;margin-inline:calc(var(--gut)*-1);border-radius:0}
+.tegels article:nth-child(n){grid-column:1/-1}.tegels img{border-radius:16px}
+header>div{height:66px;gap:14px}.logo{width:140px}header .btn{padding:6px 16px}
+#ask{right:14px;bottom:14px;min-height:46px;padding:6px 18px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Concept, niet de officiële website van Double Clean Services. Formulier en chat zijn een demo, de ruimtes op de foto's zijn voorbeelden. <button id="tog" type="button" aria-pressed="false">Toon uitleg</button></div>
+<header><div>
+<a class="logo" href="#top" aria-label="Double Clean, schoonmaak en reiniging, naar boven"></a>
+<nav aria-label="Menu"><a href="#prijs">Prijs</a><a href="#oplevering">Oplevering</a><a href="#diensten">Diensten</a><a href="#vragen">Vragen</a><a href="#contact">Contact</a></nav>
+<span class="berry"><a class="btn" href="tel:+31643504528">Bel ons</a></span>
+</div></header>
+<main id="top">
+<section class="hero berry" id="hero">
+<div class="t">
+<h1>Met z'n tweeën, in de helft van de tijd</h1>
+<p>Double Clean komt standaard met twee schoonmakers. Voor kantoor, bedrijf en woning in Leiden en omgeving.</p>
+<div class="act"><a class="btn" href="#prijs">Bereken uw prijs</a><a href="tel:+31643504528">06 43 50 45 28</a></div>
+<p class="note">De foto en de roze kleuren komen van de huidige site. Een echte foto van het team is hier nog sterker.</p>
+</div>
+<div class="pic" id="pic"><img src="doubleclean/duo.webp" width="1009" height="1383" alt="Twee schoonmakers in roze werkkleding maken een lichte woonkeuken schoon"></div>
+</section>
+
+<section class="prijs" id="prijs">
+<h2>Dubbel zo snel, voor dezelfde prijs</h2>
+<div class="calc">
+<div>
+<div class="kies" id="kies" role="group" aria-label="Soort schoonmaak"></div>
+<label for="sl"><span id="sn"></span><output id="so" for="sl"></output></label>
+<input type="range" id="sl">
+<div class="duur" id="duur"><div><span id="d1"></span><i id="b1"></i></div><div><span id="d2"></span><i id="b2"></i></div></div>
+</div>
+<div class="uit" aria-live="polite">
+<p class="som" id="som"></p>
+<p id="uitleg"></p>
+<a class="btn" href="#contact" id="offerte">Vraag een offerte aan</a>
+<p class="note">Gerekend met de tarieven op de huidige site, gezien op 28 december 2026. De bezoeker ziet zo meteen een richtprijs.</p>
+</div>
+</div>
+</section>
+
+<section class="veeg" id="oplevering">
+<div><h2>Veeg de keuken schoon</h2>
+<p style="margin-top:20px">Zo ziet een pand eruit na een verbouwing. Veeg met de spons en zie wat wij doen bij een oplevering.</p>
+<ul id="taken"></ul>
+<p class="kost">€ 560 tot € 800<small>voor een pand van 80 m², exclusief btw</small></p>
+<p class="note">Het vegen heeft nu een doel: de bezoeker ziet per onderdeel wat er gebeurt en wat het kost. De beelden zijn gemaakt met AI. In de echte site horen hier foto's van een eigen klus.</p></div>
+<div class="vlak" id="vlak"><img src="doubleclean/keuken-na.webp" width="1536" height="1024" alt="Voorbeeld: een lichte witte keuken, helemaal schoon" loading="lazy"><canvas id="vuil" role="img" aria-label="Voorbeeld: dezelfde keuken vol bouwstof"></canvas><svg id="sponge" viewBox="0 0 200 140" aria-hidden="true"><path d="M22 44 Q24 30 40 28 L160 16 Q178 15 181 30 L188 84 Q189 98 176 104 L48 128 Q32 130 28 116Z" fill="#c4236f"/><path d="M20 36 Q21 22 37 20 L158 8 Q176 7 179 22 L184 64 Q185 78 172 81 L44 102 Q29 104 26 90Z" fill="#f58ab8"/><path d="M37 20 L158 8 Q176 7 179 22 L180 30 Q176 18 160 19 L40 31 Q25 33 22 46 L20 36 Q21 22 37 20Z" fill="#ffc1da"/><g fill="#d9508d"><ellipse cx="56" cy="50" rx="9" ry="6"/><ellipse cx="92" cy="38" rx="5" ry="4"/><ellipse cx="80" cy="74" rx="7" ry="5"/><ellipse cx="121" cy="58" rx="10" ry="7"/><ellipse cx="150" cy="34" rx="7" ry="5"/><ellipse cx="156" cy="66" rx="5" ry="4"/><ellipse cx="48" cy="82" rx="5" ry="4"/><ellipse cx="108" cy="82" rx="4" ry="3"/></g></svg><button id="again" type="button">Alles schoon</button></div>
+</section>
+
+<section id="diensten" style="background:var(--blush)"><h2 class="kopd">Dit maken wij schoon</h2><div class="tegels" id="tegels"></div>
+<div class="ook"><div><h3>Vloeren</h3><p>Harde vloeren en tapijt: schoonmaken, onderhouden en beschermen. Prijs op aanvraag.</p></div><div><h3>Banken, tapijt en matrassen</h3><p>Dieptereiniging, ook van vlekken en geuren, doet onze vaste partner Cleaning-service-Sloos.</p></div></div></section>
+
+<section class="berry eerlijk">
+<h2>Wij zeggen vooraf wat wel en niet kan</h2>
+<div><p>U hoort eerst wat haalbaar is, wat de beste aanpak is en wat het kost. Daarna pas gaan we aan de slag.</p><p>We werken op tijden die u uitkomen, ook 's avonds en op zaterdag. Zo kan uw werk gewoon doorgaan.</p></div>
+</section>
+
+<section class="vragen" id="vragen">
+<h2>Goed om te weten</h2>
+<div>
+<details open><summary>Kunt u met spoed komen?</summary><p>Bel 06 43 50 45 28, dan bespreken we wat er kan. Spoed kost vanaf € 100 per uur voor twee schoonmakers, exclusief btw.</p></details>
+<details><summary>Maakt u ook banken, tapijt en matrassen schoon?</summary><p>Ja, dat doet onze vaste partner Cleaning-service-Sloos. Ook voor vlekken en geuren.</p></details>
+<details><summary>Voor welke bedrijven werkt u?</summary><p>Onder andere voor kantoren, bedrijfsruimtes en winkels. Ook woningen maken we schoon.</p></details>
+<details><summary>Hoe maak ik een afspraak?</summary><p>Bel of app 06 43 50 45 28, mail naar info@doublecleanservices.nl of vul het formulier hieronder in.</p></details>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="cg">
+<div><h2>Bel of app ons</h2>
+<a class="tel" href="tel:+31643504528">06 43 50 45 28</a>
+<a href="mailto:info@doublecleanservices.nl">info@doublecleanservices.nl</a>
+<dl><dt>Ma t/m za</dt><dd>07.00 tot 22.00 uur</dd><dt>Zondag</dt><dd>op afspraak</dd><dt>Adres</dt><dd>Dobbedreef 11A, 2331 MK Leiden</dd></dl>
+<p class="note">Onder de pagina's van de huidige site staan reacties van verkopers van nepreviews. Hier is dat reactieveld weg.</p></div>
+<form class="f" id="form">
+<label for="fn">Naam<input id="fn" autocomplete="name" required></label>
+<label for="fc">E-mail of telefoon<input id="fc" required></label>
+<label for="fb">Wat mogen wij schoonmaken?<textarea id="fb" required></textarea></label>
+<button class="btn">Verstuur aanvraag</button>
+<p id="fs" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+<footer><span class="logo" role="img" aria-label="Double Clean"></span><p class="maker" id="maker"><b>Dit ontwerp is gemaakt door Atelier Gretig.</b> Vind je het mooi? Dan maak ik het graag met je af: <a href="mailto:info@ateliergretig.nl">info@ateliergretig.nl</a>. Het ontwerp of de code overnemen of laten namaken, ook gedeeltelijk, mag alleen met mijn schriftelijke toestemming. Wie dat zonder toestemming doet of laat doen, stel ik aansprakelijk voor de schade. Logo, foto’s en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.</p></footer>
+
+<button class="btn" id="ask" type="button">Stel een vraag</button>
+<div id="chat" role="dialog" aria-label="Digitale assistent" hidden><div><span>Digitale assistent (demo)</span><button id="cx" type="button">Sluit</button></div><div id="log" aria-live="polite"></div><div id="sug"></div><form id="cf"><input id="ci" aria-label="Uw vraag" placeholder="Typ uw vraag" autocomplete="off"><button class="btn">Vraag</button></form></div>
+
+<script>
+const $=i=>document.getElementById(i),eur=n=>"€\u00a0"+n.toLocaleString("nl-NL");
+const STIL=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* ---------- schoonvegen ---------- */
+/* vlakken in de foto: links, boven, rechts, onder (0 tot 1) */
+const TAKEN=[["Ramen gewassen",.63,.12,.99,.5],["Keuken ontvet en stofvrij",.07,.28,.43,.62],["Vloer gestofzuigd en gedweild",.08,.66,.98,.98]];
+$("taken").innerHTML=TAKEN.map(t=>`<li>${t[0]}</li>`).join("");
+const vl=$("vlak"),cv=$("vuil"),C=cv.getContext("2d"),sp=$("sponge"),G=36;
+const vuil=new Image;let W,H,K,B,cells,last=null,schoon=false,auto=0;
+function vies(){W=vl.clientWidth;H=vl.clientHeight;cv.width=W;cv.height=H;const s=Math.max(W/1536,H/1024);K={x:(W-1536*s)/2,y:(H-1024*s)/2,s};
+ B=Math.min(W,H)*.15;C.globalCompositeOperation="source-over";C.globalAlpha=1;C.drawImage(vuil,K.x,K.y,1536*s,1024*s);cells=new Uint8Array(G*G);schoon=false;last=null;tik()}
+function veeg(x,y){const p=last||[x,y],k=Math.max(1,Math.ceil(Math.hypot(x-p[0],y-p[1])/(B*.25)));C.globalCompositeOperation="destination-out";
+ for(let i=1;i<=k;i++){const a=p[0]+(x-p[0])*i/k,b=p[1]+(y-p[1])*i/k,g=C.createRadialGradient(a,b,B*.55,a,b,B);g.addColorStop(0,"#000");g.addColorStop(1,"#0000");C.fillStyle=g;C.fillRect(a-B,b-B,B*2,B*2);
+  const r=B*.8;for(let gy=0;gy<G;gy++)for(let gx=0;gx<G;gx++)if(Math.hypot((gx+.5)/G*W-a,(gy+.5)/G*H-b)<r)cells[gy*G+gx]=1}
+ last=[x,y]}
+function tik(){let alles=true;TAKEN.forEach((t,n)=>{let a=0,b=0;for(let gy=0;gy<G;gy++)for(let gx=0;gx<G;gx++){const u=((gx+.5)/G*W-K.x)/K.s/1536,v=((gy+.5)/G*H-K.y)/K.s/1024;if(u>t[1]&&u<t[3]&&v>t[2]&&v<t[4]){a++;b+=cells[gy*G+gx]}}
+  const ok=schoon||a>0&&b/a>.72;$("taken").children[n].classList.toggle("ok",ok);alles=alles&&ok});
+ if(alles&&!schoon)klaar();$("again").textContent=schoon?"Nog een keer":"Alles schoon"}
+function klaar(){schoon=true;auto++;last=null;sp.style.opacity=0;let a=0;const f=()=>{if(!schoon)return;C.globalCompositeOperation="destination-out";C.fillStyle="rgba(0,0,0,.16)";C.fillRect(0,0,W,H);if(++a<26&&!STIL)requestAnimationFrame(f);else C.clearRect(0,0,W,H)};f();tik()}
+const pak=(x,y)=>{sp.style.opacity=1;sp.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${Math.sin(x/70)*9}deg)`};
+/* de spons doet een klein stukje voor */
+function voordoen(){const id=++auto,t0=performance.now(),P=t=>[W*(.2+.6*(1-Math.cos(t*Math.PI*2))/2),H*(.62+.16*t)];last=null;if(STIL){for(let t=0;t<=.5;t+=.02)veeg(...P(t));last=null;tik();return}
+ const f=n=>{if(id!==auto)return;const t=Math.min(1,(n-t0)/1900),[x,y]=P(t);veeg(x,y);pak(x,y);tik();if(schoon)return;if(t<1)requestAnimationFrame(f);else{last=null;sp.style.opacity=0}};requestAnimationFrame(f)}
+vl.onpointermove=e=>{if(!cells||schoon)return;auto++;const b=vl.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;veeg(x,y);pak(x,y);tik()};
+vl.onpointerleave=vl.onpointercancel=()=>{last=null;sp.style.opacity=0};
+$("again").onclick=()=>{if(!cells)return;if(schoon){vies();voordoen()}else klaar()};
+$("again").onpointermove=e=>e.stopPropagation();
+vuil.onload=()=>{vies();const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();voordoen()}},{threshold:.5});io.observe(vl);
+ let bw=innerWidth;addEventListener("resize",()=>{if(innerWidth===bw)return;bw=innerWidth;auto++;const was=schoon;vies();if(was){schoon=true;C.clearRect(0,0,W,H);tik()}})};
+vuil.src="doubleclean/keuken-voor.webp";
+
+/* ---------- prijs, tarieven van de huidige site ---------- */
+const uur=n=>String(n).replace(".",",")+" uur";
+const T=[
+{n:"Kantoor of bedrijf",l:"Hoe lang zijn we met z'n tweeën bezig?",a:1,b:8,s:.5,v:2,p:90,d:1,duo:1,t:"Per keer, voor twee schoonmakers samen: € 90 per uur."},
+{n:"Oplevering",l:"Hoe groot is het pand?",a:20,b:400,s:10,v:80,m:[7,10],e:" m²",t:"Na een verhuizing of verbouwing: € 7 tot € 10 per m²."},
+{n:"Sanitair",l:"Hoeveel ruimtes?",a:1,b:10,s:1,v:2,p:150,van:1,e:" ruimte",t:"Grondige reiniging, vanaf € 150 per ruimte."},
+{n:"Spoed",l:"Hoe lang zijn we met z'n tweeën bezig?",a:1,b:8,s:.5,v:3,p:100,d:1,van:1,t:"Voor twee schoonmakers samen: vanaf € 100 per uur. Bel ons om te horen wat er kan."}];
+let k=0;const sl=$("sl");
+$("kies").innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}">${t.n}</button>`).join("");
+function kies(i){k=i;const t=T[i];sl.min=t.a;sl.max=t.b;sl.step=t.s;sl.value=t.v;[...$("kies").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));reken()}
+const hoeveel=()=>{const t=T[k],v=+sl.value;return t.d?uur(v):v+t.e+(t.e===" ruimte"&&v>1?"s":"")};
+const prijs=()=>{const t=T[k],v=+sl.value;return t.m?`${eur(v*t.m[0])} tot ${eur(v*t.m[1])}`:(t.van?"vanaf ":"")+eur(v*t.p)};
+function reken(){const t=T[k],v=+sl.value;t.v=v;sl.style.setProperty("--v",(v-t.a)/(t.b-t.a)*100+"%");$("sn").textContent=t.l;$("so").textContent=hoeveel();sl.setAttribute("aria-valuetext",hoeveel());
+ $("som").innerHTML=t.m?`<small>vanaf</small>${eur(v*t.m[0])}`:(t.van?"<small>vanaf</small>":"")+eur(v*t.p);
+ $("uitleg").textContent=(t.m?`Reken op ${prijs()}. `:"")+t.t+" Exclusief btw. Dit is een richtprijs, de precieze prijs staat in uw offerte.";
+ $("duur").hidden=!t.duo;if(t.duo){const p=eur(v*t.p),m=Math.max(8,v*2);$("d1").textContent=`Eén schoonmaker: ${uur(v*2)}, ${p}`;$("d2").textContent=`Twee schoonmakers: ${uur(v)}, ${p}`;$("b1").style.width=v*2/m*100+"%";$("b2").style.width=v/m*100+"%"}}
+$("kies").onclick=e=>{if(e.target.dataset.i)kies(+e.target.dataset.i)};sl.oninput=reken;
+$("offerte").onclick=()=>{$("fb").value=`${T[k].n}, ${hoeveel()}. Richtprijs op de site: ${prijs()} exclusief btw.`};
+
+$("tegels").innerHTML=[["doubleclean/kantoor.webp","Kantoor en bedrijf","€\u00a090 per uur, met twee","Bureaus, keuken, sanitair en vloeren. Elke week, om de week of elke maand.","Een licht kantoor met lege, schone bureaus"],["doubleclean/sanitair.webp","Sanitair","vanaf €\u00a0150 per ruimte","Toiletten en wasruimtes grondig schoon en ontsmet.","Een schone toiletruimte met een stenen wastafel"],["doubleclean/keuken-na.webp","Oplevering","€\u00a07 tot €\u00a010 per m²","Klaar voor de volgende bewoner of gebruiker, na verhuizing, nieuwbouw of verbouwing.","Een lege witte keuken, schoon opgeleverd"],["doubleclean/woning.webp","Woningen","prijs op aanvraag","Reguliere schoonmaak bij u thuis, of een eindschoonmaak.","Een opgeruimde woonkamer met schone ramen"]].map(([i,a,b,c,alt])=>`<article><img src="${i}" alt="${alt}" width="1536" height="1024" loading="lazy"><div><h3>${a}</h3><b>${b}</b></div><p>${c}</p></article>`).join("");
+
+$("form").onsubmit=e=>{e.preventDefault();$("fs").textContent="Dit is een demo. Uw aanvraag is niet verstuurd of bewaard."};
+
+/* ---------- assistent met vaste antwoorden ---------- */
+const QA=[[/spoed|vandaag|morgen|snel/i,"Bel voor spoed 06 43 50 45 28, dan hoort u wat er kan. Het kost vanaf € 100 per uur voor twee schoonmakers, exclusief btw."],[/bank|tapijt|matras|meubel|vlek|geur/i,"Dieptereiniging van banken, tapijt en matrassen doet onze vaste partner Cleaning-service-Sloos."],[/oplever|verhui|verbouw|nieuwbouw/i,"Een opleveringsschoonmaak kost € 7 tot € 10 per m², exclusief btw. Voor 80 m² is dat € 560 tot € 800."],[/sanitair|toilet|wc|badkamer/i,"Sanitaire reiniging kost vanaf € 150 per ruimte, exclusief btw."],[/woning|thuis|huis/i,"Ja, we maken ook woningen schoon. Laat uw gegevens achter, dan krijgt u een prijs op maat."],[/twee|tweeën|dubbel/i,"We komen standaard met z'n tweeën. Het werk is dan in de helft van de tijd klaar, voor dezelfde prijs."],[/prijs|kost|tarief|kantoor|duur/i,"Kantoorschoonmaak kost € 90 per uur voor twee schoonmakers samen, exclusief btw."],[/open|zondag|zaterdag|avond|weekend|tijd/i,"We werken maandag tot en met zaterdag van 07.00 tot 22.00 uur, en zondag op afspraak."],[/waar|leiden|regio|gebied/i,"We werken in Leiden en omgeving."],[/afspraak|offerte|bel|mail|contact|app/i,"Bel of app 06 43 50 45 28, of mail naar info@doublecleanservices.nl."]];
+const say=(t,me)=>{const p=document.createElement("p");p.textContent=t;if(me)p.className="me";$("log").append(p);$("log").scrollTop=1e6};
+const vraag=t=>{say(t,1);const a=QA.find(a=>a[0].test(t));setTimeout(()=>say(a?a[1]:"Dat weet ik in deze demo nog niet. De echte assistent leert de antwoorden van Double Clean zelf."),350)};
+$("ask").onclick=()=>{$("chat").hidden=false;$("ask").hidden=true;if(!$("log").children.length){say("Hallo! Ik ben de digitale assistent van Double Clean. Wat wilt u weten?");$("sug").innerHTML=["Wat kost een kantoor?","Kunt u met spoed komen?","Doet u ook opleveringen?"].map(s=>`<button type="button">${s}</button>`).join("")}$("ci").focus()};
+$("sug").onclick=e=>{if(e.target.tagName==="BUTTON"){vraag(e.target.textContent);e.target.remove()}};
+const dicht=()=>{$("chat").hidden=true;$("ask").hidden=false;$("ask").focus({preventScroll:true})};$("cx").onclick=dicht;
+$("cf").onsubmit=e=>{e.preventDefault();const v=$("ci").value.trim();if(v){$("ci").value="";vraag(v)}};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden)dicht()});
+$("tog").onclick=()=>{const o=document.body.classList.toggle("notes");$("tog").textContent=o?"Verberg uitleg":"Toon uitleg";$("tog").setAttribute("aria-pressed",o)};
+kies(0);
+</script>
+</body>
+</html>
