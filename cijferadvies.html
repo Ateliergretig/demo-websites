@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!--
+  Ontwerp en code: Atelier Gretig, 2026. Dit is een demo, geen vrij te gebruiken sjabloon.
+  Overnemen of namaken, ook gedeeltelijk, mag alleen met schriftelijke toestemming vooraf: info@ateliergretig.nl
+  Logo, foto's en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CijferAdvies Leiden: een boekhouder die vooruitkijkt (concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Administratiekantoor in Leiden voor zzp'ers en mkb. Concept voor een nieuwe website.">
+<link rel="preload" as="font" type="font/woff2" href="cijferadvies/sofia-sc.woff2" crossorigin>
+<style>
+@font-face{font-family:SofiaSC;src:url(cijferadvies/sofia-sc.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:Sofia;src:url(cijferadvies/sofia.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{color-scheme:light;--ink:#1d1a33;--blue:#84a7d4;--sky:#b4cbe8;--paper:#eef3fa;--gold:#c7ab76;--gut:max(4.5vw,20px);--pad:clamp(80px,10vw,150px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--ink);font:400 19px/1.5 Sofia,sans-serif;overflow-x:clip}
+h1,h2{font-family:SofiaSC,Sofia,sans-serif;font-weight:750;line-height:.98;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h2{font-size:clamp(42px,5.6vw,88px)}
+p{margin:0;text-wrap:pretty}a{color:inherit}img{display:block}
+button,input{font:inherit;color:inherit}button,summary{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:#fff;color:var(--ink)}.btn:active{transform:scale(.97)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.o:hover{background:#fff}
+.bar{background:#fff3c4;color:#4d3d00;font-size:14px;line-height:1.35;text-align:center;padding:3px 14px}
+.bar button{background:none;border:0;text-decoration:underline;font-weight:700;padding:7px}
+.note{display:none;background:#fff3c4;color:#4d3d00;font:600 15px/1.4 Sofia,sans-serif;letter-spacing:0;padding:8px 13px;max-width:520px;margin-top:18px}
+.notes .note{display:block}
+
+.hero{background:var(--blue);min-height:max(620px,calc(100svh - 110px));display:flex;flex-direction:column;overflow:hidden;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut) 0}
+header img{width:176px;height:auto}
+nav{display:flex;align-items:center;gap:34px;font-weight:650}
+nav a:not(.btn){text-decoration:none;padding:12px 0}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.hero .t{padding:clamp(28px,5.5vh,64px) var(--gut) 0;position:relative;z-index:2}
+.hero h1{font-size:clamp(50px,min(7.4vw,12.5vh),124px);max-width:11.5em}
+.hero .t p{font-size:clamp(19px,1.7vw,24px);margin:20px 0 26px}
+.city{margin-top:auto;height:clamp(260px,41vh,470px);position:relative}
+.city svg,.mirror svg{position:absolute;right:0;bottom:0;height:100%;width:auto;aspect-ratio:1600/500;overflow:visible}
+.city svg{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+
+@media(min-width:761px){.city{top:0}.hero .t{margin-bottom:-120px}}
+.year{background:var(--ink);color:#fff;position:relative;padding:clamp(150px,17vw,230px) var(--gut) var(--pad)}
+.mirror{position:absolute;inset:0 0 auto;height:clamp(90px,14vh,150px);overflow:hidden;opacity:.34;pointer-events:none}
+.mirror svg{bottom:auto;top:0;height:auto;fill:none;stroke:var(--blue);stroke-width:3;transform-origin:0 0}
+.yh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who button{min-height:50px;padding:6px 22px;border:2px solid #ffffff70;border-radius:6px;background:none;font-weight:650;transition:background .2s,color .2s}
+.who button:hover{border-color:#fff}.who button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.who i{width:1px;margin:8px 6px;background:#ffffff50}
+.now{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:auto 1fr;gap:4px 34px;align-items:end;min-height:112px}
+.now b{font:750 clamp(52px,7.4vw,112px)/.9 SofiaSC,sans-serif;letter-spacing:-.025em;color:var(--gold);white-space:nowrap}
+.now p{font-size:clamp(20px,2vw,28px);line-height:1.25;font-weight:600;max-width:32ch}.now span{display:block;font-size:18px;font-weight:400;color:var(--sky)}
+.line{position:relative;height:clamp(250px,27vw,370px);margin-top:10px;border-radius:6px}
+.line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.line text{fill:var(--sky);stroke:none;font:500 16px Sofia,sans-serif}
+.line input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.line:focus-within:has(:focus-visible){outline:3px solid var(--gold);outline-offset:10px}
+.dates{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 34px}
+.dates button{width:100%;height:100%;text-align:left;background:none;border:0;border-top:1px solid #ffffff38;padding:13px 0 18px;line-height:1.35;display:flex;flex-direction:column;justify-content:start}
+.dates b{display:block;font-weight:700}.dates button:hover b,.dates [aria-current] b{color:var(--gold)}.dates [aria-current]{border-color:var(--gold)}
+.fine{font-size:16px;color:var(--sky);margin-top:26px;max-width:74ch}
+
+.dienst{background:var(--paper);padding:var(--pad) var(--gut)}
+.dienst details{border-bottom:2px solid var(--ink)}.dienst h2{margin-bottom:clamp(34px,4vw,60px)}
+.dienst summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;font:700 clamp(27px,3.5vw,54px)/1.08 SofiaSC,sans-serif;letter-spacing:-.018em;transition:padding .25s}
+.dienst summary::-webkit-details-marker{display:none}
+.dienst summary svg{flex:none;width:.62em;height:.62em;transition:transform .25s}
+.dienst [open] summary svg{transform:rotate(45deg)}
+@media(hover:hover){.dienst summary:hover{padding-left:18px}}
+.dienst ul{list-style:none;margin:0;padding:6px 0 34px;columns:3 240px;column-gap:40px;font-size:20px}
+.dienst li{break-inside:avoid;padding:5px 0}
+
+.pat{background:var(--gold);padding:var(--pad) var(--gut);display:grid;grid-template-columns:1fr auto;gap:40px 6vw;align-items:end}
+.pat blockquote{margin:0;font:750 clamp(42px,6.6vw,108px)/.98 SofiaSC,sans-serif;letter-spacing:-.024em;text-wrap:balance;grid-column:1/-1}
+.pat .p{display:flex;align-items:center;gap:22px}.pat img{width:132px;height:132px;border-radius:50%}
+.pat .p b{display:block;font-size:24px}
+.pat .r{max-width:32ch}
+
+.con{background:var(--blue);padding:var(--pad) var(--gut);position:relative;overflow:hidden}
+.con .q{position:absolute;right:var(--gut);top:clamp(40px,5vw,70px);height:clamp(170px,31vw,470px);width:auto;fill:#fff}
+.tel{display:inline-block;font:800 clamp(52px,12.2vw,205px)/1 SofiaSC,sans-serif;letter-spacing:-.035em;text-decoration:none;margin:clamp(26px,5vw,80px) 0 26px -.03em;position:relative;white-space:nowrap}
+.tel:hover{color:#fff}
+.con address{font-style:normal;display:flex;flex-wrap:wrap;gap:20px 60px;font-size:21px;position:relative}
+.con address a{display:inline-block;padding:4px 0;text-underline-offset:5px}
+footer{background:var(--ink);color:var(--sky);padding:44px var(--gut) 104px;font-size:16px}
+.maker{max-width:78ch}.maker b{color:#fff}
+
+#ask{position:fixed;right:20px;bottom:20px;z-index:30;box-shadow:0 0 0 2px #ffffff90}
+#chat{position:fixed;right:20px;bottom:20px;z-index:40;width:400px;height:min(600px,calc(100dvh - 40px));background:#fff;border-radius:10px;box-shadow:0 18px 60px #1d1a3366;display:flex;flex-direction:column;overflow:hidden}
+#chat .row{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;padding:8px 8px 8px 20px;font-size:20px}
+#chat .row button{background:none;border:0;width:46px;height:46px}
+#log{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.4}
+#log p{background:var(--paper);padding:10px 14px;border-radius:8px;max-width:86%;align-self:start}#log .me{background:var(--blue);align-self:end}
+#sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}#sug button{border:2px solid var(--ink);background:none;border-radius:6px;padding:7px 12px;font-size:16px;font-weight:600}
+#chat form{display:flex;gap:8px;padding:12px;border-top:1px solid #1d1a3325}#ci{flex:1;min-height:48px;border:2px solid #1d1a3370;border-radius:6px;padding:4px 14px;background:#fff}#chat .btn{min-height:48px;padding:4px 18px}#chat .btn:hover{background:#3a3560;color:#fff}
+
+@media(max-width:760px){
+nav a:not(.btn){display:none}header img{width:140px}nav .btn{min-height:48px;padding:4px 18px}
+.cta .btn{padding:8px 18px}
+.hero{min-height:max(600px,calc(100svh - 80px))}.city{height:clamp(230px,38vh,330px)}
+.now{grid-template-columns:1fr;gap:10px;align-content:start;min-height:150px}.who i{display:none}.who button{padding:6px 16px}
+.line{height:210px;margin-inline:calc(var(--gut)*-1 + 12px)}.line text{font-size:14px}
+.dates{margin-top:30px}
+.pat{grid-template-columns:1fr}.pat img{width:104px;height:104px}
+.con .q{top:auto;bottom:56px;height:180px}
+#chat{right:0;bottom:0;width:100vw;height:min(86dvh,620px);border-radius:12px 12px 0 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Concept, niet de officiële website van CijferAdvies. De chat is een demo. <button id="tog" type="button" aria-pressed="false">Toon uitleg</button></div>
+<main>
+<section class="hero" id="top">
+<header><a href="#top" aria-label="CijferAdvies, naar boven"><img src="cijferadvies/logo.svg" alt="CijferAdvies, omdat bij cijfers advies hoort" width="176" height="100"></a>
+<nav aria-label="Menu"><a href="#jaar">Jouw jaar</a><a href="#diensten">Diensten</a><a href="#patrick">Patrick</a><a class="btn" href="tel:+31653995200">Bel Patrick</a></nav></header>
+<div class="t"><h1>Een boekhouder die met&nbsp;je vooruitkijkt</h1><p>Administratiekantoor in Leiden, voor zzp’ers en mkb.</p><div class="cta"><a class="btn" href="#jaar">Bekijk jouw jaar</a><button class="btn o" type="button" id="ask2">Stel een vraag</button></div>
+<div class="note">De veer uit je logo tekent Leiden in één lijn. De zin is jouw eigen verhaal: boekhouden is achteruitkijken, jij kijkt liever vooruit.</div></div>
+<div class="city" aria-hidden="true"><svg id="city" viewBox="0 0 1600 500"><defs><clipPath id="cp"><rect id="cr" x="-40" y="-60" width="1700" height="600"/></clipPath></defs>
+<path id="fil" fill="#b4cbe8" stroke="none" clip-path="url(#cp)"/><g id="det" stroke-width="3"></g><path id="ln"/><g id="sail"></g><path id="q" fill="#fff" stroke="none" fill-rule="evenodd" d="M 1626 1 C 1625.175 1.533, 1623.244 1.976, 1621.709 1.985 C 1615.884 2.017, 1598.773 8.143, 1584.928 15.155 C 1562.619 26.453, 1545.100 46.319, 1541.133 64.816 C 1538.578 76.728, 1540.051 92.342, 1544.559 101.148 C 1547.822 107.519, 1559.112 117.169, 1572.935 125.401 C 1586.907 133.721, 1598 141.547, 1598 143.085 C 1598 144.661, 1594.093 144.087, 1589.710 141.867 C 1584.215 139.082, 1573.602 131.952, 1560.797 122.441 C 1551.756 115.726, 1544.214 111, 1542.540 111 C 1541.633 111, 1541.939 127.886, 1542.965 134.385 C 1543.495 137.748, 1544.424 145.225, 1545.029 151 C 1545.634 156.775, 1546.523 163.075, 1547.005 165 C 1547.487 166.925, 1548.601 172.100, 1549.481 176.500 C 1552.682 192.510, 1553.869 196.749, 1558.303 208 C 1569.408 236.182, 1587.322 254.862, 1611.417 263.387 C 1612.850 263.894, 1613.047 264.353, 1612.197 265.203 C 1610.264 267.136, 1601.059 263.565, 1588.500 256.009 C 1580.760 251.353, 1573.862 248.208, 1569.750 247.460 C 1565.584 246.702, 1565.101 247.735, 1566.879 253.601 C 1567.362 255.195, 1568.779 259.875, 1570.028 264 C 1581.331 301.340, 1592.013 323.041, 1607.224 339.565 C 1620.566 354.059, 1642.846 365.771, 1660.816 367.739 C 1664.101 368.099, 1664.997 368.565, 1664.566 369.688 C 1664.255 370.499, 1664 371.352, 1664 371.582 C 1664 372.696, 1655.792 371.768, 1650 370 C 1641.959 367.545, 1635.183 367.361, 1634.333 369.574 C 1633.483 371.788, 1635.843 378.529, 1639.733 385 C 1643.930 391.982, 1650.347 400.214, 1665.720 418.336 C 1670.907 424.450, 1680.269 437.907, 1689.489 452.500 C 1715.991 494.449, 1734.599 511.257, 1763.260 519.134 C 1768.064 520.455, 1768.703 521.523, 1765.788 523.362 C 1764.668 524.069, 1762.649 523.867, 1758.983 522.683 C 1753.152 520.800, 1749.232 520.568, 1747.008 521.974 C 1745.282 523.065, 1745.139 522.911, 1754 529.536 C 1757.575 532.209, 1771.975 545.692, 1786 559.499 C 1800.025 573.305, 1814.200 586.829, 1817.500 589.551 C 1820.800 592.273, 1823.725 594.791, 1824 595.146 C 1824.275 595.501, 1828.916 598.722, 1834.313 602.304 C 1845.908 609.998, 1865.946 620.055, 1889.500 630.002 C 1911.937 639.477, 1933.732 650.253, 1936 652.992 C 1936.275 653.325, 1938.075 654.669, 1940 655.980 C 1941.925 657.292, 1945.188 660.047, 1947.250 662.104 L 1951 665.843 1950.910 680.171 C 1950.780 701.136, 1948.681 726.384, 1946.063 738.500 C 1945.469 741.250, 1944.732 744.850, 1944.427 746.500 C 1943.361 752.252, 1939.852 766.880, 1936.870 778 C 1933.312 791.271, 1930.915 801.308, 1929.348 809.500 C 1928.506 813.900, 1927.409 818.281, 1926.909 819.236 C 1926.409 820.191, 1926 821.654, 1926 822.486 C 1926 825.117, 1927.709 824.127, 1928.996 820.750 C 1929.677 818.962, 1930.820 816.150, 1931.535 814.500 C 1932.251 812.850, 1933.590 809.475, 1934.511 807 C 1935.432 804.525, 1936.594 801.487, 1937.093 800.250 C 1939.570 794.105, 1943.009 784.327, 1943.687 781.500 C 1943.951 780.400, 1944.538 778.600, 1944.991 777.500 C 1945.444 776.400, 1946.348 773.250, 1947 770.500 C 1947.652 767.750, 1948.542 764.600, 1948.979 763.500 C 1949.415 762.400, 1950.325 759.475, 1951 757 C 1951.675 754.525, 1952.597 751.600, 1953.048 750.500 C 1953.499 749.400, 1954.410 746.700, 1955.072 744.500 C 1955.735 742.300, 1956.631 739.600, 1957.064 738.500 C 1957.498 737.400, 1960.619 728.175, 1964 718 C 1967.381 707.825, 1970.535 698.600, 1971.008 697.500 C 1971.482 696.400, 1972.740 692.800, 1973.805 689.500 C 1974.870 686.200, 1977.129 679.225, 1978.826 674 C 1981.789 664.873, 1982.737 661.572, 1987.158 645 C 1996.347 610.547, 1999.441 585.902, 1999.460 547 C 1999.477 512.733, 1997.192 491.505, 1991.011 468.500 C 1986.919 453.268, 1986.874 453.119, 1985.013 448.500 C 1984.569 447.400, 1983.225 443.575, 1982.026 440 C 1980.826 436.425, 1979.252 432.150, 1978.528 430.500 C 1968.839 408.427, 1967.471 405.564, 1958.949 389.500 C 1952.953 378.199, 1945.613 365.754, 1935.151 349.151 C 1931.218 342.908, 1928 337.602, 1928 337.358 C 1928 337.115, 1927.538 336.372, 1926.973 335.708 C 1925.821 334.353, 1909.665 309.265, 1903.012 298.500 C 1894.705 285.059, 1893.964 284, 1892.863 284 C 1891.673 284, 1892.193 299.518, 1893.525 303.750 C 1894.804 307.812, 1892.372 306.115, 1889.943 301.250 C 1881.275 283.892, 1864.684 265.098, 1839.500 244.109 C 1815.372 224, 1805.314 216, 1804.163 216 C 1802.998 216, 1803.394 220.034, 1805.086 225.399 C 1806.207 228.956, 1806.308 241.768, 1805.204 240.450 C 1804.766 239.928, 1803.829 237.700, 1803.120 235.500 C 1802.412 233.300, 1800.970 229.592, 1799.916 227.261 C 1798.862 224.929, 1798 222.379, 1798 221.594 C 1798 220.809, 1797.662 220.017, 1797.250 219.833 C 1796.838 219.650, 1794.532 215.675, 1792.126 211 C 1782.616 192.517, 1769.763 176.850, 1735.932 142.500 C 1723.473 129.850, 1711.529 117.484, 1709.390 115.020 C 1707.250 112.555, 1704.674 109.630, 1703.664 108.520 C 1702.654 107.409, 1698.217 101.438, 1693.803 95.250 C 1689.389 89.062, 1685.432 84, 1685.011 84 C 1683.868 84, 1682.271 86.234, 1681.794 88.500 C 1681.491 89.935, 1680.270 88.239, 1677.475 82.500 C 1673.641 74.630, 1670.525 69.346, 1658.013 49.500 C 1647.447 32.742, 1637.681 12.402, 1635.565 2.750 C 1635.038 0.345, 1634.494 0.002, 1631.231 0.015 C 1629.179 0.024, 1626.825 0.467, 1626 1 M 1812.670 332 C 1814.641 335.032, 1826.744 349.863, 1837.968 363 C 1879.942 412.129, 1904.165 445.041, 1922.240 477.500 C 1927.026 486.095, 1939.578 512.219, 1941.939 518.500 C 1943.180 521.800, 1944.661 525.625, 1945.231 527 C 1947.154 531.638, 1947.831 533.492, 1948.336 535.500 C 1948.613 536.600, 1949.813 540.650, 1951.003 544.500 C 1953.679 553.155, 1956.866 565.861, 1958.026 572.500 C 1958.507 575.250, 1959.376 579.975, 1959.958 583 C 1963.479 601.313, 1964.515 638.083, 1962.184 662 C 1960.210 682.261, 1959.648 696, 1960.794 696 C 1961.337 696, 1962.023 694.538, 1962.318 692.750 C 1962.614 690.962, 1963.350 687.475, 1963.954 685 C 1969.740 661.291, 1971.881 616.225, 1968.443 590.500 C 1967.635 584.450, 1966.731 577.700, 1966.434 575.500 C 1964.902 564.130, 1956.647 534.085, 1952.381 524.349 C 1951.621 522.616, 1951 520.904, 1951 520.544 C 1951 519.926, 1950.303 518.310, 1944.292 505 C 1924.347 460.829, 1895.637 421.294, 1836.500 356.562 C 1824.375 343.290, 1811.145 329.653, 1812.670 332"/></svg></div>
+</section>
+
+<section class="year" id="jaar"><div class="mirror" aria-hidden="true"><svg id="mir" viewBox="0 0 1600 500"><path id="mp"/></svg></div>
+<div class="yh"><h2>Jouw 2027<br>in één lijn</h2><div class="who" role="group" aria-label="Wat voor bedrijf heb je?"><button type="button" data-t="zzp" aria-pressed="true">Zzp’er</button><button type="button" data-t="bv" aria-pressed="false">Bv</button><i></i><button type="button" id="pers" aria-pressed="false">Met personeel</button></div></div>
+<div class="note">Dit is nieuw. Bezoekers zien meteen wat er dit jaar op hen afkomt. Sleep de veer door het jaar of tik op een datum.</div>
+<div class="now"><b id="nd"></b><p><span id="nx"></span><em id="nt" style="font-style:normal"></em></p></div>
+<div class="line" id="line"><svg id="ys" aria-hidden="true"></svg><input type="range" id="rg" min="0" max="364" value="0" aria-label="Sleep de veer door 2027"></div>
+<ul class="dates" id="dl"></ul>
+<p class="fine">Uiterste data bij btw-aangifte per kwartaal, loonaangifte per maand en een boekjaar dat gelijk is aan het kalenderjaar. Bron: Belastingdienst en KVK, december 2026. Je eigen aangiftebrief gaat altijd voor.</p></section>
+
+<section class="dienst" id="diensten"><h2>Waar kan Patrick bij helpen?</h2><div id="dd"></div><div class="note">Alle diensten van je huidige pagina staan er nog, nu in acht regels in plaats van één lange lijst.</div></section>
+
+<section class="pat" id="patrick"><blockquote>“Ik ken de mensen, de mentaliteit en spreek de taal.”</blockquote>
+<div class="p"><img src="cijferadvies/patrick.webp" alt="Patrick de Jonge" width="132" height="132"><p><b>Patrick de Jonge</b>CijferAdvies Leiden</p></div>
+<p class="r">De meeste klanten komen uit Wassenaar, Voorschoten en Valkenburg.</p>
+<div class="note">Citaat uit je eigen tekst. Met een grotere foto van jou in Leiden wordt dit deel nog persoonlijker.</div></section>
+
+<section class="con" id="contact"><svg class="q" viewBox="1530 0 474 830" aria-hidden="true"><path fill-rule="evenodd" d="M 1626 1 C 1625.175 1.533, 1623.244 1.976, 1621.709 1.985 C 1615.884 2.017, 1598.773 8.143, 1584.928 15.155 C 1562.619 26.453, 1545.100 46.319, 1541.133 64.816 C 1538.578 76.728, 1540.051 92.342, 1544.559 101.148 C 1547.822 107.519, 1559.112 117.169, 1572.935 125.401 C 1586.907 133.721, 1598 141.547, 1598 143.085 C 1598 144.661, 1594.093 144.087, 1589.710 141.867 C 1584.215 139.082, 1573.602 131.952, 1560.797 122.441 C 1551.756 115.726, 1544.214 111, 1542.540 111 C 1541.633 111, 1541.939 127.886, 1542.965 134.385 C 1543.495 137.748, 1544.424 145.225, 1545.029 151 C 1545.634 156.775, 1546.523 163.075, 1547.005 165 C 1547.487 166.925, 1548.601 172.100, 1549.481 176.500 C 1552.682 192.510, 1553.869 196.749, 1558.303 208 C 1569.408 236.182, 1587.322 254.862, 1611.417 263.387 C 1612.850 263.894, 1613.047 264.353, 1612.197 265.203 C 1610.264 267.136, 1601.059 263.565, 1588.500 256.009 C 1580.760 251.353, 1573.862 248.208, 1569.750 247.460 C 1565.584 246.702, 1565.101 247.735, 1566.879 253.601 C 1567.362 255.195, 1568.779 259.875, 1570.028 264 C 1581.331 301.340, 1592.013 323.041, 1607.224 339.565 C 1620.566 354.059, 1642.846 365.771, 1660.816 367.739 C 1664.101 368.099, 1664.997 368.565, 1664.566 369.688 C 1664.255 370.499, 1664 371.352, 1664 371.582 C 1664 372.696, 1655.792 371.768, 1650 370 C 1641.959 367.545, 1635.183 367.361, 1634.333 369.574 C 1633.483 371.788, 1635.843 378.529, 1639.733 385 C 1643.930 391.982, 1650.347 400.214, 1665.720 418.336 C 1670.907 424.450, 1680.269 437.907, 1689.489 452.500 C 1715.991 494.449, 1734.599 511.257, 1763.260 519.134 C 1768.064 520.455, 1768.703 521.523, 1765.788 523.362 C 1764.668 524.069, 1762.649 523.867, 1758.983 522.683 C 1753.152 520.800, 1749.232 520.568, 1747.008 521.974 C 1745.282 523.065, 1745.139 522.911, 1754 529.536 C 1757.575 532.209, 1771.975 545.692, 1786 559.499 C 1800.025 573.305, 1814.200 586.829, 1817.500 589.551 C 1820.800 592.273, 1823.725 594.791, 1824 595.146 C 1824.275 595.501, 1828.916 598.722, 1834.313 602.304 C 1845.908 609.998, 1865.946 620.055, 1889.500 630.002 C 1911.937 639.477, 1933.732 650.253, 1936 652.992 C 1936.275 653.325, 1938.075 654.669, 1940 655.980 C 1941.925 657.292, 1945.188 660.047, 1947.250 662.104 L 1951 665.843 1950.910 680.171 C 1950.780 701.136, 1948.681 726.384, 1946.063 738.500 C 1945.469 741.250, 1944.732 744.850, 1944.427 746.500 C 1943.361 752.252, 1939.852 766.880, 1936.870 778 C 1933.312 791.271, 1930.915 801.308, 1929.348 809.500 C 1928.506 813.900, 1927.409 818.281, 1926.909 819.236 C 1926.409 820.191, 1926 821.654, 1926 822.486 C 1926 825.117, 1927.709 824.127, 1928.996 820.750 C 1929.677 818.962, 1930.820 816.150, 1931.535 814.500 C 1932.251 812.850, 1933.590 809.475, 1934.511 807 C 1935.432 804.525, 1936.594 801.487, 1937.093 800.250 C 1939.570 794.105, 1943.009 784.327, 1943.687 781.500 C 1943.951 780.400, 1944.538 778.600, 1944.991 777.500 C 1945.444 776.400, 1946.348 773.250, 1947 770.500 C 1947.652 767.750, 1948.542 764.600, 1948.979 763.500 C 1949.415 762.400, 1950.325 759.475, 1951 757 C 1951.675 754.525, 1952.597 751.600, 1953.048 750.500 C 1953.499 749.400, 1954.410 746.700, 1955.072 744.500 C 1955.735 742.300, 1956.631 739.600, 1957.064 738.500 C 1957.498 737.400, 1960.619 728.175, 1964 718 C 1967.381 707.825, 1970.535 698.600, 1971.008 697.500 C 1971.482 696.400, 1972.740 692.800, 1973.805 689.500 C 1974.870 686.200, 1977.129 679.225, 1978.826 674 C 1981.789 664.873, 1982.737 661.572, 1987.158 645 C 1996.347 610.547, 1999.441 585.902, 1999.460 547 C 1999.477 512.733, 1997.192 491.505, 1991.011 468.500 C 1986.919 453.268, 1986.874 453.119, 1985.013 448.500 C 1984.569 447.400, 1983.225 443.575, 1982.026 440 C 1980.826 436.425, 1979.252 432.150, 1978.528 430.500 C 1968.839 408.427, 1967.471 405.564, 1958.949 389.500 C 1952.953 378.199, 1945.613 365.754, 1935.151 349.151 C 1931.218 342.908, 1928 337.602, 1928 337.358 C 1928 337.115, 1927.538 336.372, 1926.973 335.708 C 1925.821 334.353, 1909.665 309.265, 1903.012 298.500 C 1894.705 285.059, 1893.964 284, 1892.863 284 C 1891.673 284, 1892.193 299.518, 1893.525 303.750 C 1894.804 307.812, 1892.372 306.115, 1889.943 301.250 C 1881.275 283.892, 1864.684 265.098, 1839.500 244.109 C 1815.372 224, 1805.314 216, 1804.163 216 C 1802.998 216, 1803.394 220.034, 1805.086 225.399 C 1806.207 228.956, 1806.308 241.768, 1805.204 240.450 C 1804.766 239.928, 1803.829 237.700, 1803.120 235.500 C 1802.412 233.300, 1800.970 229.592, 1799.916 227.261 C 1798.862 224.929, 1798 222.379, 1798 221.594 C 1798 220.809, 1797.662 220.017, 1797.250 219.833 C 1796.838 219.650, 1794.532 215.675, 1792.126 211 C 1782.616 192.517, 1769.763 176.850, 1735.932 142.500 C 1723.473 129.850, 1711.529 117.484, 1709.390 115.020 C 1707.250 112.555, 1704.674 109.630, 1703.664 108.520 C 1702.654 107.409, 1698.217 101.438, 1693.803 95.250 C 1689.389 89.062, 1685.432 84, 1685.011 84 C 1683.868 84, 1682.271 86.234, 1681.794 88.500 C 1681.491 89.935, 1680.270 88.239, 1677.475 82.500 C 1673.641 74.630, 1670.525 69.346, 1658.013 49.500 C 1647.447 32.742, 1637.681 12.402, 1635.565 2.750 C 1635.038 0.345, 1634.494 0.002, 1631.231 0.015 C 1629.179 0.024, 1626.825 0.467, 1626 1 M 1812.670 332 C 1814.641 335.032, 1826.744 349.863, 1837.968 363 C 1879.942 412.129, 1904.165 445.041, 1922.240 477.500 C 1927.026 486.095, 1939.578 512.219, 1941.939 518.500 C 1943.180 521.800, 1944.661 525.625, 1945.231 527 C 1947.154 531.638, 1947.831 533.492, 1948.336 535.500 C 1948.613 536.600, 1949.813 540.650, 1951.003 544.500 C 1953.679 553.155, 1956.866 565.861, 1958.026 572.500 C 1958.507 575.250, 1959.376 579.975, 1959.958 583 C 1963.479 601.313, 1964.515 638.083, 1962.184 662 C 1960.210 682.261, 1959.648 696, 1960.794 696 C 1961.337 696, 1962.023 694.538, 1962.318 692.750 C 1962.614 690.962, 1963.350 687.475, 1963.954 685 C 1969.740 661.291, 1971.881 616.225, 1968.443 590.500 C 1967.635 584.450, 1966.731 577.700, 1966.434 575.500 C 1964.902 564.130, 1956.647 534.085, 1952.381 524.349 C 1951.621 522.616, 1951 520.904, 1951 520.544 C 1951 519.926, 1950.303 518.310, 1944.292 505 C 1924.347 460.829, 1895.637 421.294, 1836.500 356.562 C 1824.375 343.290, 1811.145 329.653, 1812.670 332"/></svg><h2>Even kennismaken?</h2>
+<a class="tel" href="tel:+31653995200">06-53995200</a>
+<address><a href="mailto:leiden@cijferadvies.nl">leiden@cijferadvies.nl</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Mies+Ruthplaats+12+2331+RJ+Leiden" rel="noopener">Mies Ruthplaats 12<br>2331 RJ Leiden</a></address>
+<div class="note">Op je huidige pagina staat dit 06-nummer op de knop, maar wie erop tikt belt 0342-400639. Hier klopt het nummer.</div></section>
+</main>
+<footer><p class="maker" id="maker"><b>Dit ontwerp is gemaakt door Atelier Gretig.</b> Vind je het mooi? Dan maak ik het graag met je af: <a href="mailto:info@ateliergretig.nl">info@ateliergretig.nl</a>. Het ontwerp of de code overnemen of laten namaken, ook gedeeltelijk, mag alleen met mijn schriftelijke toestemming. Wie dat zonder toestemming doet of laat doen, stel ik aansprakelijk voor de schade. Logo, foto’s en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.</p></footer>
+
+<button class="btn" id="ask" type="button" hidden>Stel een vraag</button>
+<div id="chat" role="dialog" aria-label="Digitale assistent van CijferAdvies Leiden" hidden><div class="row"><b>Digitale assistent</b><button id="cx" type="button" aria-label="Sluit chat">✕</button></div><div id="log" aria-live="polite"></div><div id="sug"></div><form id="cf"><input id="ci" aria-label="Typ je vraag" placeholder="Typ je vraag" autocomplete="off"><button class="btn">Stuur</button></form></div>
+
+<script>
+const $=i=>document.getElementById(i),R=matchMedia("(prefers-reduced-motion:reduce)").matches,QS=(x,y,s)=>`translate(${x} ${y}) scale(${s}) translate(-1926 -824)`;
+/* ---------- Leiden in één lijn ---------- */
+const D="M-40 500H40V330h14v-26h14v-26h14v-26h26v26h14v26h14v26h14V500V300l55-70 55 70V500V290c0-30 25-20 28-50 2-25 15-32 27-32s25 7 27 32c3 30 28 20 28 50V500h20V350h40v-40c0-75 25-115 55-120v-34l10-46 10 46v34c30 5 55 45 55 120v40h40V500h20c30-60 60-70 105-70s75 10 105 70h15V270h90V500h30V390h30l18-150c0-28 14-40 32-40s32 12 32 40l18 150h30V500h45l-12-44c50 14 140 14 190-8l-22 52h60C1440 500 1500 470 1480 430c-15-30-50 0-25 20C1490 478 1520 400 1520 330";
+const win=(x,y,w,h,g)=>[x+w,`<rect x="${x}" y="${y}" width="${w}" height="${h}"${g?' fill="#c7ab76"':''}/>`];
+const det=[win(62,350,20,34),win(108,350,20,34,1),win(62,410,20,34,1),win(108,410,20,34),win(85,290,20,28),
+win(172,320,22,36,1),win(216,320,22,36),win(172,384,22,36),win(216,384,22,36),win(196,270,18,20),win(192,444,26,56),
+win(282,310,20,36),win(328,310,20,36,1),win(282,374,20,36,1),win(328,374,20,36),win(304,250,22,28),
+win(412,390,16,60),win(562,390,16,60),win(462,336,16,60,1),win(512,336,16,60,1),[530,'<path d="M430 310H560M390 350H600M474 500v-36a21 21 0 0 1 42 0v36"/>'],
+[800,'<path d="M660 500a30 30 0 0 1 60 0M730 500a30 30 0 0 1 60 0M650 446v-18M690 434v-20M725 430v-20M760 434v-20M800 446v-18M640 432q85-34 170 0"/>'],
+win(862,296,18,34),win(900,296,18,34,1),win(862,356,18,34,1),win(900,356,18,34),win(880,430,22,70),[935,'<path d="M838 270h104"/>'],
+[1125,'<path d="M978 390h134M988 390v-16h114v16M1033 500v-46a12 12 0 0 1 24 0v46"/>'],win(1035,330,20,30,1),win(1037,276,16,22),
+[1340,'<path d="M1235 460V130M1241 158l84 62 8 214-92 14z" fill="#fff"/><path d="M1229 140L1164 452l65-6z" fill="#c7ab76"/><path d="M1235 130l26 9-26 9M1282 446v-14h34v10"/>']];
+const ln=$("ln"),sail=$("sail");["ln","mp"].forEach(i=>$(i).setAttribute("d",D));$("fil").setAttribute("d",D.split("C1440")[0]);
+$("det").innerHTML=det.map(d=>d[1]).join("");
+sail.innerHTML='<g stroke-width="3">'+[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0 0V-150M0-34H24V-146H0M0-62H24M0-90H24M0-118H24M12-34V-146"/>`).join("")+'</g><circle r="6" fill="#1d1a33"/>';
+const L=ln.getTotalLength(),P=[];for(let i=0;i<=1400;i++){const p=ln.getPointAtLength(L*i/1400);P.push([p.x,p.y])}
+const rot=a=>sail.setAttribute("transform",`translate(1045 222) rotate(${a})`),mir=()=>{const c=$("city").getBoundingClientRect(),m=$("mir");m.style.width=c.width+"px";m.style.transform="scaleY(-.42)";m.style.top=c.height*.42+"px";m.style.transformOrigin="0 0"};
+let mx=0;P.forEach(p=>{mx=Math.max(mx,p[0]);p[2]=mx});
+const pen=k=>{const f=k*1400,i=Math.min(1399,f|0),t=f-i,a=P[i],b=P[i+1],x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;
+ln.style.strokeDasharray=k<1?`${L*k} ${L}`:"none";$("cr").setAttribute("width",k<1?a[2]+40:1700);
+[...$("det").children].forEach(e=>e.style.opacity=k>=1||a[2]>=e._x?1:0);sail.style.opacity=k>=1||a[2]>1100?1:0;
+$("q").setAttribute("transform",QS(x,y,.375)+(k<1?` rotate(${Math.sin(k*90)*5} 1926 824)`:""))};
+{let n=0;det.forEach(d=>{const c=(d[1].match(/<(rect|path)/g)||[]).length;for(let j=0;j<c;j++)$("det").children[n++]._x=d[0]})}
+mir();addEventListener("resize",mir);rot(28);
+if(R)pen(1);else{const b=$("city").getBoundingClientRect(),x0=1600*Math.max(0,-b.left)/b.width,s=Math.max(0,P.findIndex(p=>p[0]>=x0-30))/1400,T=2200+3600*(1-s);let t0;pen(s);
+let run=1;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/T),e=k<.5?2*k*k:1-(2-2*k)**2/2;if(run){pen(k<1?s+(1-s)*e:1);if(k>=1)run=0}rot(28+t*.012);if(vis||run)requestAnimationFrame(f);else on=0};
+let vis=1,on=1;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!on){on=1;requestAnimationFrame(f)}}).observe($("city"));requestAnimationFrame(f)}
+
+/* ---------- het jaar: hier pas je de data aan ---------- */
+const Y=2027,btw=[["01-31","Btw-aangifte over het vierde kwartaal van 2026"],["04-30","Btw-aangifte over het eerste kwartaal"],["07-31","Btw-aangifte over het tweede kwartaal"],["10-31","Btw-aangifte over het derde kwartaal"]].map(a=>[...a,.55]);
+const MN=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const loon=[31,28,31,30,31,30,31,31,30,31,30,31].map((d,i)=>[`${String(i+1).padStart(2,0)}-${d}`,`Loonaangifte over ${i?MN[i-1]:"december 2026"}`,.3]);
+const SET={zzp:[...btw,["05-01","Aangifte inkomstenbelasting over 2026",1]],bv:[...btw,["05-31","Aangifte vennootschapsbelasting over 2026",1],["11-08","Jaarrekening 2026 bij de KVK, als alle aandeelhouders ook bestuurder zijn",.8]]};
+const day=s=>Math.round((Date.UTC(Y,+s.slice(0,2)-1,+s.slice(3))-Date.UTC(Y,0,1))/864e5),fmt=n=>{const d=new Date(Date.UTC(Y,0,1+n));return d.getUTCDate()+" "+MN[d.getUTCMonth()]};
+let typ="zzp",pers=false,G=[],H=new Float32Array(365),pos=0,W=0,HH=0,anim;
+const X=n=>{const l=innerWidth<760?46:14;return l+(W-l-14)*n/364},Yy=h=>HH-44-h*(HH-44)*.46;
+const target=()=>{const m={};[...SET[typ],...(pers?loon:[])].forEach(([s,t,w])=>{const n=day(s);(m[n]??={n,t:[],w:0}).t.push(t);m[n].w=Math.max(m[n].w,w)});G=Object.values(m).sort((a,b)=>a.n-b.n);
+const o=new Float32Array(365);for(let i=0;i<365;i++)for(const g of G){const z=(i-g.n)/(g.w>.4?6.5:4.2);o[i]=Math.max(o[i],g.w*Math.exp(-z*z/2))}return o};
+const draw=()=>{const pt=[];for(let i=0;i<365;i++)pt.push(X(i).toFixed(1)+" "+Yy(H[i]).toFixed(1));const c=innerWidth<760;
+$("ys").innerHTML=`<path d="M${pt.slice(pos).join("L")}" stroke="#84a7d4" stroke-width="5"/><path d="M${pt.slice(0,pos+1).join("L")}" stroke="#ffffff55" stroke-width="3"/>`+G.map(g=>`<circle cx="${X(g.n)}" cy="${Yy(H[g.n])}" r="${g.w>.4?8:5}" fill="#c7ab76"/>`).join("")+MN.map((m,i)=>`<text x="${X(day(String(i+1).padStart(2,0)+"-15"))}" y="${HH-6}" text-anchor="middle">${c?m[0].toUpperCase():(i==2?"mrt":m.slice(0,3))}</text>`).join("")+`<path d="${$("q").getAttribute("d")}" fill="#fff" fill-rule="evenodd" transform="${QS(X(pos),Yy(H[pos])-4,c?.13:.2)}"/>`};
+const read=()=>{const g=G.find(g=>g.n>=pos),d=g&&g.n-pos;$("nd").textContent=g?fmt(g.n):"Klaar";$("nx").textContent=!g?"":d?`Vanaf ${fmt(pos)} nog ${d} ${d>1?"dagen":"dag"}`:"Uiterlijk deze dag";$("nt").textContent=g?g.t.join(" en ").replace(/ en Loon/," en loon"):"Dit jaar staat er niets meer open.";
+$("rg").setAttribute("aria-valuetext",fmt(pos)+(g?`, eerstvolgend: ${fmt(g.n)}, ${g.t.join(" en ")}`:""));[...$("dl").querySelectorAll("button")].forEach(b=>+b.dataset.n===g?.n?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"))};
+const go=n=>{pos=n;$("rg").value=n;read();draw()};
+const morph=()=>{const a=H.slice(),b=target();$("dl").innerHTML=G.map(g=>`<li><button type="button" data-n="${g.n}"><b>${fmt(g.n)}</b>${g.t.join("<br>")}</button></li>`).join("");read();cancelAnimationFrame(anim);
+if(R){H=b;return draw()}let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/800),e=1-(1-k)**4;for(let i=0;i<365;i++)H[i]=a[i]+(b[i]-a[i])*e;draw();if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
+const glide=n=>{cancelAnimationFrame(anim);H=target();if(R)return go(n);const a=pos;let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/700),e=1-(1-k)**3;go(Math.round(a+(n-a)*e));if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
+const size=()=>{const r=$("line").getBoundingClientRect();W=r.width;HH=r.height;draw()};
+$("rg").oninput=e=>{cancelAnimationFrame(anim);H=target();go(+e.target.value)};
+$("dl").onclick=e=>{const b=e.target.closest("button");if(b)glide(+b.dataset.n)};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{typ=b.dataset.t;document.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));morph()});
+$("pers").onclick=()=>{pers=!pers;$("pers").setAttribute("aria-pressed",pers);morph()};
+target();size();addEventListener("resize",size);
+{const s=new Date();if(s.getFullYear()===Y)pos=Math.floor((Date.UTC(Y,s.getMonth(),s.getDate())-Date.UTC(Y,0,1))/864e5);$("rg").value=pos}
+morph();if(!R){cancelAnimationFrame(anim);H.fill(0);draw();const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();morph()}},{threshold:.4});o.observe($("line"))}
+
+/* ---------- diensten ---------- */
+const S={"Boekhouding":"Volledige boekhouding|Jaarwerk voor zzp’er|Jaarwerk voor bv|Salarisadministratie|Debiteurenbeheer|Interim boekhouder|Interim controller","Belastingen":"Belastingaangifte|Belastingadvies|Omzetbelasting|Inkomstenbelasting|Vennootschapsbelasting|Loonbelasting|Erfbelasting|Aangifte buitenlandse btw","Ondernemersadvies":"Startersbegeleiding|Eenmanszaak naar bv omzetten|Subsidieadvies|Juridisch advies|Marketingadvies|Strategische rapportage|Webshop beginnen|Bedrijfsovername|Bedrijfsopvolging|Groeien met CijferAdvies","Digitalisering":"Automatisering boekhouding|Bankkoppeling met boekhouding|Facturatiesoftware|Rapportagesystemen|CRM-systeem koppelen|Betaalsysteem koppelen","Notariële diensten":"Bv oprichten|Holding structuur oprichten|Stichting oprichten|Vereniging oprichten|UBO-registratie|Aandelenoverdracht|Aan- en verkoop bedrijf|Levenstestament","Verzekeringen":"AOV|Pensioen|Bedrijfsverzekeringen|SchoutenZekerheid/CijferAdvies","Als het even tegenzit":"Schuldhulpverlening|Voorkom faillissement|Intensive Care voor bedrijven","Voor jouw branche":"Automotive|Reisbranche|E-commerce|Kapper en beauty"};
+$("dd").innerHTML=Object.entries(S).map(([k,v],i)=>`<details name="d"${i?"":" open"}><summary>${k}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M10 1v18M1 10h18"/></svg></summary><ul>${v.split("|").map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("");
+
+/* ---------- assistent met vaste antwoorden ---------- */
+const QA=[[/prijs|kost|tarief|duur/i,"De prijzen staan niet op de huidige website. Die vult Patrick zelf in. Bellen kan ook: 06-53995200."],[/loon|personeel|salaris/i,"Salarisadministratie en loonbelasting horen bij de diensten. Loonaangifte per maand moet uiterlijk op de laatste dag van de volgende maand binnen zijn."],[/btw|omzetbel|kwartaal/i,"Bij btw-aangifte per kwartaal zijn de uiterste data in 2027: 31 januari, 30 april, 31 juli en 31 oktober. Patrick kan de aangifte voor je verzorgen."],[/inkomsten|aangifte|belasting/i,"De aangifte inkomstenbelasting over 2026 moet uiterlijk 1 mei 2027 binnen zijn. Voor een bv is de vennootschapsbelasting uiterlijk 31 mei 2027. Patrick helpt bij allebei."],[/\bbv\b|eenmanszaak|oprichten|holding/i,"CijferAdvies helpt bij een bv oprichten en bij de stap van eenmanszaak naar bv. Wat bij jou past, bespreek je met Patrick: 06-53995200."],[/start|begin/i,"Startersbegeleiding is een van de diensten. Bel Patrick voor een kennismaking: 06-53995200."],[/waar|adres|leiden|kantoor|langs/i,"Het bezoekadres is Mies Ruthplaats 12, 2331 RJ Leiden. Bel even voordat je langskomt: 06-53995200."],[/bel|mail|contact|afspraak|kennis|open/i,"Bel Patrick op 06-53995200 of mail naar leiden@cijferadvies.nl."],[/schuld|failliet|faillis/i,"CijferAdvies helpt ook als het tegenzit, bijvoorbeeld met schuldhulpverlening. Bel Patrick gerust: 06-53995200."]];
+const say=(t,m)=>{const p=document.createElement("p");p.textContent=t;if(m)p.className="me";$("log").append(p);$("log").scrollTop=1e6};
+const vraag=t=>{say(t,1);const a=QA.find(a=>a[0].test(t));setTimeout(()=>say(a?a[1]:"Dat weet ik in deze demo nog niet. De echte assistent leert de antwoorden van Patrick zelf."),350)};
+$("ask2").onclick=$("ask").onclick=()=>{$("chat").hidden=false;$("ask").hidden=true;if(!$("log").children.length){say("Hoi! Ik ben de digitale assistent van CijferAdvies Leiden. Wat wil je weten?");$("sug").innerHTML=["Wanneer is mijn btw-aangifte?","Kan ik een bv oprichten?","Waar zit het kantoor?"].map(s=>`<button type="button">${s}</button>`).join("")}$("ci").focus()};
+let top0=true;const dicht=()=>{$("chat").hidden=true;$("ask").hidden=top0;$(top0?"ask2":"ask").focus({preventScroll:true})};new IntersectionObserver(e=>{top0=e[0].isIntersecting;if($("chat").hidden)$("ask").hidden=top0}).observe($("city"));$("cx").onclick=dicht;
+$("sug").onclick=e=>{if(e.target.tagName==="BUTTON"){vraag(e.target.textContent);e.target.remove()}};
+$("cf").onsubmit=e=>{e.preventDefault();const v=$("ci").value.trim();if(v)vraag(v);$("ci").value=""};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden)dicht()});
+$("tog").onclick=()=>{const n=document.body.classList.toggle("notes");$("tog").textContent=n?"Verberg uitleg":"Toon uitleg";$("tog").setAttribute("aria-pressed",n)};
+</script>
+</body>
+</html>
