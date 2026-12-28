@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--
+  Ontwerp en code: Atelier Gretig, 2026. Dit is een demo, geen vrij te gebruiken sjabloon.
+  Overnemen of namaken, ook gedeeltelijk, mag alleen met schriftelijke toestemming vooraf: info@ateliergretig.nl
+  Logo, foto's en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onofficieel ontwerpvoorstel van Atelier Gretig (niet de site van Randstad)</title>
+<meta name="description" content="Onofficieel ontwerpvoorstel van Atelier Gretig. Dit is niet de website van Randstad.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<style>
+@font-face{font-family:Hanken;src:url(randstad/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--navy:#0f1941;--blue:#2175d9;--deep:#1559ab;--sand:#f7f5f0;--gut:clamp(12px,1.6vw,24px);--r:clamp(24px,2.6vw,40px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--navy);font:400 18px/1.4 Hanken,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0;text-wrap:balance}h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1}
+a{color:inherit}button,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffc845;outline-offset:3px}h1:focus{outline:0}
+.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:center;align-items:center;gap:0 14px;background:#fff3c4;color:#4d3d00;font-size:14px;padding:2px 14px;text-align:center}
+.bar button{white-space:nowrap;flex:none;border:0;background:none;text-decoration:underline;font-weight:700;padding:8px;min-height:36px}
+.note{display:none;background:#fff3c4;color:#4d3d00;font-size:15px;line-height:1.4;letter-spacing:0;padding:8px 14px;border-radius:10px;max-width:560px;text-align:left;text-wrap:pretty}
+.notes .note{display:block}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px calc(var(--gut) + 6px)}
+header svg{display:block;width:clamp(160px,16vw,210px);fill:var(--blue);margin-left:-14px}
+header nav{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:6px 22px;border:0;border-radius:99px;background:#fff;color:var(--navy);text-decoration:none;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.pill:hover{background:var(--navy);color:#fff}.pill:active{transform:scale(.97)}
+.pill.b{background:var(--blue);color:#fff}.pill.b:hover{background:var(--deep)}
+
+.hero{margin:0 var(--gut);border-radius:var(--r);background:var(--navy);color:#fff;height:calc(100svh - 124px);min-height:640px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.top{padding:clamp(30px,5.4svh,64px) var(--gut) 0;display:grid;justify-items:center;gap:clamp(20px,3.4svh,34px);position:relative;z-index:2}
+h1{font-size:clamp(46px,7.2vw,112px);text-align:center}
+.opt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:940px}
+.opt .pill{min-height:56px;padding:6px 24px 6px 18px;font-size:19px;background:#ffffff17;color:#fff}
+.opt .pill:hover,.opt .pill:focus-visible{background:#fff;color:var(--navy)}
+.opt svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.opt .day{flex-direction:column;gap:12px;min-height:112px;padding:18px 26px;border-radius:24px}
+.day i{display:flex;gap:5px}.day i b{width:20px;height:28px;border-radius:5px;border:2px solid currentColor;opacity:.45}.day i b.f{background:currentColor;opacity:1}
+.opt .pill:disabled{opacity:.4;cursor:default;background:#ffffff17;color:#fff}
+.crumb{position:absolute;left:var(--gut);top:var(--gut);z-index:3;background:#ffffff17;color:#fff}.crumb:hover{background:#fff;color:var(--navy)}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(1040px,100%);list-style:none;margin:0;padding:0}
+.jobs:has(li:only-child){grid-template-columns:minmax(0,400px);justify-content:center}
+.jobs a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-content:space-between;height:100%;min-height:118px;padding:18px 20px;border-radius:22px;background:#fff;color:var(--navy);text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.jobs a:hover{transform:translateY(-4px)}.jobs b{grid-column:1/-1;font-weight:500;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.jobs span{align-self:end}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.sel{position:relative;display:inline-flex}.sel select{appearance:none;min-height:48px;border:0;border-radius:99px;background:#ffffff17;color:#fff;padding:6px 44px 6px 22px;font-weight:500;cursor:pointer}
+.sel option{color:var(--navy);background:#fff}.sel svg{position:absolute;right:18px;top:18px;width:14px;fill:none;stroke:#fff;stroke-width:2;pointer-events:none}
+#c{flex:1;min-height:0;width:100%;display:block;margin-top:clamp(8px,2svh,24px)}
+.cap{position:absolute;right:calc(var(--gut) + 6px);bottom:16px;font-size:16px;color:#c3d3f2}
+.hero .note{margin:0 auto}
+
+.wg{margin:var(--gut);display:grid;grid-template-columns:1fr 1.35fr;gap:var(--gut)}
+.wg img{width:100%;height:clamp(380px,46vw,660px);object-fit:cover;object-position:50% 28%;border-radius:var(--r);display:block}
+.wg div{background:var(--blue);color:#fff;border-radius:var(--r);padding:clamp(28px,4.4vw,72px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:30px}
+h2{font-size:clamp(46px,7.2vw,112px)}
+.wg .pill{min-height:60px;padding-inline:30px;font-size:20px}
+
+.tools{margin:var(--gut);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut)}
+.tools a{background:#fff;border-radius:var(--r);padding:clamp(22px,2.4vw,38px);text-decoration:none;display:grid;gap:30px;transition:background .25s,color .25s}
+.tools svg{width:100%;height:clamp(150px,17vw,250px);display:block}.tools circle{fill:#cfe0f7;transition:fill .25s}.tools circle.f{fill:var(--blue)}
+.tools b{font-weight:400;font-size:clamp(26px,2.7vw,42px);letter-spacing:-.03em;line-height:1.05}
+.tools a:hover{background:var(--navy);color:#fff}.tools a:hover circle{fill:#33416f}.tools a:hover circle.f{fill:#fff}
+.nt{margin:0 var(--gut)}
+footer{display:flex;flex-wrap:wrap;gap:4px 30px;align-items:center;padding:20px calc(var(--gut) + 6px) 24px}
+footer a{padding:12px 0;text-underline-offset:5px}footer a:first-child{margin-right:auto;font-weight:600}
+
+.maker{margin:0 var(--gut) var(--gut);padding:clamp(22px,2.4vw,38px);border-radius:var(--r);background:var(--navy);color:#dbe5f8;font-size:16px;line-height:1.55;text-wrap:pretty}.maker b{color:#fff;font-weight:600}.maker a{color:#fff;text-underline-offset:4px}
+dialog{border:0;padding:clamp(22px,4vw,60px);margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--blue);color:#fff}
+dialog nav{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:0 8vw;margin-top:6svh}
+dialog nav :is(a,button){font-size:clamp(28px,min(5vw,9svh),76px);letter-spacing:-.035em;line-height:1.1;padding:.14em 0;text-decoration:none}dialog nav :is(a,button):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+dialog nav button{border:0;background:none;text-align:left}
+.dm{background:#fff3c4;color:#4d3d00;font-size:14px;border-radius:10px;padding:8px 14px;width:fit-content;max-width:calc(100% - 110px)}
+#inl{margin:auto;width:min(440px,calc(100vw - 32px));height:fit-content;padding:30px;border-radius:26px;background:#fff;color:var(--navy);font-size:21px}#inl .pill{margin-top:22px}#inl::backdrop{background:#0f1941b0}
+#mx{position:absolute;right:var(--gut);top:var(--gut)}
+
+@media(max-width:1600px){.step .top{padding-top:84px}}
+@media(max-width:760px){
+.hero{height:auto;min-height:calc(100svh - 118px)}#c{flex:1 0 220px;height:220px}
+.top{padding-top:30px}h1{font-size:clamp(42px,13vw,60px)}.step .top{padding-top:80px}
+.opt{gap:8px}.opt .pill:not(.day){min-height:50px;font-size:17px;padding:4px 17px 4px 13px;gap:8px}.opt svg{width:22px;height:22px}
+.opt:has(.day){display:grid;width:100%}.opt .day{flex-direction:row;justify-content:space-between;min-height:68px}
+.jobs{grid-template-columns:1fr;gap:8px}.jobs a{min-height:0;padding:14px 18px;gap:6px 12px}.jobs b{font-size:19px}
+.cap{position:static;padding:0 0 16px;text-align:center}
+.wg,.tools{grid-template-columns:1fr}.wg img{height:92vw}.wg div{min-height:330px}h2{font-size:15vw}
+.tools a{grid-template-columns:1fr 110px;align-items:center}.tools svg{height:96px;order:2}
+header .w{display:none}dialog nav{grid-template-columns:1fr;margin-top:70px}dialog nav :is(a,button){font-size:min(12vw,7.4svh)}footer{flex-direction:column;align-items:flex-start}footer a:first-child{margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><span><b>Onofficieel ontwerpvoorstel</b> van Atelier Gretig. Dit is niet de website van Randstad.</span><button id="tog" type="button" aria-pressed="false">Toon uitleg</button></div>
+<header>
+<a href="#top" aria-label="Randstad, naar boven"><svg viewBox="0 0 223.2 55.8" aria-hidden="true"><path d="M30.6 37.2h4.2V26.7c0-.6-.2-1.1-.6-1.5L27.9 19c-.4-.4-.9-.6-1.5-.6H15.9v4.2h11.5c1.7 0 3.1 1.4 3.1 3.1v11.5zM41 37.2h-4.2V26.7c0-.6.2-1.1.6-1.5l6.2-6.2c.4-.4.9-.6 1.5-.6h10.5v4.2H44.1c-1.7 0-3.1 1.4-3.1 3.1v11.5zM74.6 18.3h3.2v2.9h.1c.9-2 2.9-3.4 4.9-3.4 1 0 1.6.1 2.3.3v3.1c-.6-.3-1.3-.3-1.9-.3-3.1 0-5.1 3-5.1 7.7v8.6h-3.5V18.3zM180.9 29.9c0 2.8-1.8 5-5.2 5-1.6 0-3.5-1.1-3.5-3.1 0-3.4 4.7-3.7 6.5-3.7.7 0 1.5.1 2.2.1v1.7zm-10.1-7.3c1.4-1.2 3.5-2 5.5-2 3.5 0 4.7 1.7 4.7 5-1.4-.1-2.3-.1-3.7-.1-3.6 0-8.8 1.5-8.8 6.2 0 4.1 2.9 5.9 6.9 5.9 3.2 0 5-1.7 5.8-2.9h.1v2.4h3.1V25.7c0-5.2-2.2-7.8-7.6-7.8-2.4 0-4.5.7-6.2 1.8l.2 2.9zM96.9 29.9c0 2.8-1.8 5-5.2 5-1.6 0-3.5-1.1-3.5-3.1 0-3.4 4.7-3.7 6.5-3.7.7 0 1.5.1 2.2.1v1.7zm-10.1-7.3c1.4-1.2 3.5-2 5.5-2 3.5 0 4.7 1.7 4.7 5-1.4-.1-2.3-.1-3.7-.1-3.6 0-8.8 1.5-8.8 6.2 0 4.1 2.8 5.9 6.9 5.9 3.2 0 5-1.7 5.8-2.9h.1v2.4h3.1V25.7c0-5.2-2.2-7.8-7.6-7.8-2.4 0-4.5.7-6.2 1.8l.2 2.9zM103.2 18.3h3.3v3h.1c1-2.1 3.6-3.4 6.2-3.4 4.9 0 7.1 3 7.1 8.1v11.2h-3.5v-9.8c0-4.4-1-6.6-4-6.8-4 0-5.7 3.2-5.7 7.8v8.7h-3.5V18.3zM142.5 33.5c1.4.9 3.3 1.3 4.3 1.3 1.6 0 3.5-.7 3.5-2.7 0-3.5-8.2-3.2-8.2-8.5 0-3.9 2.9-5.8 6.7-5.8 1.6 0 3 .3 4.3.7l-.3 3c-.8-.5-2.8-1-3.7-1-1.8 0-3.3.7-3.3 2.3 0 3.9 8.2 2.8 8.2 8.8 0 4-3.2 5.9-6.6 5.9-1.8 0-3.6-.2-5.2-1l.3-3zM167.3 21.1h-5v10.4c0 2.2 1.3 3.4 2.9 3.4 1.1 0 1.9-.3 2.4-.7v2.9c-.8.2-1.8.5-3 .5-3.6 0-5.8-1.7-5.8-5.5v-11h-4.3v-2.8h4.3V14l3.5-1.1v5.5h5v2.7zM190.4 27.7c-.1-3.5 1.4-7 5.2-7 3.8 0 5.6 3.6 5.6 7.1 0 3.2-1.6 7.1-5.5 7.1-3.8 0-5.4-4.2-5.3-7.2zm10.9 9.5h3.3V9.5h-3.5v11.4h-.1c-1.1-1.7-3-3-6.2-3-5.5 0-8.1 4.5-8.1 9.5 0 5.2 2.4 10.2 8.1 10.2 3.4 0 5.5-1.7 6.4-3.1h.1v2.7zM126 27.7c-.1-3.5 1.4-7 5.2-7 3.8 0 5.6 3.6 5.6 7.1 0 3.2-1.6 7.1-5.5 7.1s-5.4-4.2-5.3-7.2zm10.9 9.5h3.3V9.5h-3.5v11.4h-.1c-1.1-1.7-3-3-6.2-3-5.5 0-8.1 4.5-8.1 9.5 0 5.2 2.4 10.2 8.1 10.2 3.4 0 5.5-1.7 6.4-3.1h.1v2.7z"/></svg></a>
+<nav aria-label="Hoofdmenu"><button class="pill w" type="button" data-in>mijn randstad</button><button class="pill b" id="mo" type="button">menu</button></nav>
+</header>
+<main>
+<section class="hero" id="top">
+<button class="pill crumb" id="back" type="button" hidden></button>
+<div class="top">
+<h1 id="q" tabindex="-1" aria-live="polite">wat wil je doen?</h1>
+<div class="opt" id="opt"></div>
+<ul class="jobs" id="jobs" hidden></ul>
+<div class="go" id="go" hidden><span class="sel"><select id="city" aria-label="Plaats"></select><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 4l6 6 6-6"/></svg></span><a class="pill b" id="all" target="_blank" rel="noopener"></a></div>
+<p class="note" id="n1"></p>
+</div>
+<canvas id="c" aria-hidden="true"></canvas>
+<p class="cap" id="cap">elke stip is een baan</p>
+</section>
+<section class="wg">
+<img src="randstad/werkgever.webp" alt="Lachende vrouw aan haar bureau" width="880" height="1360">
+<div><h2>mensen nodig?</h2><p class="note">Alles voor werkgevers begint nu met één vraag en één knop. Tarieven, wetgeving en papers staan een klik verder.</p><a class="pill" href="https://www.randstad.nl/werkgevers" target="_blank" rel="noopener">vertel wie je zoekt</a></div>
+</section>
+<section class="tools" id="tools"></section>
+<p class="nt"><span class="note">De vier specialisaties met elk een alinea zijn weg. Wie zoekt, denkt in werk en niet in afdelingen van Randstad.</span></p>
+</main>
+<footer>
+<a href="https://www.randstad.nl/werknemers/vacaturefraude" target="_blank" rel="noopener">vals bericht gekregen?</a>
+<a href="https://www.randstad.nl/contact/talent" target="_blank" rel="noopener">contact</a>
+<a href="https://www.randstad.nl/over-randstad" target="_blank" rel="noopener">over randstad</a>
+<a href="https://www.randstad.nl/over-randstad/privacystatement" target="_blank" rel="noopener">privacy</a>
+</footer>
+<p class="maker" id="maker"><b>Dit ontwerp is gemaakt door Atelier Gretig.</b> Vind je het mooi? Dan maak ik het graag met je af: <a href="mailto:info@ateliergretig.nl">info@ateliergretig.nl</a>. Het ontwerp of de code overnemen of laten namaken, ook gedeeltelijk, mag alleen met mijn schriftelijke toestemming. Wie dat zonder toestemming doet of laat doen, stel ik aansprakelijk voor de schade. Logo, foto’s en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.</p>
+<dialog id="menu" aria-label="Menu"><button class="pill" id="mx" type="button">sluit</button>
+<p class="dm">Onofficieel ontwerpvoorstel van Atelier Gretig. Dit is niet de website van Randstad.</p><nav aria-label="Alle onderdelen"></nav></dialog>
+<dialog id="inl" aria-label="Demo"><p>Dit is een demo. Inloggen en inschrijven kan alleen op randstad.nl zelf.</p><button class="pill b" type="button">oké</button></dialog>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),R="https://www.randstad.nl";
+/* Momentopname van randstad.nl/vacatures op 28 december 2026: totaal, 1-2 dagen (0-16 uur), 3-4 dagen (17-32), 5 dagen (33-40+) */
+const TOT=3096;
+const F=[
+["logistiek","Logistiek",[673,137,346,588],"M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"],
+["rijden","Chauffeurs",[428,127,353,392],"M2 6h12v11H2zM14 10h4l4 4v3h-8M6 17a2 2 0 100 4 2 2 0 000-4M18 17a2 2 0 100 4 2 2 0 000-4"],
+["productie","Industrieel / Productie",[377,21,101,360],"M3 21V10l6 4v-4l6 4V4h6v17zM7 17h2M13 17h2"],
+["techniek","Techniek",[373,0,123,369],"M14 7a5 5 0 016-4l-3 3 1 2 2 1 3-3a5 5 0 01-7 6L8 20a2.500 2.500 0 01-4-4l8-8"],
+["klantcontact","Callcenter / Contactcenter",[161,12,147,150],"M4 14v-2a8 8 0 0116 0v2M4 13h3v6H5a1 1 0 01-1-1zM20 13h-3v6h2a1 1 0 001-1zM19 19c0 2-2 3-5 3"],
+["financieel","Financieel",[123,1,43,114],"M18 6a7 7 0 100 12M3 10h10M3 14h10"],
+["horeca","Horeca / Catering",[121,86,101,28],"M4 9h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 10h2a2 2 0 010 5h-2M8 2v3M13 2v3"],
+["onderwijs","Onderwijs",[97,68,77,59],"M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6M22 9v6"]];
+const D=[["1 of 2 dagen",2,["0 - 8 uur","9 - 16 uur"]],["3 of 4 dagen",4,["17 - 24 uur","25 - 32 uur"]],["5 dagen",5,["33 - 36 uur","37 - 40+ uur"]]];
+const J=[
+[[["Orderpicker","Harderwijk","€ 16,71 p/u",763819],["Warehouse employee, avond","Utrecht","€ 15,14 p/u",763728],["Expeditiemedewerker","Schiedam","€ 15,43 p/u",763702]],[["Logistiek medewerker","Zwolle","€ 17,52 p/u",763846],["Magazijnmedewerker","Breda","€ 17,05 p/u",763835],["Magazijn, 3 ploegen","Tilburg","€ 15,44 p/u",763856]],[["Logistiek medewerker","Zwolle","€ 17,52 p/u",763846],["Magazijnmedewerker","Berkel en Rodenrijs","€ 15,29 p/u",763841],["Magazijn, 3 ploegen","Tilburg","€ 15,44 p/u",763856]]],
+[[["Chauffeur weekend","Woerden","€ 17,43 p/u",746447],["Buschauffeur","Vianen","€ 18,10 p/u",719665],["Buschauffeur","Wijk bij Duurstede","€ 18,10 p/u",730588]],[["Koerier","Bleiswijk","€ 16,25 p/u",763861],["Koerier","Amsterdam","€ 16,25 p/u",763849],["Bijrijder","Schiedam","€ 15,20 p/u",762436]],[["Koerier","Amsterdam","€ 16,25 p/u",763849],["Chauffeur C, groei naar CE","Woerden","€ 17,43 p/u",746442],["Bijrijder","Schiedam","€ 15,20 p/u",762436]]],
+[[["Verpakkingskeuken","IJsselmuiden","€ 15,29 p/u",763428],["Werkstudent","Elst","€ 16,22 p/u",763383],["Inpakker","Dinxperlo","€ 15,62 p/u",763269]],[["Kraandrijver","Maastricht","€ 17,00 p/u",763868],["Assemblagemedewerker","Zwolle","€ 17,52 p/u",763848],["Operator","Bergen op Zoom","€ 15,71 p/u",763769]],[["Kraandrijver","Maastricht","€ 17,00 p/u",763868],["Assemblagemedewerker","Zwolle","€ 17,52 p/u",763848],["Magazijnmedewerker","Winschoten","€ 16,00 p/u",763837]]],
+[[],[["Haven, flexpool","Velsen-Noord","€ 16,93 p/u",763770],["Verpakkingsoperator","Nijkerk","€ 17,69 p/u",757969],["Technisch medewerker","Staphorst","€ 15,29 p/u",763719]],[["Operator","Bergen op Zoom","€ 3.469 p/m",763857],["Kwaliteitscontroleur","Rotterdam","€ 3.472 p/m",763730],["Maintenance technician","Leiden","€ 3.000 p/m",763656]]],
+[[["Sales agent","Amsterdam","€ 2.719 p/m",757351],["Klantenservice","Amsterdam","€ 17,43 p/u",757349],["Sales representative","Amsterdam","€ 17,43 p/u",757316]],[["Klantenservice overheid","Maastricht","€ 16,50 p/u",763869],["Klantenservice, deels thuis","Utrecht","€ 16,39 p/u",763855],["Klantenservice Duits","Maastricht","€ 17,77 p/u",763758]],[["Klantenservice overheid","Maastricht","€ 16,50 p/u",763869],["Klantenservice","Vlaardingen","€ 2.893 p/m",763429],["Klantenservice Duits","Maastricht","€ 17,77 p/u",763758]]],
+[[["Senior inkoopadviseur","Tilburg","16 uur",9219573]],[["Medewerker financiën","Sellingen","€ 21,15 p/u",763844],["Fiscalist","Breda","€ 8.000 p/m",9209842],["Financieel medewerker","Apeldoorn","€ 3.000 p/m",762304]],[["Traineeship finance","Utrecht","€ 3.000 p/m",9220989],["Financial controller","Schiphol-Oost","€ 6.000 p/m",9220972],["Productiecontroller","Utrecht","€ 6.300 p/m",9220945]]],
+[[["Afwasser evenementen","Hardenberg","€ 15,29 p/u",762228],["Buffetmedewerker","Hardenberg","€ 15,29 p/u",761864],["Cateringmedewerker","Hoogeveen","€ 15,29 p/u",761783]],[["Cateringmedewerker","Papendrecht","€ 16,29 p/u",763363],["Afwasser, dagdienst","Waalwijk","€ 15,29 p/u",762292],["Afwasser evenementen","Hardenberg","€ 15,29 p/u",762228]],[["Cateringmedewerker","Schiphol","€ 15,29 p/u",761743],["Cateringmedewerker","Haarlem","€ 15,29 p/u",761680],["Spoelkeuken","Lelystad","€ 15,29 p/u",761447]]],
+[[["Docent Nederlands","Haarlem","€ 3.700 p/m",763652],["Docent wiskunde","Rotterdam","€ 3.665 p/m",763581],["Docent Engels","Eindhoven","€ 3.665 p/m",763485]],[["Docent Nederlands","Haarlem","€ 3.700 p/m",763652],["Docent wiskunde","Rotterdam","€ 3.665 p/m",763581],["Docent Engels","Eindhoven","€ 3.665 p/m",763485]],[["Toetsorganisatie","Amsterdam","€ 3.478 p/m",763502],["Docent Nederlands","Roermond","€ 3.665 p/m",763470],["Docent Engels","Eindhoven","€ 3.665 p/m",763485]]]];
+const SLUG={"763819": "orderpicker", "763728": "warehouse-employee-evening-shifts", "763702": "expeditiemedewerker", "763846": "logistiek-medewerker-dagdienst", "763835": "magazijnmedewerker-parttime", "763856": "magazijnmedewerker-3-ploegen", "763841": "magazijnmedewerker", "746447": "chauffeur-weekend-supermarktdistributie", "719665": "buschauffeur-ov-transdev-vianen", "730588": "kant-en-klare-buschauffeur-wijk-bij-duurstede", "763861": "koerier-bleiswijk", "763849": "koerier-amsterdam", "762436": "bijrijder-koerier-schiedam", "746442": "winkeldistributie-chauffeur-c-doorstroom-ce", "763428": "medewerker-verpakkingskeuken", "763383": "werkstudent-utilities", "763269": "inpakker", "763868": "kraandrijvers-en-bedieningspersoneel-van-takels-e.d.", "763848": "assemblagemedewerker-dagdienst", "763769": "operator-entry-level-position", "763837": "magazijnmedewerker", "763770": "logistiek-medewerker-haven-flexpool", "757969": "verpakkingsoperator", "763719": "technisch-productiemedewerker", "763857": "operator", "763730": "technisch-kwaliteitscontroleur", "763656": "maintenance-technician-2-shifts", "757351": "sales-agent-hybride-werken", "757349": "klantenservice-medewerker-klantbehoud", "757316": "sales-representative-parttime-of-fulltime", "763869": "medewerker-klantenservice-overheid", "763855": "klantenservice-medewerker-hybride-werken", "763758": "german-customer-service-representative", "763429": "klantenservice-medewerker", "9219573": "senior-inkoopadviseur-sociaal-domein%2C-met-wijkzorgteams-als-primaire-opdracht", "763844": "medewerker-financi%C3%ABn-ii", "9209842": "fiscalist", "762304": "financieel-administratief-medewerker", "9220989": "traineeship-finance-%7C-junior-finance-consultant", "9220972": "financial-controller-%26-consolidation", "9220945": "medior-productiecontroller", "762228": "dishwasher-event-catering-great-shift-allowance", "761864": "buffetmedewerker-met-flexibele-diensten", "761783": "cateringmedewerker", "763363": "cateringmedewerker-dagdienst-met-vast-rooster", "762292": "afwasser-horeca-dagdienst", "761743": "cateringmedewerker-met-kans-op-vast-contract", "761680": "cateringmedewerker-met-flexibele-uren-en-vast-uitzicht", "761447": "spoelkeukenmedewerker-met-vast-uitzicht", "763652": "docent-nederlands", "763581": "docent-wiskunde-1-ste-graads", "763485": "docent-engels", "763502": "medewerker-toetsorganisatie", "763470": "docent-nederlands"};
+const nl=n=>n.toLocaleString("nl-NL"),ext='target="_blank" rel="noopener"';
+
+/* ---------- stappen ---------- */
+let f=-1,d=-1,hov=-1;
+const url=()=>{const p=[];if(f>=0)p.push("vakgebied="+encodeURIComponent(F[f][1]));if(d>=0)D[d][2].forEach(h=>p.push("urenperweek="+encodeURIComponent(h)));const c=$("city").value;if(c)p.push("locatie="+encodeURIComponent(c),"afstand=20");return R+"/vacatures?"+p.join("&")+"&"};
+function link(){const c=$("city").value,n=F[f][2][d+1];$("all").href=url();$("all").textContent=c?"bekijk bij "+c:n===1?"bekijk hem":"bekijk ze alle "+nl(n)}
+function draw(focus){
+  const o=$("opt");hov=-1;$("top").classList.toggle("step",f>=0);
+  $("back").hidden=f<0;$("back").textContent=f<0?"":"← "+(d<0?F[f][0]:F[f][0]+", "+D[d][0]);
+  $("back").setAttribute("aria-label","Terug, je koos "+(f<0?"":F[f][0]));
+  o.hidden=d>=0;$("jobs").hidden=$("go").hidden=d<0;
+  if(f<0){$("q").textContent="wat wil je doen?";
+    o.innerHTML=F.map((x,i)=>`<button class="pill" type="button" data-f="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[3]}"/></svg>${x[0]}</button>`).join("")+`<a class="pill" style="padding-left:24px" href="${R}/vacatures" ${ext}>iets anders</a>`;
+    $("n1").textContent="Nu staan er 465 woorden en 350 links op de homepage. Hier kies je eerst je werk en dan je dagen, en je ziet meteen echte banen. De aantallen zijn van randstad.nl op 28 december 2026.";$("cap").textContent="elke stip is een baan"}
+  else if(d<0){$("q").textContent="hoeveel dagen?";
+    o.innerHTML=D.map((x,i)=>{const n=F[f][2][i+1];return`<button class="pill day" type="button" data-d="${i}" ${n?"":"disabled"}><i aria-hidden="true">${[1,2,3,4,5].map(k=>`<b class="${k<=x[1]?"f":""}"></b>`).join("")}</i>${n?x[0]:"nu geen banen"}</button>`}).join("");
+    $("n1").textContent="Dagen zijn makkelijker dan uren. Achter de knoppen zitten de urenfilters van Randstad: tot 16, 17 tot 32 en vanaf 33 uur.";$("cap").textContent=nl(F[f][2][0])+" banen"}
+  else{const n=F[f][2][d+1];$("q").textContent=n===1?"1 baan voor jou":nl(n)+" banen voor jou";
+    $("jobs").innerHTML=J[f][d].map(j=>`<li><a href="${R}/vacatures/${j[3]}/${SLUG[j[3]]}" ${ext}><b>${j[0]}</b><span>${j[1]}</span><span>${j[2]}</span></a></li>`).join("");link();
+    $("n1").textContent="Dit zijn echte vacatures van 28 december 2026. Het bedrag is het startbedrag. Je plaats kiezen kan, maar hoeft niet.";$("cap").textContent=""}
+  if(focus)$("q").focus({preventScroll:true});
+  requestAnimationFrame(()=>layout(true));
+}
+$("opt").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.f)f=+b.dataset.f;else d=+b.dataset.d;draw(1);scrollTo({top:0,behavior:"instant"})};
+$("back").onclick=()=>{if(d>=0)d=-1;else f=-1;draw(1)};
+$("city").innerHTML=`<option value="">heel nederland</option>`+["Amsterdam","Den Haag","Eindhoven","Groningen","Leiden","Maastricht","Rotterdam","Utrecht","Zwolle"].map(c=>`<option value="${c}">${c}</option>`).join("");
+$("city").onchange=link;
+const hv=e=>{const b=e.target.closest&&e.target.closest("button[data-f]");const h=b&&f<0?+b.dataset.f:-1;if(h!==hov){hov=h;layout(true,1)}};
+$("opt").addEventListener("pointerover",e=>{if(e.pointerType==="mouse")hv(e)});$("opt").addEventListener("pointerleave",()=>{if(hov>=0){hov=-1;layout(true,1)}});$("opt").addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))hv(e)});$("opt").addEventListener("focusout",()=>{if(hov>=0){hov=-1;layout(true,1)}});
+
+/* ---------- 3.096 stippen ---------- */
+const cv=$("c"),g=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)");
+const SYM=new Path2D("M30.6 37.2h4.200V26.700c0-.6-.2-1.100-.6-1.500L27.900 19c-.4-.4-.9-.6-1.500-.6H15.900v4.200h11.500c1.700 0 3.100 1.400 3.100 3.100v11.500zM41 37.200h-4.200V26.700c0-.6.2-1.100.6-1.500l6.200-6.200c.4-.4.9-.6 1.500-.6h10.500v4.200H44.100c-1.700 0-3.100 1.400-3.100 3.100v11.500z");
+/* vul het beeldmerk; deze maat geeft precies 3.096 punten */
+const pts=(()=>{const t=document.createElement("canvas").getContext("2d"),s=.29144882938504224,p=[];let r=0;for(let y=18.4+s*.45;y<37.2;y+=s*.866,r++)for(let x=15.9+(r%2?s:s/2);x<54.7;x+=s)if(t.isPointInPath(SYM,x,y))p.push([x-35.3,y-27.8]);return{p:p.sort((a,c)=>a[0]-c[0]||a[1]-c[1]),s}})();
+const own=new Int8Array(TOT).fill(-1),bits=new Uint8Array(TOT);
+{let k=0;F.forEach((x,i)=>{const[a,s,m,v]=x[2],ms=Math.max(0,Math.min(v,a-m));for(let j=0;j<a;j++,k++){own[k]=i;bits[k]=(j>=a-s?1:0)|(j>=ms&&j<ms+m?2:0)|(j<v?4:0)}})}
+const X=new Float32Array(TOT),Y=X.slice(),S=X.slice(),A=X.slice(),x0=X.slice(),y0=X.slice(),s0=X.slice(),a0=X.slice(),x1=X.slice(),y1=X.slice(),s1=X.slice(),a1=X.slice(),hot=new Uint8Array(TOT);
+let W=0,H=0,t0=0,dur=0,raf=0,first=true;
+function layout(anim,quick){
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const q=Math.min(devicePixelRatio||1,2);
+  if(w!==W||h!==H||cv.width!==Math.round(w*q)){W=w;H=h;cv.width=Math.round(w*q);cv.height=Math.round(h*q);g.setTransform(q,0,0,q,0,0)}
+  const z=Math.min(w*.9/38.8,h*.86/18.8),cx=w/2,cy=h*.47,base=pts.s*z*.4;let n=0;
+  for(let i=0;i<TOT;i++){const m=f>=0&&own[i]===f&&(d<0||bits[i]&(1<<d));hot[i]=m||hov>=0&&own[i]===hov?1:0;if(m)n++}
+  const rad=Math.min(h*.45,w*.42),sp=n?Math.min(rad/Math.sqrt(n),13):0;let k=0;
+  for(let i=0;i<TOT;i++){x0[i]=X[i];y0[i]=Y[i];s0[i]=S[i];a0[i]=A[i];
+    if(f>=0&&hot[i]){const r=sp*Math.sqrt(k+(n>1?.5:0)),an=k*2.39996;k++;x1[i]=cx+r*Math.cos(an);y1[i]=cy+r*Math.sin(an);s1[i]=n===1?16:sp*.72;a1[i]=1}
+    else{x1[i]=cx+pts.p[i][0]*z;y1[i]=cy+pts.p[i][1]*z;s1[i]=hot[i]?base*1.25:base;a1[i]=f>=0?.28:hov>=0&&!hot[i]?.45:1}}
+  if(first){first=false;for(let i=0;i<TOT;i++){const a=i*2.39996,r=Math.sqrt(i/TOT)*w*.7;x0[i]=cx+r*Math.cos(a);y0[i]=cy+r*Math.sin(a)*.6;s0[i]=base*.7;a0[i]=0}dur=1300}
+  else dur=quick?180:850;
+  if(!anim||still.matches)dur=0;t0=performance.now();cancelAnimationFrame(raf);tick(t0)}
+function tick(now){const t=dur?Math.min(1,Math.max(0,now-t0)/dur):1;g.clearRect(0,0,W,H);
+  for(let pass=0;pass<2;pass++){g.fillStyle=pass?"#fff":"#4a97f0";for(let i=0;i<TOT;i++){if(hot[i]!==pass)continue;
+    const l=dur>400?Math.min(1,Math.max(0,t*1.35-(i%97)/97*.35)):t,e=1-Math.pow(1-l,3);
+    X[i]=x0[i]+(x1[i]-x0[i])*e;Y[i]=y0[i]+(y1[i]-y0[i])*e;S[i]=s0[i]+(s1[i]-s0[i])*e;A[i]=a0[i]+(a1[i]-a0[i])*e;
+    g.globalAlpha=A[i];g.beginPath();g.arc(X[i],Y[i],S[i],0,6.2832);g.fill()}}
+  if(t<1)raf=requestAnimationFrame(tick)}
+new ResizeObserver(()=>{if(cv.clientWidth!==W||cv.clientHeight!==H)layout(false)}).observe(cv);
+
+/* ---------- drie hulpjes, getekend met dezelfde stippen ---------- */
+const T=[["wat verdien je?","/mijn-carriere/arbeidsvoorwaarden/salaris/salarischecker/tool",(x,y)=>10-y<=[2,3,3,5,6,8,10][Math.floor(x/2)]&&x%2===0],["wat past bij je?","/ontwikkelen/testen",(x,y)=>(x-9)**2+(y-3)**2<6],["wie zit er dichtbij?","/vestigingen",(x,y)=>((x-6)**2+(y-3.5)**2<12&&(x-6)**2+(y-3.5)**2>1.5)||(y>5&&Math.abs(x-6)<=(10-y)*.62)]];
+$("tools").innerHTML=T.map(t=>{let c="";for(let y=0;y<11;y++)for(let x=0;x<13;x++)c+=`<circle cx="${x*10+5}" cy="${y*10+5}" r="3.6"${t[2](x,y)?' class="f"':""}/>`;return`<a href="${R+t[1]}" ${ext}><svg viewBox="0 0 130 110" aria-hidden="true">${c}</svg><b>${t[0]}</b></a>`}).join("");
+document.querySelector("#menu nav").innerHTML=[["banen","/vacatures"],["mensen zoeken","/werkgevers"],["inschrijven",""],["mijn randstad",""],["salaris","/mijn-carriere/arbeidsvoorwaarden/salaris"],["leren","/werknemers/opleidingen"],["vestigingen","/vestigingen"],["contact","/contact/talent"]].map(m=>m[1]?`<a href="${R+m[1]}" ${ext}>${m[0]}</a>`:`<button type="button" data-in>${m[0]}</button>`).join("");
+document.addEventListener("click",e=>{if(e.target.closest("[data-in]"))$("inl").showModal()});$("inl").querySelector("button").onclick=()=>$("inl").close();
+$("mo").onclick=()=>$("menu").showModal();$("mx").onclick=()=>$("menu").close();
+$("tog").onclick=()=>{const o=document.body.classList.toggle("notes");$("tog").textContent=o?"Verberg uitleg":"Toon uitleg";$("tog").setAttribute("aria-pressed",o)};
+draw();
+</script>
+</body>
+</html>
