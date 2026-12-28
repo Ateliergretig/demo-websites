@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leuke Zaak Leiden: nieuwe en pre-loved kleding (concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Leuke Zaak aan de Nieuwe Rijn in Leiden: nieuwe kleding van Ydence, pre-loved kleding, sieraden en woonaccessoires. Stel je outfit samen of breng kleding in. Concept voor een vernieuwde website.">
+<link rel="preload" as="font" type="font/woff2" href="leukezaak/fredoka.woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"Leuke Zaak","url":"https://www.leukezaak.nl/","telephone":"+31625260686","email":"info@leukezaak.nl",
+"address":{"@type":"PostalAddress","streetAddress":"Nieuwe Rijn 17","postalCode":"2312 JC","addressLocality":"Leiden","addressCountry":"NL"},
+"openingHoursSpecification":[
+{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"18:00"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"17:00"}],
+"sameAs":["https://www.facebook.com/leukezaak","https://www.instagram.com/leukezaakleiden"]}
+</script>
+<style>
+@font-face{font-family:Fredoka;src:url(leukezaak/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Figtree;src:url(leukezaak/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--ink:#2b1224;--plum:#45183a;--pink:#dfa9e0;--lime:#bcc04b;--sky:#a3c8f3;--rust:#e5814f;--gut:max(3.6vw,18px);--pad:clamp(64px,9vw,140px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;font-weight:500;line-height:.92;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(50px,8.6vw,150px)}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px;border:3px solid var(--ink);border-radius:16px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:#fff;color:var(--ink)}.btn:active{transform:scale(.97)}
+.btn.o{background:none;color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.bar{position:relative;z-index:30;background:#fff3c4;color:#4d3d00;font-size:13px;line-height:1.35;text-align:center;padding:3px 14px}
+.bar button{background:none;border:0;text-decoration:underline;font-weight:700;padding:7px}
+.note{display:none;background:#fff3c4;color:#4d3d00;font:600 14px/1.4 Figtree,sans-serif;padding:7px 12px;margin-bottom:18px;max-width:520px;width:fit-content;position:relative;z-index:6}
+.notes .note{display:block}
+header{position:sticky;top:0;z-index:20;height:0}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px;padding-inline:var(--gut);transition:background .3s}
+header.on>div{background:#fff}
+header img{height:60px;width:auto}
+nav{display:flex;gap:32px;font-weight:600}nav a{text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+header .btn{min-height:46px;padding:4px 20px}
+
+/* het rek */
+.hero{position:relative;height:calc(100svh - 38px);min-height:640px;overflow:hidden;background:var(--bg,var(--pink));transition:background .55s;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rail{position:absolute;left:0;right:0;top:100px;height:12px;background:var(--ink);z-index:2}
+.reel{position:absolute;inset:0;cursor:grab}.reel:active{cursor:grabbing}
+.it{position:absolute;left:50%;top:100px;will-change:transform;visibility:hidden}
+.it img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.it svg{position:absolute;left:-22px;top:-16px;width:44px;height:64px;overflow:visible}
+#tops{z-index:4;pointer-events:none}#legs{z-index:3;pointer-events:none}
+.grab{position:absolute;inset:112px 0 0;z-index:5;cursor:grab}
+.grab:active{cursor:grabbing}
+.ar{position:absolute;z-index:6;width:56px;height:56px;border:3px solid var(--ink);border-radius:16px;background:#fff;font-size:24px;line-height:1;display:grid;place-items:center;transition:background .2s,color .2s}
+.ar:hover{background:var(--ink);color:#fff}
+.say{position:absolute;z-index:6;left:var(--gut);bottom:clamp(24px,4.4vh,48px);width:calc(50% - var(--gut) - 170px);pointer-events:none}
+h1{font-size:clamp(60px,min(8vw,13.4vh),160px);font-weight:600}
+.say p{font-size:18px;max-width:34ch;margin-top:18px}
+.pick{position:absolute;z-index:6;right:var(--gut);bottom:clamp(24px,4.4vh,48px);width:min(330px,calc(50% - var(--gut) - 200px));display:grid;gap:14px}
+.pick ul{list-style:none;margin:0;padding:0}
+.pick li a,.pick .sum{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:2px solid var(--ink);font-weight:600;text-decoration:none}
+.pick li a:hover span{text-decoration:underline}
+.pick .sum{border:0;font-family:Fredoka,sans-serif;font-size:30px;font-weight:500;line-height:1;padding:6px 0 0}
+.pick .btn{min-height:68px;font:600 26px/1 Fredoka,sans-serif}
+b.n,.pick b{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* stoffen */
+.stof{padding-top:var(--pad)}
+.stof .top{padding-inline:var(--gut);display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(26px,4vw,56px)}
+.stof .top p{max-width:32ch;font-size:19px}
+.cur{display:flex;height:min(82vh,820px)}
+.cur button{flex:1 1 0;position:relative;border:0;padding:0;overflow:hidden;background:var(--ink);transition:flex-grow .6s cubic-bezier(.2,.8,.2,1);text-align:left}
+.cur button>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cur button[aria-pressed=true]{flex-grow:4.6}
+.cur button:focus-visible{outline-offset:-6px;outline-color:#fff}
+.tag{position:absolute;left:18px;bottom:18px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 16px;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s;white-space:nowrap;font-weight:600;line-height:1.35}
+.tag b{display:block;font:500 clamp(24px,2.4vw,36px)/1.05 Fredoka,sans-serif}
+[aria-pressed=true]>.tag{opacity:1;transform:none;transition-delay:.25s}
+.stof .row{padding:22px var(--gut) 0;display:flex;gap:10px;flex-wrap:wrap}
+
+/* collectie */
+#collectie{padding:var(--pad) var(--gut)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(24px,4vw,50px) 0 28px}
+.tabs button{min-height:48px;padding:6px 20px;border:3px solid var(--ink);border-radius:16px;background:none;font-weight:700}
+.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px}
+.card .t{position:relative;display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:16px;background:var(--c);overflow:hidden;padding:0}
+.card .t img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-origin:50% -10%}
+.card .t:hover img{transform:rotate(-3deg)}
+.card .b{opacity:0}.card .t.back .b{opacity:1}.card .t.back .f{opacity:0}
+.card .t span{position:absolute;right:12px;top:12px;font-size:14px;font-weight:700;background:#fff;border-radius:10px;padding:4px 10px}
+.card h3{font-size:24px;line-height:1.05;margin-top:14px}
+.card p{display:flex;justify-content:space-between;gap:10px;margin:3px 0 8px}
+.card div{display:flex;gap:4px 18px;flex-wrap:wrap}
+.lk{background:none;border:0;padding:8px 0;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.lk:hover{text-decoration-thickness:4px}
+
+/* inbrengen */
+#inbrengen{background:var(--lime);padding:var(--pad) var(--gut)}
+#inbrengen h2{max-width:9ch}
+.in2{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(36px,6vw,110px);margin-top:clamp(30px,5vw,70px)}
+.calc output{display:block;font:500 clamp(110px,20vw,340px)/.8 Fredoka,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:.1em 0 .14em -.04em}
+.calc label{font-size:clamp(19px,1.7vw,24px);font-weight:600;display:block}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:56px;background:linear-gradient(var(--ink),var(--ink)) center/100% 12px no-repeat;margin:0;cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:56px;border-radius:16px;background:#fff;border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:50px;height:50px;border-radius:16px;background:#fff;border:3px solid var(--ink)}
+.calc small{font-size:15px;display:block;margin-top:10px;max-width:52ch}
+ol{margin:0;padding:0;list-style:none}ol li{padding:18px 0;border-top:3px solid var(--ink)}ol li:first-child{border:0;padding-top:0}
+ol h3{font-size:28px;margin-bottom:6px}
+.merk{border-top:3px solid var(--ink);padding-top:22px;margin-top:4px}
+.merk label{font:500 28px/1 Fredoka,sans-serif;display:block;margin-bottom:12px}
+.fi{width:100%;min-height:58px;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:6px 18px;font-weight:600}
+.fi::placeholder{color:#6d5a68;opacity:1}
+.merk p{min-height:3.2em;margin-top:12px;font-weight:600}
+
+/* winkel */
+.wij{display:grid;grid-template-columns:1fr 1.15fr;align-items:stretch}
+.wij>img{width:100%;height:100%;object-fit:cover}
+.wij>div{padding:var(--pad) var(--gut);background:var(--pink)}
+.wij h2{font-size:clamp(50px,7vw,124px)}
+.wij .lead{font-size:clamp(20px,1.9vw,27px);line-height:1.4;margin:30px 0 40px;max-width:32ch}
+.wij .rek{width:min(300px,60%);border-radius:16px;float:right;margin:0 0 20px 28px}
+.wij ul{margin:0;padding:0;list-style:none;font:500 clamp(24px,2.3vw,34px)/1.35 Fredoka,sans-serif}
+
+/* vraag */
+.ask{background:var(--plum);color:#fff;padding:var(--pad) var(--gut)}
+.ask :focus-visible{outline-color:#fff}
+.ask>p{font-size:clamp(18px,1.6vw,23px);max-width:46ch;margin:24px 0 34px}
+.ask form{display:flex;gap:12px}
+.ask .fi{min-height:84px;font:500 clamp(22px,2.6vw,38px)/1.1 Fredoka,sans-serif;color:var(--ink);border-color:#fff}
+.ask form .btn{min-height:84px;background:var(--lime);border-color:var(--lime);color:var(--ink);padding-inline:36px;font-size:20px}.ask form .btn:hover{background:#fff;border-color:#fff}
+.q{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.q button{min-height:48px;border:2px solid #fff;border-radius:14px;background:none;padding:6px 18px;font-weight:600;text-align:left}.q button:hover{background:#fff;color:var(--ink)}
+
+.visit{padding:var(--pad) var(--gut) 40px;background:var(--sky)}
+.visit>div{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:44px;margin-top:clamp(34px,5vw,80px)}
+.visit h3{font-size:28px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:9px 0;border-bottom:2px solid var(--ink)}td:last-child{text-align:right;font-weight:700}
+.visit .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.visit>img{width:min(520px,80%);margin-top:clamp(50px,8vw,120px)}
+.foot{margin-top:30px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 26px}
+
+#open{position:fixed;right:20px;bottom:20px;z-index:25;transition:opacity .2s,visibility .2s;border-color:#fff}
+#open.off{opacity:0;visibility:hidden}
+#chat{position:fixed;right:20px;bottom:20px;z-index:40;width:420px;height:min(680px,calc(100dvh - 40px));background:#fff;border:3px solid var(--ink);border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+#chat .h{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 20px;border-bottom:3px solid var(--ink);background:var(--pink)}
+#chat .h b{font:500 22px/1 Fredoka,sans-serif}
+#x{width:46px;height:46px;border:0;background:none;font-size:24px}
+#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.m{max-width:86%;padding:10px 15px;border-radius:16px;background:#f1edf0;align-self:flex-start;white-space:pre-line}.m.u{background:var(--ink);color:#fff;align-self:flex-end}
+.found{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.found a{text-decoration:none;font-weight:700;line-height:1.25;font-size:15px}.found a:hover{text-decoration:underline}
+.found i{display:block;background:var(--c);border-radius:12px;aspect-ratio:1;padding:9%;margin-bottom:6px}.found img{width:100%;height:100%;object-fit:contain}
+#ch{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+#ch>*{min-height:42px;border:2px solid var(--ink);border-radius:12px;background:none;padding:6px 13px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}#ch>*:hover{background:var(--ink);color:#fff}
+#f{display:flex;gap:8px;padding:12px;border-top:2px solid var(--ink)}#f .fi{min-height:50px}#f .btn{min-height:50px;padding:4px 18px}
+
+@media(max-width:1000px){nav{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.in2,.wij{grid-template-columns:1fr}.wij>img{max-height:70vw}.visit>div{grid-template-columns:1fr 1fr}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+.hero{display:flex;flex-direction:column;height:auto;min-height:calc(100svh - 38px)}
+.stage{position:relative;flex:1 0 clamp(380px,51svh,760px);overflow:hidden}
+.say,.pick{position:relative;inset:auto;width:auto;margin-inline:var(--gut);background:none}
+.say{margin-top:14px}h1{font-size:clamp(38px,12.6vw,120px);white-space:nowrap}.say p{margin-top:8px;max-width:none;font-size:16px}
+.pick{margin-top:14px;padding-bottom:18px;gap:6px}.pick .btn{order:-1}.pick .sum{font-size:26px}.pick li a{padding:7px 0}.pick .btn{min-height:60px}
+}
+@media(max-width:760px){
+html{scroll-padding-top:72px}header>div{height:72px}.wij .rek{float:none;width:100%;margin:0 0 28px}header img{height:50px}.rail,.it{top:86px}.grab{inset:98px 0 0}
+.stof .top{display:block}.stof .top p{margin-top:16px}
+.cur{flex-direction:column;height:820px}.cur button{width:100%}.cur button[aria-pressed=true]{flex-grow:5}
+.grid{grid-template-columns:1fr 1fr;gap:28px 10px}.card h3{font-size:20px}.card .t span{right:8px;top:8px;font-size:13px}
+.ask form{flex-direction:column}.ask .fi,.ask form .btn{min-height:64px}
+.visit>div{grid-template-columns:1fr}
+#open{right:14px;bottom:14px}
+}
+@media(max-width:600px){#chat{right:0;bottom:0;width:100vw;height:min(90dvh,720px);border-radius:20px 20px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Concept, niet de officiële website van Leuke Zaak. De chat is een demo. <button id="tog" type="button" aria-pressed="false">Toon uitleg</button></div>
+<header id="hd"><div>
+<a href="#top" aria-label="Leuke Zaak, naar boven"><img src="leukezaak/logo.svg" alt="Leuke Zaak" width="538" height="297"></a>
+<nav aria-label="Hoofdmenu"><a href="#collectie">Collectie</a><a href="#inbrengen">Kleding inbrengen</a><a href="#winkel">Over ons</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="https://www.leukezaakonline.nl/">Naar de webshop</a>
+</div></header>
+<main id="top">
+<section class="hero" id="hero" aria-label="Stel je outfit samen">
+<div class="stage" id="stage"><div class="rail"></div><div id="legs"></div><div id="tops"></div><div class="grab" id="grab"></div>
+<button class="ar" id="tp" type="button" aria-label="Vorige bovenkant">←</button><button class="ar" id="tn" type="button" aria-label="Volgende bovenkant">→</button>
+<button class="ar" id="lp" type="button" aria-label="Vorige broek">←</button><button class="ar" id="ln" type="button" aria-label="Volgende broek">→</button></div>
+<div class="say"><span class="note">Jullie eigen kledingrek, met de echte collectie en prijzen uit de webshop. Slepen mag ook.</span><h1>Hussel je outfit</h1><p>Nieuwe en pre-loved kleding aan de Nieuwe Rijn in Leiden.</p></div>
+<div class="pick"><ul id="pl" aria-live="polite"></ul><button class="btn" id="mix" type="button">Hussel</button></div>
+</section>
+
+<section class="stof"><div class="top"><div><span class="note">Stoffen kun je online niet voelen, dus laten we ze heel groot zien.</span><h2>Bijna voelen</h2></div><p>Geborduurd, gebreid of bedrukt. Kies een stof en zie wat het is.</p></div>
+<div class="cur" id="cur"></div><div class="row"><button class="btn" id="cf" type="button">Bekijk in je outfit</button><a class="btn o" id="cl" href="#">Naar de webshop</a></div></section>
+
+<section id="collectie"><span class="note">De knop naar de webshop opent het echte product in jullie bestaande webshop. Bestellen en betalen blijft daar.</span>
+<h2>Nu in het rek</h2><div class="tabs" id="tabs" role="group" aria-label="Filter de collectie"></div><div class="grid" id="grid"></div></section>
+
+<section id="inbrengen"><span class="note">Dit staat nu op jullie andere website, leukezaak.nl. Hier staat alles bij elkaar, met jullie eigen voorwaarden.</span>
+<h2>Kast te vol?</h2>
+<div class="in2"><div class="calc"><label for="rg">Verkopen wij jouw kledingstuk voor <b class="n" id="vp">€ 50</b>, dan krijg jij</label><output id="uit" for="rg">€20</output><input type="range" id="rg" min="10" max="150" step="5" value="50"><small>Rekenvoorbeeld: je ontvangt 40% van de verkoopprijs. Wij kiezen welke kleding we verkopen, bepalen de prijs en kunnen die tussentijds aanpassen.</small></div>
+<div><ol><li><h3>Breng je tas langs</h3><p>Dinsdag tot en met vrijdag. Fris gewassen, heel, zonder vlekken en netjes opgevouwen.</p></li><li><h3>Wij kiezen en prijzen</h3><p>Je krijgt een e-mail met wat we verkopen, voor welke prijs en tot wanneer. Wat we niet kiezen, haal je binnen een week op.</p></li><li><h3>Vier tot zes weken in het rek</h3><p>Verkocht? Dan betalen we je contant of via de bank. Haal je de rest niet binnen een week na de ophaaldatum op, dan gaat het naar een goed doel.</p></li></ol>
+<div class="merk"><label for="mk">Nemen jullie mijn merk aan?</label><input class="fi" id="mk" placeholder="Typ een merk" autocomplete="off"><p id="mu" aria-live="polite"></p></div></div></div></section>
+
+<section class="wij" id="winkel"><img src="leukezaak/jeans.webp" alt="Rek met jeans van Angels in de winkel van Leuke Zaak" loading="lazy" width="1100" height="1279">
+<div><span class="note">Hier hoort een foto van jullie twee. Die vertelt meer dan welke tekst ook.</span><h2>Wij zijn Didi en Fleur</h2><p class="lead">Moeder en dochter, en samen runnen wij Leuke Zaak.</p>
+<img class="rek" src="leukezaak/rek.webp" alt="Kledingrek in de winkel met een plank vol vaasjes en kandelaars erboven" loading="lazy" width="480" height="640">
+<ul><li>Nieuwe kleding</li><li>Pre-loved kleding</li><li>Woonaccessoires</li><li>Sieraden</li><li>Accessoires</li><li>Verzorging van Loveli</li></ul></div></section>
+
+<section class="ask"><span class="note">AI: zoekt mee in de collectie en beantwoordt vragen over inbrengen, ook als de winkel dicht is.</span>
+<h2>Wat zoek je?</h2><p>Vertel onze digitale assistent waar je zin in hebt. Die zoekt mee in het rek en weet alles over inbrengen, bezorgen en openingstijden.</p>
+<form id="af"><input class="fi" id="aq" aria-label="Je vraag" placeholder="Iets warms in het groen" autocomplete="off"><button class="btn">Zoek mee</button></form>
+<div class="q"><button type="button" data-say="Iets feestelijks onder € 60">Iets feestelijks onder € 60</button><button type="button" data-say="Wat past bij een roestbruine broek?">Wat past bij een roestbruine broek?</button><button type="button" data-say="Hoe breng ik kleding in?">Hoe breng ik kleding in?</button></div></section>
+
+<section class="visit" id="contact"><h2>Kom je passen?</h2>
+<div><div><h3>Nieuwe Rijn 17<br>2312 JC Leiden</h3><p>Liever eerst bellen of appen? Dat kan op 06&nbsp;25260686. Mailen mag ook: <a href="mailto:info@leukezaak.nl">info@leukezaak.nl</a></p><div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Leuke+Zaak+Nieuwe+Rijn+17+Leiden">Plan je route</a><a class="btn o" href="https://wa.me/31625260686">Stuur een appje</a></div></div>
+<div><h3>Openingstijden</h3><table><tr><td>Zondag en maandag</td><td>gesloten</td></tr><tr><td>Dinsdag t/m vrijdag</td><td>11.00 – 18.00</td></tr><tr><td>Zaterdag</td><td>10.00 – 17.00</td></tr></table></div>
+<div><h3>Online besteld</h3><p>Bezorgen kost € 6,95 en duurt meestal twee dagen. Ophalen in de winkel kan ook: zet bij je bestelling wanneer je wilt komen, dan ligt het klaar.</p></div></div>
+<img src="leukezaak/logo.svg" alt="" loading="lazy" width="538" height="297">
+<p class="foot"><a href="https://www.instagram.com/leukezaakleiden">Instagram</a><a href="https://www.facebook.com/leukezaak">Facebook</a><a href="https://www.leukezaakonline.nl/l/shipping">Betaling en levering</a><a href="https://www.leukezaakonline.nl/l/tac">Algemene voorwaarden</a><a href="https://www.leukezaakonline.nl/l/privacy">Privacybeleid</a></p></section>
+</main>
+<button class="btn off" id="open" type="button">Stel je vraag</button>
+<div id="chat" role="dialog" aria-label="Digitale assistent van Leuke Zaak" hidden><div class="h"><b>Digitale assistent</b><button id="x" type="button" aria-label="Sluit chat">✕</button></div><div id="log" aria-live="polite"></div><div id="ch"></div><form id="f"><input class="fi" id="in" aria-label="Typ je vraag" placeholder="Typ je vraag" autocomplete="off"><button class="btn">Stuur</button></form></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),SHOP="https://www.leukezaakonline.nl/p/",calm=matchMedia("(prefers-reduced-motion:reduce)");
+const K={r:"#dfa9e0",l:"#bcc04b",s:"#a3c8f3",o:"#e5814f",z:"#f6bcc8",g:"#f3c65b"};
+// id, naam, merk, prijs, link, soort, achtergrond, breedte op het rek, foto-verhouding, heeft achterkant, zoekwoorden
+const T=[
+["nancy","Blouse Nancy","Ydence",59.99,"ydence-blouse-nancy","Blouses","r",.97,785/874,1,"roze paars groen olijf gestreept streep strik feest kleurrijk"],
+["fluffy","Sweater Fabulous and Fluffy","Ydence",69.99,"ydence-sweater-fabulous-and-fluffy","Truien","l",.97,783/823,0,"wit ecru creme hond teckel trui warm casual print"],
+["winslet2","Blouse Winslet, groen","Ydence",59.99,"ydence-blouse-winslet","Blouses","r",.92,733/861,0,"groen olijf limegroen bloemen feest"],
+["tea","Sweater Spill the Tea","Ydence",69.99,"ydence-sweater-spill-the-tea","Truien","s",.97,785/832,1,"bruin blauw thee trui warm casual print"],
+["shayla","Blazer Shayla","Ydence",79.99,"ydence-blazer-shayla","Jassen","z",.84,695/995,1,"bruin roest camel blazer jasje netjes kantoor werk feest"],
+["elise","Knitted sweater Elise","Ydence",59.99,"ydence-knitted-sweater-elise","Truien","o",.92,735/871,0,"bordeaux groen bruin gestreept streep gebreid trui warm"],
+["umali","Blouse Umali","Ydence",49.99,"ydence-blouse-umali","Blouses","g",.88,667/869,1,"groen donkergroen satijn glans feest netjes kantoor werk"],
+["novalee","Blazer Novalee","Ydence",79.99,"ydence-blazer-novalee","Jassen","s",.92,663/887,1,"bruin blauw ruit geruit blazer jasje netjes kantoor werk"],
+["camille","Top Camille","Ydence",49.99,"ydence-top-camille","Tops","r",.62,314/616,1,"groen donkergroen satijn kant zomer feest hemdje"],
+["brielle2","Knitted sweater Brielle, bruin","Ydence",59.99,"ydence-knitted-sweater-brielle","Truien","l",.92,736/878,0,"bruin gebreid trui warm"],
+["winslet","Blouse Winslet, ecru","Ydence",59.99,"ydence-blouse-winslet","Blouses","o",.92,730/857,1,"wit ecru creme bloemen feest netjes"],
+["adina","Jacket Adina","Ydence",79.99,"ydence-jacket-adina","Jassen","l",.88,701/854,1,"wit ecru creme jas jasje"],
+["lieke","Blouse Lieke","Ydence",64.99,"ydence-blouse-lieke","Blouses","z",.98,543/602,1,"groen donkergroen kant borduur feest"],
+["hotel","Sweater Hotel Ydence","Ydence",69.99,"ydence-sweater-hotel-ydence","Truien","g",.97,782/825,1,"grijs trui warm casual print"],
+["brielle","Knitted sweater Brielle, groen","Ydence",59.99,"ydence-knitted-sweater-brielle","Truien","z",.92,735/869,0,"groen donkergroen gebreid trui warm"],
+["broche","Jacket Broche","Même Road",249.99,"meme-road-jacket-broche","Jassen","r",1.0,617/582,0,"grijs wol jas winterjas warm"],
+["anny","Thermolite Jacket Anny","Frieda & Freddies",199.99,"frieda-en-freddies-thermolite-jacket-anny","Jassen","s",.78,671/1026,1,"zilver grijs jas winterjas warm capuchon"]];
+const L=[
+["geneve2","Pantalon Geneve, camel","Ydence",69.99,"ydence-pants-geneve","Broeken","s",.54,374/964,1,"bruin roest roestbruine camel broek wijd netjes kantoor werk"],
+["geneve","Pantalon Geneve, groen","Ydence",69.99,"ydence-pants-geneve","Broeken","z",.54,366/960,1,"groen donkergroen broek wijd netjes kantoor werk"],
+["cecilia","Pantalon Cecilia","Ydence",69.99,"ydence-pats-cecillia","Broeken","g",.515,348/970,1,"groen donkergroen satijn glans broek feest"]];
+const eur=n=>"€ "+n.toFixed(2).replace(".",","),src=(p,j=0)=>`leukezaak/${p[0]}-${j}.webp`,mod=(a,n)=>((a%n)+n)%n;
+
+// --- het rek ---
+const HOOK='<svg viewBox="0 0 44 64" aria-hidden="true"><path d="M10 14C10 2 34 2 34 16C34 28 22 26 22 40V62" fill="none" stroke="#2b1224" stroke-width="4.5" stroke-linecap="round"/></svg>';
+const build=(list,box,hook)=>list.map(p=>{const d=document.createElement("div");d.className="it";d.innerHTML=(hook?HOOK:"")+`<img alt="" src="${src(p)}" draggable="false">`;$(box).append(d);return d});
+const R={t:{l:T,e:build(T,"tops",1),pos:0,v:0,to:0,a:0,av:0},b:{l:L,e:build(L,"legs",0),pos:0,v:0,to:0,a:0,av:0}};
+let U=400,gap=360,raf=0,last=0,spin=null;
+function size(){const s=$("stage"),W=s.clientWidth,H=$("hero").offsetHeight,side=getComputedStyle($("hero")).display!=="flex",h=side?H:s.clientHeight;
+ const rail=s.querySelector(".rail").offsetTop+12;U=side?Math.min((h-rail)*.57,W*.33,560):Math.min((h-rail)*.68,W*.76,480);gap=side?U*.92:U*.86;
+ T.forEach((p,i)=>{const w=U*p[7],im=R.t.e[i].querySelector("img");im.style.cssText=`width:${w}px;height:${w/p[8]}px;left:${-w/2}px;top:${U*.075+12}px`});
+ L.forEach((p,i)=>{const w=U*p[7],im=R.b.e[i].querySelector("img");im.style.cssText=`width:${w}px;height:${w/p[8]}px;left:${-w/2}px;top:${U*.075+12+U*.72}px`});
+ const pl=(id,x,y)=>{$(id).style.left=W/2+x-28+"px";$(id).style.top=y+"px"};
+ const ax=side?U*.6:Math.min(U*.5,W/2-40);pl("tp",-ax,rail+U*(side?.42:.36));pl("tn",ax,rail+U*(side?.42:.36));
+ const bx=U*.4,by=Math.min(rail+U*1.2,h-(side?84:66));pl("lp",-bx,by);pl("ln",bx,by);draw()}
+function draw(){for(const k of"tb"){const r=R[k],n=r.l.length;r.e.forEach((el,i)=>{let o=mod(i-r.pos+n/2,n)-n/2,a=Math.abs(o);
+  if(a>(k==="t"?3.4:.98)){el.style.visibility="hidden";return}
+  el.style.visibility="visible";const s=k==="t"?1-.27*Math.min(1,a):1;
+  el.style.transform=`translateX(${o*(k==="t"?gap:U*1.1)}px) scale(${s}) rotate(${k==="t"?r.a*(1+.12*(i%3)):r.a*.45}deg)`;el.style.opacity=k==="t"?1:1-a;el.style.zIndex=a<.5?2:1})}}
+function tick(t){const dt=Math.min(.032,(t-last)/1000||.016);last=t;let live=!!drag;
+ for(const k of"tb"){const r=R[k],p0=r.pos;
+  if(spin){const q=Math.min(1,(t-spin.t0)/spin.d[k]),e=1-Math.pow(1-q,4);r.pos=spin.from[k]+(r.to-spin.from[k])*e;live=true}
+  else if(!drag||drag.k!==k){r.v+=((r.to-r.pos)*150-r.v*23)*dt;r.pos+=r.v*dt;if(Math.abs(r.to-r.pos)<.001&&Math.abs(r.v)<.01){r.pos=r.to;r.v=0}else live=true}
+  const vel=(r.pos-p0)/dt,want=Math.max(-16,Math.min(16,vel*3.4));
+  r.av+=((want-r.a)*90-r.av*5.5)*dt;r.a+=r.av*dt;if(Math.abs(r.a)>.03||Math.abs(r.av)>.05)live=true;else{r.a=0;r.av=0}}
+ if(spin&&t-spin.t0>Math.max(spin.d.t,spin.d.b)){spin=null;R.t.v=R.b.v=0}
+ draw();raf=live?requestAnimationFrame(tick):0}
+function run(){if(calm.matches){for(const k of"tb")R[k].pos=R[k].to;draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+const cur=k=>R[k].l[mod(Math.round(R[k].to),R[k].l.length)];
+function show(){const a=cur("t"),b=cur("b");$("hero").style.setProperty("--bg",K[a[6]]);
+ $("pl").innerHTML=[a,b].map(p=>`<li><a href="${SHOP+p[4]}"><span>${p[1]}</span><b>${eur(p[3])}</b></a></li>`).join("")+`<li class="sum"><span>Samen</span><b>${eur(a[3]+b[3])}</b></li>`}
+function step(k,d){spin=null;R[k].to=Math.round(R[k].to)+d;show();run()}
+function wear(p){const k=p[5]==="Broeken"?"b":"t",r=R[k],n=r.l.length,i=r.l.indexOf(p);spin=null;let d=mod(i-Math.round(r.to),n);if(d>n/2)d-=n;r.to=Math.round(r.to)+d;show();run();$("hero").scrollIntoView()}
+$("tp").onclick=()=>step("t",-1);$("tn").onclick=()=>step("t",1);$("lp").onclick=()=>step("b",-1);$("ln").onclick=()=>step("b",1);
+$("mix").onclick=()=>{const n=T.length,m=L.length,go=(r,n,min)=>{r.to=Math.round(r.pos)+min+1+Math.floor(Math.random()*(n-1))};
+ const from={t:R.t.pos,b:R.b.pos};go(R.t,n,n);go(R.b,m,m*2);if(!calm.matches)spin={t0:performance.now(),d:{t:2000,b:1500},from};show();run()};
+let drag=null;const G=$("grab");
+G.onpointerdown=e=>{const y=e.clientY-$("stage").getBoundingClientRect().top,k=y>$("stage").querySelector(".rail").offsetTop+U*1.0&&Math.abs(e.clientX-innerWidth/2)<U*.4?"b":"t";spin=null;R[k].to=Math.round(R[k].to);drag={k,x:e.clientX,p:R[k].pos,x0:e.clientX};G.setPointerCapture(e.pointerId);run()};
+G.onpointermove=e=>{if(!drag)return;R[drag.k].pos=drag.p-(e.clientX-drag.x)/gap};
+const drop=e=>{if(!drag)return;const {k,x0,p}=drag,dx=e.clientX-x0;drag=null;const r=R[k];
+ if(Math.abs(dx)<6&&k==="t"){const o=Math.round((e.clientX-innerWidth/2)/gap);r.to+=o}
+ else r.to=Math.abs(dx)>40?(dx<0?Math.max(Math.ceil(p+.01),Math.round(r.pos)):Math.min(Math.floor(p-.01),Math.round(r.pos))):Math.round(p);
+ r.v=0;show();run()};
+G.onpointerup=drop;G.onpointercancel=e=>{if(drag){R[drag.k].to=Math.round(R[drag.k].pos);drag=null;show();run()}};
+addEventListener("resize",size);show();size();
+
+// --- stoffen ---
+const A=[...T,...L],by=i=>A.find(p=>p[0]===i),C=["nancy","novalee","fluffy","elise","shayla","tea","lieke"];
+$("cur").innerHTML=C.map(i=>{const p=by(i);return`<button type="button" aria-pressed="false" data-c="${i}" aria-label="Stof van ${p[1]}"><img src="leukezaak/stof-${i}.webp" alt="" loading="lazy" width="720" height="960"><span class="tag"><b>${p[1]}</b>${eur(p[3])}</span></button>`}).join("");
+let cl="nancy";const pull=b=>{cl=b.dataset.c;[...$("cur").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("cl").href=SHOP+by(cl)[4]};
+$("cur").onclick=e=>{const b=e.target.closest("button");if(b)pull(b)};
+$("cur").addEventListener("pointerover",e=>{const b=e.target.closest("button");if(b&&e.pointerType==="mouse")pull(b)});
+pull($("cur").children[2]);$("cf").onclick=()=>wear(by(cl));
+
+// --- collectie ---
+const F=["Alles","Truien","Blouses","Tops","Jassen","Broeken"];
+$("tabs").innerHTML=F.map((f,i)=>`<button type="button" aria-pressed="${!i}">${f}</button>`).join("");
+function grid(f){$("grid").innerHTML=A.filter(p=>f==="Alles"||p[5]===f).map(p=>`<article class="card" style="--c:${K[p[6]]}"><button class="t" type="button" ${p[9]?`data-b aria-label="Draai ${p[1]} om"`:`data-w="${p[0]}" aria-label="${p[1]} in je outfit"`}><img class="f" src="${src(p)}" alt="" loading="lazy">${p[9]?`<img class="b" src="${src(p,1)}" alt="" loading="lazy"><span>Achterkant</span>`:""}</button><h3>${p[1]}</h3><p><span>${p[2]}</span><b class="n">${eur(p[3])}</b></p><div><button class="lk" type="button" data-w="${p[0]}">In je outfit</button><a class="lk" href="${SHOP+p[4]}">Naar webshop</a></div></article>`).join("")}
+grid("Alles");
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));grid(b.textContent)};
+$("grid").onclick=e=>{const t=e.target.closest("[data-b]"),w=e.target.closest("[data-w]");if(t){const k=t.classList.toggle("back");t.lastElementChild.textContent=k?"Voorkant":"Achterkant"}else if(w)wear(by(w.dataset.w))};
+
+// --- inbrengen ---
+$("rg").oninput=()=>{const v=+$("rg").value;$("vp").textContent="€ "+v;$("uit").textContent="€"+v*.4};
+const NO=["H&M","Zara","Bershka","Primark","Vila","Only","Vero Moda","Hema","C&A","WE","Miss Etam","Costes","Pull&Bear"],nm=s=>s.toLowerCase().replace(/&|\ben\b/g,"").replace(/[^a-z]/g,"");
+$("mk").oninput=()=>{const v=nm($("mk").value),raw=$("mk").value.trim(),h=NO.find(n=>nm(n)===v);
+ $("mu").textContent=!raw?"":h?`${h} nemen we helaas niet aan.`:v.length<3?"":`${raw} staat niet op onze lijst van merken die we niet aannemen. In de winkel kijken we of het bij ons past.`};
+
+// --- assistent: vaste antwoorden plus zoeken in de collectie hierboven ---
+let started=false,from=null;const START=["Iets warms in het groen","Hoe breng ik kleding in?","Openingstijden","Bezorgen en ophalen"];
+function msg(t,u){const d=document.createElement("div");d.className="m"+(u?" u":"");d.textContent=t;$("log").append(d);d.scrollIntoView({block:"nearest"});return d}
+function chips(l=[]){$("ch").innerHTML="";l.forEach(c=>{const a=Array.isArray(c),b=document.createElement(a?"a":"button");b.textContent=a?c[0]:c;if(a)b.href=c[1];else{b.type="button";b.onclick=()=>say(c)}$("ch").append(b)})}
+function bot(t,c){msg(t);chips(c)}
+function found(l){const d=document.createElement("div");d.className="found";d.innerHTML=l.map(p=>`<a href="${SHOP+p[4]}" style="--c:${K[p[6]]}"><i><img src="${src(p)}" alt=""></i>${p[1]}<br>${eur(p[3])}</a>`).join("");$("log").append(d);$("log").scrollTop=1e6}
+const COL=[[/donkergroen/,"donkergroen"],[/groen|olijf/,"groen"],[/roze|paars/,"roze"],[/roest|camel|cognac/,"roest"],[/bruin/,"bruin"],[/blauw/,"blauw"],[/\bwit|ecru|cr[eè]me/,"ecru"],[/grijs|zilver/,"grijs"],[/bordeaux|rood/,"bordeaux"]];
+const TYP=[[/trui|sweater|vest\b/,p=>p[5]==="Truien"],[/blouse/,p=>p[5]==="Blouses"],[/\btop|hemd/,p=>p[5]==="Tops"],[/broek|pantalon/,p=>p[5]==="Broeken"],[/blazer/,p=>/blazer/.test(p[10])],[/\bjas|jack/,p=>p[5]==="Jassen"]];
+const STY=[[/warm|winter|koud/,"warm"],[/feest|kerst|oud en nieuw|glans/,"feest"],[/kantoor|werk|netjes/,"kantoor"],[/streep/,"streep"],[/hond|teckel/,"hond"],[/ruit/,"ruit"],[/satijn/,"satijn"],[/kant\b/,"kant"]];
+function answer(q){const s=q.toLowerCase(),has=r=>r.test(s);
+ if(has(/inbreng|breng|verkopen|inlever|40 ?%|uitbeta|pre-?loved|tweedehands/)){const m=NO.find(n=>nm(n).length>3&&nm(s).includes(nm(n)));
+  return bot((m?m+" nemen we helaas niet aan. ":"")+"Breng je kleding in een tas langs, van dinsdag tot en met vrijdag. Fris gewassen, heel en netjes opgevouwen.\n\nWij kiezen wat we verkopen en bepalen de prijs. De kleding hangt vier tot zes weken in de winkel en jij krijgt 40% van de verkoopprijs.",["Welke merken niet?","Openingstijden"])}
+ if(has(/merk/)&&has(/niet|welke/)&&!has(/verkopen|hebben/))return bot("Deze merken nemen we onder andere niet aan: "+NO.join(", ")+".\n\nSchoenen nemen we alleen aan als ze (bijna) nieuw zijn en bij de winkel passen.",["Hoe breng ik kleding in?"]);
+ if(has(/open|dicht|tijd|wanneer|zondag|maandag|zaterdag/))return bot("Dinsdag tot en met vrijdag van 11.00 tot 18.00 uur, zaterdag van 10.00 tot 17.00 uur. Zondag en maandag zijn we dicht.\n\nRond de feestdagen kan dat anders zijn. Bel of app dan even naar 06 25260686.",[["Stuur een appje","https://wa.me/31625260686"],"Waar zitten jullie?"]);
+ if(has(/bezorg|verzend|ophalen|afhalen|lever/))return bot("Bezorgen kost € 6,95 en duurt meestal twee dagen. Je kunt ook ophalen in de winkel: zet bij je bestelling wanneer je wilt komen, dan ligt het klaar.",["Openingstijden"]);
+ if(has(/retour|ruil|terugstur|betal/))return bot("Dat staat in onze voorwaarden. Kom je er niet uit, app ons dan even.",[["Voorwaarden","https://www.leukezaakonline.nl/l/tac"],["Stuur een appje","https://wa.me/31625260686"]]);
+ if(has(/maat|maten|voorraad/))return bot("De maten staan bij elk product in de webshop. Twijfel je? App ons, of kom passen op de Nieuwe Rijn 17.",[["Naar de webshop","https://www.leukezaakonline.nl/"],["Stuur een appje","https://wa.me/31625260686"]]);
+ if(has(/waar|adres|route|parkeer/)&&!has(/zoek/))return bot("Je vindt ons op de Nieuwe Rijn 17, 2312 JC in Leiden.",[["Plan je route","https://www.google.com/maps/search/?api=1&query=Leuke+Zaak+Nieuwe+Rijn+17+Leiden"],"Openingstijden"]);
+ if(has(/jurk|\brok|schoen|laars|jeans|spijker|\btas\b|riem|sjaal/))return bot("Dat staat nu niet online. In de winkel hangt meer, ook pre-loved. App ons gerust, dan kijken we even.",[["Stuur een appje","https://wa.me/31625260686"],"Openingstijden"]);
+ const match=has(/past bij|combineer|dragen bij/),c=COL.find(x=>x[0].test(s)),t=TYP.find(x=>x[0].test(s)),y=STY.find(x=>x[0].test(s)),pr=s.match(/(?:onder|tot|max\w*|minder dan)\D{0,8}(\d+)/);
+ if(match){const leg=t&&t[0].test("broek"),l=leg?["nancy","winslet2","elise","adina"].map(by):L;found(l);return bot(leg?"Deze zouden wij erbij pakken. Wil je het zelf proberen? Hussel je outfit bovenaan de pagina.":"Deze broeken zouden wij erbij proberen.",["Iets warms in het groen","Openingstijden"])}
+ if(c||t||y||pr){const l=A.filter(p=>(!c||p[10].includes(c[1]))&&(!t||t[1](p))&&(!y||p[10].includes(y[1]))&&(!pr||p[3]<=+pr[1]));
+  if(l.length){found(l.slice(0,4));return bot(l.length>4?`Dit zijn er vier van de ${l.length}. Zeg een kleur, soort of prijs, dan zoek ik preciezer.`:l.length>1?"Deze hangen in het rek.":"Deze hangt in het rek.",["Bezorgen en ophalen","Openingstijden"])}
+  return bot("Dat heb ik online niet gevonden. In de winkel hangt meer, ook pre-loved. App ons gerust, dan kijken we even.",[["Stuur een appje","https://wa.me/31625260686"],"Openingstijden"])}
+ if(has(/merk/))return bot("Online vind je vooral Ydence, en ook Même Road en Frieda & Freddies. In de winkel hangen daarnaast jeans van Angels en pre-loved kleding.",["Iets feestelijks","Openingstijden"]);
+ if(has(/sieraad|sieraden|woon|cadeau|loveli|verzorging/))return bot("Sieraden, woonaccessoires en verzorging van Loveli vind je in de winkel. Kom gerust kijken.",["Openingstijden","Waar zitten jullie?"]);
+ if(has(/^(hoi|hallo|hey|hi|goede)/))return bot("Hoi! Wat zoek je?",START);
+ if(has(/dank|bedankt|super/))return bot("Graag gedaan!",START);
+ bot("Dat weet ik niet zeker, en ik wil je geen verkeerd antwoord geven. App of bel ons op 06 25260686.",[["Stuur een appje","https://wa.me/31625260686"],...START.slice(0,2)])}
+function say(t){chips();msg(t,1);answer(t)}
+function openChat(t){$("chat").hidden=false;$("open").hidden=true;if(!started){started=true;msg("Hoi! Ik ben de digitale assistent van Leuke Zaak. Ik zoek mee in de collectie en help je met inbrengen, bezorgen en openingstijden.");if(!t)chips(START)}
+ if(t)say(t);(matchMedia("(min-width:601px)").matches?$("in"):$("x")).focus({preventScroll:true})}
+function shut(){$("chat").hidden=true;$("open").hidden=false;(from||$("open")).focus({preventScroll:true})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){from=b;openChat(b.dataset.say)}});
+$("open").onclick=()=>{from=null;openChat()};$("x").onclick=shut;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden)shut()});
+$("f").onsubmit=e=>{e.preventDefault();const v=$("in").value.trim();if(v){$("in").value="";say(v)}};
+$("af").onsubmit=e=>{e.preventDefault();const v=$("aq").value.trim()||$("aq").placeholder;$("aq").value="";from=$("aq");openChat(v)};
+$("tog").onclick=()=>{const o=document.body.classList.toggle("notes");$("tog").textContent=o?"Verberg uitleg":"Toon uitleg";$("tog").setAttribute("aria-pressed",o);size()};
+const sc=()=>{const h=$("hero").getBoundingClientRect(),q=document.querySelector(".ask").getBoundingClientRect();$("hd").classList.toggle("on",scrollY>50);$("open").classList.toggle("off",h.bottom>innerHeight*.4||(q.top<innerHeight*.8&&q.bottom>innerHeight*.3))};
+addEventListener("scroll",sc,{passive:true});sc();
+}
+</script>
+</body>
+</html>
