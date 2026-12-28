@@ -88,15 +88,42 @@ b.n,.pick b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tabs button{min-height:48px;padding:6px 20px;border:3px solid var(--ink);border-radius:16px;background:none;font-weight:700}
 .tabs [aria-pressed=true]{background:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px}
-.card .t{position:relative;display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:16px;background:var(--c);overflow:hidden;padding:0}
+.card .t{overflow:hidden;position:relative;display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:16px;background:var(--c);overflow:hidden;padding:0}
 .card .t img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-origin:50% -10%}
 .card .t:hover img{transform:rotate(-3deg)}
 .card .b{opacity:0}.card .t.back .b{opacity:1}.card .t.back .f{opacity:0}
-.card .t span{position:absolute;right:12px;bottom:12px;font-size:14px;font-weight:700;background:#fff;border-radius:10px;padding:4px 10px}.card .t .nw{right:auto;bottom:auto;left:12px;top:12px;background:var(--ink);color:#fff}
+.card .t a{position:absolute;inset:0}.card .t span,.om{position:absolute;right:12px;bottom:12px;font-size:14px;font-weight:700;background:#fff;border:0;border-radius:10px;padding:4px 10px}.om{min-height:40px;padding:4px 14px}.om:hover{background:var(--ink);color:#fff}.nw{pointer-events:none}.card .t .nw{right:auto;bottom:auto;left:12px;top:12px;background:var(--ink);color:#fff}
 .card h3{font-size:24px;line-height:1.05;margin-top:14px}
 .card p{display:flex;justify-content:space-between;gap:10px;margin:3px 0 8px}
-.card div{display:flex;gap:4px 18px;flex-wrap:wrap}
+.card .ls{display:flex;gap:4px 18px;flex-wrap:wrap}
 .lk{background:none;border:0;padding:8px 0;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.lk:hover{text-decoration-thickness:4px}
+
+/* webshop */
+dialog{border:0;padding:0;color:var(--ink);max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#2b1224b3}
+html:has(dialog[open]){overflow:hidden}
+#pd{width:100vw;height:100dvh;background:#fff}
+.pp{display:grid;grid-template-columns:1.15fr 1fr;min-height:100%}
+.foto{background:var(--c);display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;padding:24px}
+.foto>img{flex:1;min-height:0;width:100%;object-fit:contain;padding:3vh 4vw}.foto>img.vol{object-fit:cover;padding:0;border-radius:16px;margin-bottom:16px}
+.th{display:flex;gap:10px;justify-content:center}.th button{width:76px;height:88px;border:3px solid transparent;border-radius:14px;background:#ffffff80;padding:6px;overflow:hidden}.th [aria-pressed=true]{border-color:var(--ink);background:#fff}.th img{width:100%;height:100%;object-fit:contain}
+.info{padding:clamp(24px,4vw,64px) clamp(20px,4.4vw,76px) 60px}
+.bk{background:none;border:0;padding:12px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;margin-bottom:clamp(14px,5vh,60px)}
+.info h2{font-size:clamp(42px,5.2vw,88px)}
+.info .pr{font:500 clamp(30px,2.8vw,44px)/1 Fredoka,sans-serif;margin:20px 0 30px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}.info .pr small{font:600 16px Figtree,sans-serif}
+.info b.l{display:block;margin-bottom:10px}
+.mt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.mt button{min-width:64px;min-height:60px;border:3px solid var(--ink);border-radius:16px;background:#fff;font:600 22px Fredoka,sans-serif}.mt [aria-pressed=true]{background:var(--ink);color:#fff}
+.info .btn{width:100%;min-height:68px;font:600 24px/1.1 Fredoka,sans-serif}
+.info .er{min-height:1.6em;margin:8px 0 18px;font-weight:700}
+.info .tx{font-size:18px;max-width:58ch}
+.info dl{margin:26px 0 0}.info dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:2px solid var(--ink)}dd{margin:0;font-weight:600;text-align:right}
+.info h3{font-size:30px;margin:46px 0 16px}
+.bij{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.bij a{text-decoration:none;font-weight:600;line-height:1.25;font-size:15px}.bij i{display:block;aspect-ratio:4/5;background:var(--c);border-radius:14px;padding:9%;margin-bottom:8px}.bij img{width:100%;height:100%;object-fit:contain}.bij a:hover{text-decoration:underline}
+#bag{margin:0 0 0 auto;width:min(500px,100vw);height:100dvh;background:var(--pink);padding:20px 26px 30px}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.bh h2{font-size:52px}.cx{width:50px;height:50px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-size:20px}.cx:hover{background:var(--ink);color:#fff}
+.br{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:2px solid var(--ink)}.br i{background:var(--c);border:3px solid #fff;border-radius:14px;height:100px;padding:7px}.br img{width:100%;height:100%;object-fit:contain}.br button{background:none;border:0;padding:8px 0;text-decoration:underline;font-weight:600}.br strong{display:block;line-height:1.2}
+#bag fieldset{border:0;margin:20px 0;padding:0;display:grid;gap:8px}#bag label{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #fff;border-radius:14px;padding:11px 16px;font-weight:600;cursor:pointer}#bag label:has(:checked){border-color:var(--ink)}#bag label span{flex:1}#bag input{accent-color:var(--ink);width:20px;height:20px;margin:0}
+.tt{display:flex;justify-content:space-between;font:500 34px/1 Fredoka,sans-serif;margin:0 0 18px}#bag .btn{width:100%;min-height:66px;font:600 24px Fredoka,sans-serif}#bag .dm{margin-top:14px;background:#fff;border-radius:14px;padding:14px 18px;font-weight:600}
+@media(max-width:860px){.pp{grid-template-columns:1fr}.foto{position:relative;height:56dvh;padding:14px}.foto>img{padding:14px}.th button{width:56px;height:62px}.info{padding-top:10px}.bk{margin-bottom:8px}}
 
 /* inbrengen */
 #inbrengen{background:var(--lime);padding:var(--pad) var(--gut)}
@@ -170,7 +197,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{p
 html{scroll-padding-top:72px}.new span{display:none}header>div{height:72px}.wij .rek{float:none;width:100%;margin:0 0 28px}header img{height:50px}.rail,.it{top:86px}.grab{inset:98px 0 0}
 .stof .top{display:block}.stof .top p{margin-top:16px}
 .cur{flex-direction:column;height:820px}.cur button{width:100%}.cur button[aria-pressed=true]{flex-grow:5}
-.grid{grid-template-columns:1fr 1fr;gap:28px 10px}.card h3{font-size:20px}.card .t span{right:8px;bottom:8px;font-size:13px}.card .t .nw{left:8px;top:8px}
+.grid{grid-template-columns:1fr 1fr;gap:28px 10px}.card h3{font-size:20px}.card .t span,.om{right:8px;bottom:8px;font-size:13px}.card .t .nw{left:8px;top:8px}
 .ask form{flex-direction:column}.ask .fi,.ask form .btn{min-height:64px}
 .visit>div{grid-template-columns:1fr}
 #open{right:14px;bottom:14px}
@@ -184,8 +211,8 @@ html{scroll-padding-top:72px}.new span{display:none}header>div{height:72px}.wij 
 <button class="new" id="new" type="button"></button>
 <header id="hd"><div>
 <a href="#top" aria-label="Leuke Zaak, naar boven"><img src="leukezaak/logo.svg" alt="Leuke Zaak" width="538" height="297"></a>
-<nav aria-label="Hoofdmenu"><a href="#collectie">Collectie</a><a href="#inbrengen">Kleding inbrengen</a><a href="#winkel">Over ons</a><a href="#contact">Contact</a></nav>
-<a class="btn" href="https://www.leukezaakonline.nl/">Naar de webshop</a>
+<nav aria-label="Hoofdmenu"><a href="#collectie">Webshop</a><a href="#inbrengen">Kleding inbrengen</a><a href="#winkel">Over ons</a><a href="#contact">Contact</a></nav>
+<button class="btn" id="tas" type="button">Tas (<span id="tn2">0</span>)</button>
 </div></header>
 <main id="top">
 <section class="hero" id="hero" aria-label="Stel je outfit samen">
@@ -197,9 +224,9 @@ html{scroll-padding-top:72px}.new span{display:none}header>div{height:72px}.wij 
 </section>
 
 <section class="stof"><div class="top"><div><span class="note">Stoffen kun je online niet voelen, dus laten we ze heel groot zien.</span><h2>Bijna voelen</h2></div><p>Geborduurd, gebreid of bedrukt. Kies een stof en zie wat het is.</p></div>
-<div class="cur" id="cur"></div><div class="row"><button class="btn" id="cf" type="button">Bekijk in je outfit</button><a class="btn o" id="cl" href="#">Naar de webshop</a></div></section>
+<div class="cur" id="cur"></div><div class="row"><button class="btn" id="cf" type="button">Bekijk in je outfit</button><a class="btn o" id="cl" href="#">Bekijk en bestel</a></div></section>
 
-<section id="collectie"><span class="note">De knop naar de webshop opent het echte product in jullie bestaande webshop. Bestellen en betalen blijft daar.</span>
+<section id="collectie"><span class="note">De webshop zit nu in de website zelf, in dezelfde stijl. Teksten, prijzen en maten komen uit jullie huidige webshop. Bestellen is in deze demo uitgezet.</span>
 <h2>Nu in het rek</h2><span class="note">Stuurt de winkel foto en prijs, dan komt het hier vooraan te staan met het label Nieuw binnen. Welke stukken nu nieuw heten, is een voorbeeld.</span><div class="tabs" id="tabs" role="group" aria-label="Filter de collectie"></div><div class="grid" id="grid"></div></section>
 
 <section id="inbrengen"><span class="note">Dit staat nu op jullie andere website, leukezaak.nl. Hier staat alles bij elkaar, met jullie eigen voorwaarden.</span>
@@ -225,12 +252,14 @@ html{scroll-padding-top:72px}.new span{display:none}header>div{height:72px}.wij 
 <img src="leukezaak/logo.svg" alt="" loading="lazy" width="538" height="297">
 <p class="foot"><a href="https://www.instagram.com/leukezaakleiden">Instagram</a><a href="https://www.facebook.com/leukezaak">Facebook</a><a href="https://www.leukezaakonline.nl/l/shipping">Betaling en levering</a><a href="https://www.leukezaakonline.nl/l/tac">Algemene voorwaarden</a><a href="https://www.leukezaakonline.nl/l/privacy">Privacybeleid</a></p></section>
 </main>
+<dialog id="pd" aria-labelledby="pt"><div class="pp" id="pp"></div></dialog>
+<dialog id="bag" aria-labelledby="bt"><div class="bh"><h2 id="bt">Je tas</h2><button class="cx" type="button" aria-label="Sluit tas">✕</button></div><div id="bl"></div></dialog>
 <button class="btn off" id="open" type="button">Stel je vraag</button>
 <div id="chat" role="dialog" aria-label="Digitale assistent van Leuke Zaak" hidden><div class="h"><b>Digitale assistent</b><button id="x" type="button" aria-label="Sluit chat">✕</button></div><div id="log" aria-live="polite"></div><div id="ch"></div><form id="f"><input class="fi" id="in" aria-label="Typ je vraag" placeholder="Typ je vraag" autocomplete="off"><button class="btn">Stuur</button></form></div>
 
 <script>
 {
-const $=i=>document.getElementById(i),SHOP="https://www.leukezaakonline.nl/p/",calm=matchMedia("(prefers-reduced-motion:reduce)");
+const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)");
 const K={r:"#dfa9e0",l:"#bcc04b",s:"#a3c8f3",o:"#e5814f",z:"#f6bcc8",g:"#f3c65b"};
 // id, naam, merk, prijs, link, soort, achtergrond, breedte op het rek, foto-verhouding, heeft achterkant, zoekwoorden
 const T=[
@@ -259,6 +288,27 @@ const L=[
 const NEW=["fluffy","tea","elise","geneve2"];
 const eur=n=>"€ "+n.toFixed(2).replace(".",","),src=(p,j=0)=>`leukezaak/${p[0]}-${j}.webp`,mod=(a,n)=>((a%n)+n)%n;
 
+// Uit de huidige webshop (stand 28 december 2026): maten, levertijd in dagen, tekst
+const INFO={"nancy": [["M"], 2, "Blouse Nancy is een echte eyecatcher dankzij de speelse streepprint in opvallende kleuren. De blouse is voorzien van een striksluiting bij de hals, die zowel los als gestrikt gedragen kan worden voor verschillende looks. De lange mouwen met manchetten en de soepelvallende stof zorgen voor een stijlvolle en comfortabele pasvorm."],
+"fluffy": [["M", "XL"], 2, "Sweater Fabulous and Fluffy geeft je outfit direct een speelse en casual uitstraling. De sweater heeft een comfortabele oversized fit, een ronde hals en ribgebreide boorden voor een fijne pasvorm. De opvallende graphic op de voorkant met de tekst 'Fabulous and Fluffy' maakt deze sweater een echte eyecatcher. Dankzij de zachte sweatkwaliteit is hij heerlijk om te dragen."],
+"winslet2": [[], 2, "Blouse Winslet is een vrouwelijke blouse met een rijke ingeweven bloemenstructuur. De blouse heeft een klassieke kraag, een doorknoopsluiting en lange mouwen. We hebben blouse Winslet in een mooie olijf groene kleur en ecru."],
+"tea": [["L"], 2, "Sweater Spill the Tea is de perfecte mix van comfort en een speelse uitstraling. De sweater heeft een relaxte, oversized fit met een ronde hals, verlaagde schoudernaden en ribgebreide boorden voor een casual look. Op de borst vind je een subtiele 'Spill the Tea Darling'-print, terwijl de achterkant is voorzien van een opvallende illustratie met bijpassende tekst. Dankzij de zachte sweatkwaliteit is deze trui ideaal voor een comfortabele everyday look."],
+"shayla": [["M", "L"], 2, "Blazer Shayla is een elegante blazer met een moderne overslagsluiting en een verfijnde tailleband met een goudkleurige gesp in een mooie camel kleur. De klassieke reverskraag, klepzakken en licht getailleerde pasvorm zorgen voor een tijdloze uitstraling. Combineer blazer Shayla met pants Geneve voor een krachtige, elegante co-ord set!"],
+"elise": [["L"], 2, "Knitted Sweater Elise is gemaakt voor cosy autumn days. De fluffy knit en speelse streep geven de sweater een warme, retro-inspired look. De opstaande hals, dropped shoulders en licht volumineuze mouwen zorgen voor een relaxed silhouet."],
+"umali": [["M", "L"], 2, "Blouse Umali is een echte eyecatcher door de glanzende kwaliteit met subtiel crinkle-effect. De klassieke kraag krijgt een luxe touch door het goudkleurige knoopdetail, terwijl de blinde knoopsluiting aan de voorzijde zorgt voor een clean silhouet. De licht volumineuze mouwen maken de look helemaal af. Perfect om zowel chic als casual te stylen."],
+"novalee": [["L"], 2, "Blazer Novalee is een stijlvolle double-breasted blazer met een klassieke ruitprint in warme bruintinten, afgewerkt met subtiele lichtblauwe accenten. De reverskraag, dubbele knoopsluiting en klepzakken geven de blazer een tijdloze uitstraling, terwijl de licht getailleerde pasvorm zorgt voor een elegante look."],
+"camille": [["L", "XL"], 2, "Top Camille is een elegante en vrouwelijke basic met een luxe uitstraling. De top heeft een soepele, licht glanzende stof en een verfijnde V-hals die is afgewerkt met delicate kanten details. De smalle schouderbandjes en de subtiele asymmetrische onderkant met kant geven het item een speelse en romantische touch. De bandjes zijn verstelbaar in lengte."],
+"brielle2": [["L", "XL"], 2, "Knitted sweater Brielle is een zachte knit met een cosy, bouclé-achtige structuur. De subtiele opstaande kraag en volumineuze mouwen geven de sweater een moderne uitstraling. Een effortless knit die je eindeloos combineert tijdens de koudere dagen. De trui valt oversized. In een mooie groene of bruine kleur."],
+"winslet": [["L"], 2, "Blouse Winslet is een vrouwelijke blouse met een rijke ingeweven bloemenstructuur. De blouse heeft een klassieke kraag, een doorknoopsluiting en lange mouwen. We hebben blouse Winslet in een mooie olijf groene kleur en ecru."],
+"adina": [["S", "M"], 2, "Jacket Adina is een stijlvolle, cropped jacket. De klassieke kraag, zachte stof, opgestikte klepzakken en knoopsluiting geven het ontwerp een tijdloze uitstraling. In een mooie ecru kleur."],
+"lieke": [["L"], 2, "Blouse Lieke is een vrouwelijke blouse met een klassieke kraag, knoopsluiting en een subtiele geborduurde bloemenstructuur. De uitlopende mouwen en geschulpte randen geven de blouse een speelse en elegante finish. In een mooie groene kleur."],
+"hotel": [["L", "XL"], 2, "Sweater Hotel Ydence is een cosy statement sweater met een speelse Ydence touch. Op de voorkant vind je een subtiel hotel key artwork, terwijl de achterkant verrast met een grote handgetekende Hotel Ydence print. De oversized fit, dropped shoulders en volumineuze mouwen geven de sweater een relaxed, on-trend silhouet. Perfect voor een casual look met nét iets extra’s."],
+"brielle": [["L", "XL"], 2, "Knitted sweater Brielle is een zachte knit met een cosy, bouclé-achtige structuur. De subtiele opstaande kraag en volumineuze mouwen geven de sweater een moderne uitstraling. Een effortless knit die je eindeloos combineert tijdens de koudere dagen. De trui valt oversized. In een mooie groene of bruine kleur."],
+"broche": [["36"], 3, "Kort model jas die breder valt met 2 mooie broches in een gemeleerde grijze kleur."],
+"anny": [["36", "38", "40", "42"], 3, "Het Thermolite jack Anny van Frieda & Freddies beschermt je tegen wind en kou. Met details zoals de hoge kraag met knoopsluiting aan de capuchon en twee zakken. Het fijne detail op de mouw zorgt voor een moderne twist. In een stoere metallic grijze kleur!"],
+"geneve2": [["S", "L"], 2, "Pants Geneve is een elegante pantalon met een tijdloze, wijde pasvorm. De hoge taille en subtiele persnaden aan de voorzijde zorgen voor een verfijnde uitstraling en een mooi lang silhouet."],
+"geneve": [["S", "L"], 2, "Pants Geneve is een elegante pantalon met een tijdloze, wijde pasvorm. De hoge taille en subtiele persnaden aan de voorzijde zorgen voor een verfijnde uitstraling en een mooi lang silhouet."],
+"cecilia": [["S", "M"], 0, "Pants Cecilia is een elegante satijnen pantalon met een rechte, soepelvallende pasvorm en een luxe satijnen finish met subtiele crinkle structuur. Dankzij de comfortabele fit is deze pantalon perfect voor zowel een feestelijke als alledaagse outfit. Combineer pants Cecilia met blouse Umali voor een stijlvolle matching set."]};
 // --- het rek ---
 const HOOK='<svg viewBox="0 0 44 64" aria-hidden="true"><path d="M10 14C10 2 34 2 34 16C34 28 22 26 22 40V62" fill="none" stroke="#2b1224" stroke-width="4.5" stroke-linecap="round"/></svg>';
 const build=(list,box,hook)=>list.map(p=>{const d=document.createElement("div");d.className="it";d.innerHTML=(hook?HOOK:"")+`<img alt="" src="${src(p)}" draggable="false">`;$(box).append(d);return d});
@@ -286,7 +336,7 @@ function tick(t){const dt=Math.min(.032,(t-last)/1000||.016);last=t;let live=!!d
 function run(){if(calm.matches){for(const k of"tb")R[k].pos=R[k].to;draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
 const cur=k=>R[k].l[mod(Math.round(R[k].to),R[k].l.length)];
 function show(){const a=cur("t"),b=cur("b");$("hero").style.setProperty("--bg",K[a[6]]);
- $("pl").innerHTML=[a,b].map(p=>`<li><a href="${SHOP+p[4]}"><span>${p[1]}${NEW.includes(p[0])?"<em>Nieuw</em>":""}</span><b>${eur(p[3])}</b></a></li>`).join("")+`<li class="sum"><span>Samen</span><b>${eur(a[3]+b[3])}</b></li>`}
+ $("pl").innerHTML=[a,b].map(p=>`<li><a href="#p-${p[0]}"><span>${p[1]}${NEW.includes(p[0])?"<em>Nieuw</em>":""}</span><b>${eur(p[3])}</b></a></li>`).join("")+`<li class="sum"><span>Samen</span><b>${eur(a[3]+b[3])}</b></li>`}
 function step(k,d){spin=null;R[k].to=Math.round(R[k].to)+d;show();run()}
 function wear(p){const k=p[5]==="Broeken"?"b":"t",r=R[k],n=r.l.length,i=r.l.indexOf(p);spin=null;let d=mod(i-Math.round(r.to),n);if(d>n/2)d-=n;r.to=Math.round(r.to)+d;show();run();$("hero").scrollIntoView()}
 $("tp").onclick=()=>step("t",-1);$("tn").onclick=()=>step("t",1);$("lp").onclick=()=>step("b",-1);$("ln").onclick=()=>step("b",1);
@@ -305,7 +355,7 @@ addEventListener("resize",size);show();size();
 // --- stoffen ---
 const A=[...T,...L],by=i=>A.find(p=>p[0]===i),C=["nancy","novalee","fluffy","elise","shayla","tea","lieke"];
 $("cur").innerHTML=C.map(i=>{const p=by(i);return`<button type="button" aria-pressed="false" data-c="${i}" aria-label="Stof van ${p[1]}"><img src="leukezaak/stof-${i}.webp" alt="" loading="lazy" width="720" height="960"><span class="tag"><b>${p[1]}</b>${eur(p[3])}</span></button>`}).join("");
-let cl="nancy";const pull=b=>{cl=b.dataset.c;[...$("cur").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("cl").href=SHOP+by(cl)[4]};
+let cl="nancy";const pull=b=>{cl=b.dataset.c;[...$("cur").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("cl").href="#p-"+cl};
 $("cur").onclick=e=>{const b=e.target.closest("button");if(b)pull(b)};
 $("cur").addEventListener("pointerover",e=>{const b=e.target.closest("button");if(b&&e.pointerType==="mouse")pull(b)});
 pull($("cur").children[2]);$("cf").onclick=()=>wear(by(cl));
@@ -314,13 +364,41 @@ pull($("cur").children[2]);$("cf").onclick=()=>wear(by(cl));
 const F=["Alles","Nieuw binnen","Truien","Blouses","Tops","Jassen","Broeken"];
 const O=[...NEW.map(by),...A.filter(p=>!NEW.includes(p[0]))];
 $("tabs").innerHTML=F.map((f,i)=>`<button type="button" aria-pressed="${!i}">${f}</button>`).join("");
-function grid(f){$("grid").innerHTML=O.filter(p=>f==="Alles"||p[5]===f||(f==="Nieuw binnen"&&NEW.includes(p[0]))).map(p=>`<article class="card" style="--c:${K[p[6]]}"><button class="t" type="button" ${p[9]?`data-b aria-label="Draai ${p[1]} om"`:`data-w="${p[0]}" aria-label="${p[1]} in je outfit"`}><img class="f" src="${src(p)}" alt="" loading="lazy">${p[9]?`<img class="b" src="${src(p,1)}" alt="" loading="lazy"><span class="om">Draai om</span>`:""}${NEW.includes(p[0])?'<span class="nw">Nieuw binnen</span>':""}</button><h3>${p[1]}</h3><p><span>${p[2]}</span><b class="n">${eur(p[3])}</b></p><div><button class="lk" type="button" data-w="${p[0]}">In je outfit</button><a class="lk" href="${SHOP+p[4]}">Naar webshop</a></div></article>`).join("")}
+function grid(f){$("grid").innerHTML=O.filter(p=>f==="Alles"||p[5]===f||(f==="Nieuw binnen"&&NEW.includes(p[0]))).map(p=>`<article class="card" style="--c:${K[p[6]]}"><div class="t"><a href="#p-${p[0]}" aria-label="Bekijk ${p[1]}"><img class="f" src="${src(p)}" alt="" loading="lazy">${p[9]?`<img class="b" src="${src(p,1)}" alt="" loading="lazy">`:""}</a>${p[9]?`<button class="om" type="button" data-b aria-label="Draai ${p[1]} om">Draai om</button>`:""}${NEW.includes(p[0])?'<span class="nw">Nieuw binnen</span>':""}</div><h3>${p[1]}</h3><p><span>${p[2]}</span><b class="n">${eur(p[3])}</b></p><div class="ls"><a class="lk" href="#p-${p[0]}">${INFO[p[0]][0].length?"Kies je maat":"Bekijk"}</a><button class="lk" type="button" data-w="${p[0]}">In je outfit</button></div></article>`).join("")}
 grid("Alles");
 {const p=by(NEW[0]);$("new").innerHTML=`<b>Nieuw binnen!</b><span>${p[1]}, ${eur(p[3])}</span><u>Bekijk alles wat nieuw is</u>`;$("new").onclick=()=>{$("tabs").children[1].click();$("collectie").scrollIntoView()}}
 const top_=()=>document.documentElement.style.setProperty("--top",$("new").offsetTop+$("new").offsetHeight+"px");
 top_();size();addEventListener("resize",()=>{top_();size()});document.fonts.ready.then(()=>{top_();size()});
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));grid(b.textContent)};
-$("grid").onclick=e=>{const t=e.target.closest("[data-b]"),w=e.target.closest("[data-w]");if(t)t.classList.toggle("back");else if(w)wear(by(w.dataset.w))};
+$("grid").onclick=e=>{const t=e.target.closest("[data-b]"),w=e.target.closest("[data-w]");if(t)t.parentElement.classList.toggle("back");else if(w)wear(by(w.dataset.w))};
+
+// --- webshop: productpagina, tas en afrekenen (demo, er wordt niets besteld) ---
+const pd=$("pd"),bagd=$("bag"),bag=[];let size0=null;
+const mini=p=>`<a href="#p-${p[0]}" style="--c:${K[p[6]]}"><i><img src="${src(p)}" alt=""></i>${p[1]}<br>${eur(p[3])}</a>`;
+function product(p){const[z,days,tx]=INFO[p[0]],im=[src(p)];size0=z.length===1?z[0]:null;if(p[9])im.push(src(p,1));if(C.includes(p[0]))im.push(`leukezaak/stof-${p[0]}.webp`);
+ const mate=(p[5]==="Broeken"?["nancy","adina","elise"]:L.map(x=>x[0])).map(by);
+ $("pp").innerHTML=`<div class="foto" style="--c:${K[p[6]]}"><img id="gf" src="${im[0]}" alt="${p[1]}">${im.length>1?`<div class="th">${im.map((x,i)=>`<button type="button" data-i="${x}" aria-pressed="${!i}" aria-label="${x.includes("stof-")?"Stof van dichtbij":i?"Achterkant":"Voorkant"}"><img src="${x}" alt=""></button>`).join("")}</div>`:""}</div>
+ <div class="info"><button class="bk" type="button">Terug naar de collectie</button><h2 id="pt">${p[1]}</h2><p class="pr"><span>${eur(p[3])}</span><small>${p[2]}</small></p>
+ ${z.length?`<b class="l">Kies je maat</b><div class="mt">${z.map(x=>`<button type="button" aria-pressed="${x===size0}">${x}</button>`).join("")}</div><button class="btn" type="button" id="add">In je tas</button><p class="er" id="er" aria-live="polite"></p>`:`<p class="er">Deze kleur is online nu niet te bestellen.</p><a class="btn" href="https://wa.me/31625260686">Vraag het de winkel</a><p class="er"></p>`}
+ <p class="tx">${tx}</p><dl>${days?`<div><dt>Levertijd</dt><dd>${days} dagen</dd></div>`:""}<div><dt>Bezorgen</dt><dd>€ 6,95</dd></div><div><dt>Ophalen</dt><dd>Nieuwe Rijn 17, Leiden</dd></div></dl>
+ <h3>Leuk met</h3><div class="bij">${mate.map(mini).join("")}</div></div>`;
+ $("pp").dataset.p=p[0];if(!pd.open)pd.showModal();pd.scrollTop=0}
+const clear=()=>{if(location.hash.startsWith("#p-"))history.replaceState(null,"",location.pathname+location.search)};
+function route(){const p=location.hash.startsWith("#p-")&&A.find(x=>"#p-"+x[0]===location.hash);if(p){if(bagd.open)bagd.close();product(p)}else if(pd.open)pd.close()}
+addEventListener("hashchange",route);pd.addEventListener("close",clear);
+pd.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.className==="bk")pd.close();
+ else if(b.dataset.i){[...b.parentElement.children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("gf").src=b.dataset.i;$("gf").classList.toggle("vol",b.dataset.i.includes("stof-"))}
+ else if(b.parentElement.className==="mt"){size0=b.textContent;[...b.parentElement.children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("er").textContent=""}
+ else if(b.id==="add"){if(!size0){$("er").textContent="Kies eerst je maat.";return}const p=by($("pp").dataset.p);if(!bag.some(x=>x.p===p&&x.z===size0))bag.push({p,z:size0});pd.close();showBag()}});
+let how="post";
+function drawBag(){$("tn2").textContent=bag.length;const s=bag.reduce((a,x)=>a+x.p[3],0)+(how==="post"?6.95:0);
+ $("bl").innerHTML=bag.length?bag.map((x,i)=>`<div class="br" style="--c:${K[x.p[6]]}"><i><img src="${src(x.p)}" alt=""></i><div><strong>${x.p[1]}</strong>Maat ${x.z}<br><button type="button" data-d="${i}" aria-label="Haal ${x.p[1]} uit je tas">Verwijder</button></div><b class="n">${eur(x.p[3])}</b></div>`).join("")+`<fieldset><legend hidden>Bezorgen of ophalen</legend><label><input type="radio" name="how" value="post" ${how==="post"?"checked":""}><span>Bezorgen</span>€ 6,95</label><label><input type="radio" name="how" value="shop" ${how==="shop"?"checked":""}><span>Ophalen in de winkel</span></label></fieldset><p class="tt"><span>Totaal</span><span>${eur(s)}</span></p><button class="btn" type="button" id="pay">Afrekenen</button><p class="dm" id="dm" hidden>Dit is een demo, dus hier stopt het. Er is niets besteld of betaald.</p>`:`<p style="font-size:20px;margin-bottom:22px">Je tas is nog leeg.</p><button class="btn" type="button" id="kijk">Bekijk de collectie</button>`}
+function showBag(){drawBag();if(!bagd.open)bagd.showModal();bagd.scrollTop=0}
+$("tas").onclick=showBag;
+bagd.addEventListener("change",e=>{how=e.target.value;drawBag();bagd.querySelector(`[value=${how}]`).focus()});
+bagd.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===bagd&&e.clientX<bagd.getBoundingClientRect().left)return bagd.close();if(!b)return;if(b.className==="cx")bagd.close();else if(b.dataset.d){bag.splice(+b.dataset.d,1);drawBag();bagd.querySelector(".cx").focus()}else if(b.id==="pay"){$("dm").hidden=false;$("dm").scrollIntoView({block:"nearest"})}else if(b.id==="kijk"){bagd.close();$("collectie").scrollIntoView()}});
+route();
 
 // --- inbrengen ---
 $("rg").oninput=()=>{const v=+$("rg").value;$("vp").textContent="€ "+v;$("uit").textContent="€"+v*.4};
@@ -333,7 +411,7 @@ let started=false,from=null;const START=["Iets warms in het groen","Hoe breng ik
 function msg(t,u){const d=document.createElement("div");d.className="m"+(u?" u":"");d.textContent=t;$("log").append(d);d.scrollIntoView({block:"nearest"});return d}
 function chips(l=[]){$("ch").innerHTML="";l.forEach(c=>{const a=Array.isArray(c),b=document.createElement(a?"a":"button");b.textContent=a?c[0]:c;if(a)b.href=c[1];else{b.type="button";b.onclick=()=>say(c)}$("ch").append(b)})}
 function bot(t,c){msg(t);chips(c)}
-function found(l){const d=document.createElement("div");d.className="found";d.innerHTML=l.map(p=>`<a href="${SHOP+p[4]}" style="--c:${K[p[6]]}"><i><img src="${src(p)}" alt=""></i>${p[1]}<br>${eur(p[3])}</a>`).join("");$("log").append(d);$("log").scrollTop=1e6}
+function found(l){const d=document.createElement("div");d.className="found";d.innerHTML=l.map(p=>`<a href="#p-${p[0]}" style="--c:${K[p[6]]}"><i><img src="${src(p)}" alt=""></i>${p[1]}<br>${eur(p[3])}</a>`).join("");$("log").append(d);$("log").scrollTop=1e6}
 const COL=[[/donkergroen/,"donkergroen"],[/groen|olijf/,"groen"],[/roze|paars/,"roze"],[/roest|camel|cognac/,"roest"],[/bruin/,"bruin"],[/blauw/,"blauw"],[/\bwit|ecru|cr[eè]me/,"ecru"],[/grijs|zilver/,"grijs"],[/bordeaux|rood/,"bordeaux"]];
 const TYP=[[/trui|sweater|vest\b/,p=>p[5]==="Truien"],[/blouse/,p=>p[5]==="Blouses"],[/\btop|hemd/,p=>p[5]==="Tops"],[/broek|pantalon/,p=>p[5]==="Broeken"],[/blazer/,p=>/blazer/.test(p[10])],[/\bjas|jack/,p=>p[5]==="Jassen"]];
 const STY=[[/warm|winter|koud/,"warm"],[/feest|kerst|oud en nieuw|glans/,"feest"],[/kantoor|werk|netjes/,"kantoor"],[/streep/,"streep"],[/hond|teckel/,"hond"],[/ruit/,"ruit"],[/satijn/,"satijn"],[/kant\b/,"kant"]];
@@ -344,11 +422,11 @@ function answer(q){const s=q.toLowerCase(),has=r=>r.test(s);
  if(has(/open|dicht|tijd|wanneer|zondag|maandag|zaterdag/))return bot("Dinsdag tot en met vrijdag van 11.00 tot 18.00 uur, zaterdag van 10.00 tot 17.00 uur. Zondag en maandag zijn we dicht.\n\nRond de feestdagen kan dat anders zijn. Bel of app dan even naar 06 25260686.",[["Stuur een appje","https://wa.me/31625260686"],"Waar zitten jullie?"]);
  if(has(/bezorg|verzend|ophalen|afhalen|lever/))return bot("Bezorgen kost € 6,95 en duurt meestal twee dagen. Je kunt ook ophalen in de winkel: zet bij je bestelling wanneer je wilt komen, dan ligt het klaar.",["Openingstijden"]);
  if(has(/retour|ruil|terugstur|betal/))return bot("Dat staat in onze voorwaarden. Kom je er niet uit, app ons dan even.",[["Voorwaarden","https://www.leukezaakonline.nl/l/tac"],["Stuur een appje","https://wa.me/31625260686"]]);
- if(has(/maat|maten|voorraad/))return bot("De maten staan bij elk product in de webshop. Twijfel je? App ons, of kom passen op de Nieuwe Rijn 17.",[["Naar de webshop","https://www.leukezaakonline.nl/"],["Stuur een appje","https://wa.me/31625260686"]]);
+ if(has(/maat|maten|voorraad/))return bot("De maten staan bij elk product in de webshop. Twijfel je? App ons, of kom passen op de Nieuwe Rijn 17.",[["Bekijk de collectie","#collectie"],["Stuur een appje","https://wa.me/31625260686"]]);
  if(has(/waar|adres|route|parkeer/)&&!has(/zoek/))return bot("Je vindt ons op de Nieuwe Rijn 17, 2312 JC in Leiden.",[["Plan je route","https://www.google.com/maps/search/?api=1&query=Leuke+Zaak+Nieuwe+Rijn+17+Leiden"],"Openingstijden"]);
  if(has(/jurk|\brok|schoen|laars|jeans|spijker|\btas\b|riem|sjaal/))return bot("Dat staat nu niet online. In de winkel hangt meer, ook pre-loved. App ons gerust, dan kijken we even.",[["Stuur een appje","https://wa.me/31625260686"],"Openingstijden"]);
  const match=has(/past bij|combineer|dragen bij/),c=COL.find(x=>x[0].test(s)),t=TYP.find(x=>x[0].test(s)),y=STY.find(x=>x[0].test(s)),pr=s.match(/(?:onder|tot|max\w*|minder dan)\D{0,8}(\d+)/);
- if(match){const leg=t&&t[0].test("broek"),l=leg?["nancy","winslet2","elise","adina"].map(by):L;found(l);return bot(leg?"Deze zouden wij erbij pakken. Wil je het zelf proberen? Hussel je outfit bovenaan de pagina.":"Deze broeken zouden wij erbij proberen.",["Iets warms in het groen","Openingstijden"])}
+ if(match){const leg=t&&t[0].test("broek"),l=leg?["nancy","winslet","elise","adina"].map(by):L;found(l);return bot(leg?"Deze zouden wij erbij pakken. Wil je het zelf proberen? Hussel je outfit bovenaan de pagina.":"Deze broeken zouden wij erbij proberen.",["Iets warms in het groen","Openingstijden"])}
  if(c||t||y||pr){const l=A.filter(p=>(!c||p[10].includes(c[1]))&&(!t||t[1](p))&&(!y||p[10].includes(y[1]))&&(!pr||p[3]<=+pr[1]));
   if(l.length){found(l.slice(0,4));return bot(l.length>4?`Dit zijn er vier van de ${l.length}. Zeg een kleur, soort of prijs, dan zoek ik preciezer.`:l.length>1?"Deze hangen in het rek.":"Deze hangt in het rek.",["Bezorgen en ophalen","Openingstijden"])}
   return bot("Dat heb ik online niet gevonden. In de winkel hangt meer, ook pre-loved. App ons gerust, dan kijken we even.",[["Stuur een appje","https://wa.me/31625260686"],"Openingstijden"])}
