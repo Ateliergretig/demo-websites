@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!--
+  Ontwerp en code: Atelier Gretig, 2026. Dit is een demo, geen vrij te gebruiken sjabloon.
+  Overnemen of namaken, ook gedeeltelijk, mag alleen met schriftelijke toestemming vooraf: info@ateliergretig.nl
+  Logo, foto's en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berveling accountants en adviseurs in Leiden (concept)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Berveling Accountants & Adviseurs in Leiden. Wij doen de cijfers en u het ondernemen. Concept voor een nieuwe website.">
+<link rel="preload" as="font" type="font/woff2" href="berveling/ubuntusans.woff2" crossorigin>
+<link rel="preload" as="image" href="berveling/burcht.webp">
+<style>
+@font-face{font-family:"Ubuntu Sans";src:url(berveling/ubuntusans.woff2) format("woff2");font-weight:300 800;font-stretch:75% 100%;font-display:swap}
+:root{color-scheme:light;--navy:#073e5d;--deep:#052d44;--steel:#41738b;--green:#65b891;--lime:#d3d94b;--mist:#eff4f6;--ink:#0b2636;--gut:max(4vw,20px);--pad:clamp(84px,10vw,160px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:#fff;color:var(--ink);font:400 19px/1.5 "Ubuntu Sans",Ubuntu,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.02;margin:0;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(42px,6vw,96px)}
+p{margin:0;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;box-shadow:0 0 0 3px var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 28px;border:0;border-radius:99px;background:var(--lime);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:#fff}.btn:active{transform:scale(.97)}
+.btn.d{background:var(--navy);color:#fff}.btn.d:hover{background:var(--steel)}
+.bar{background:#fff3c4;color:#4d3d00;font-size:13px;line-height:1.35;text-align:center;padding:3px 14px;position:relative;z-index:30}
+.bar button{background:none;border:0;text-decoration:underline;font-weight:700;padding:7px}
+.note{display:none;background:#fff3c4;color:#4d3d00;font:600 14px/1.4 "Ubuntu Sans",sans-serif;letter-spacing:0;padding:9px 14px;border-radius:8px;max-width:520px;width:fit-content;margin:0 0 20px}
+.notes .note{display:block}
+
+header{position:sticky;top:14px;z-index:20;height:0;padding-inline:var(--gut)}
+header>div{display:flex;align-items:center;gap:28px;background:#fff;border-radius:16px;height:72px;padding:0 10px 0 22px;box-shadow:0 6px 30px #052d4420}
+header img{height:46px;width:auto}
+nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:18px}
+nav a{padding:12px 0;text-decoration:none}nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header .btn{min-height:52px;border-radius:10px}
+
+/* hero: de grootste bol van het logo groeit uit tot het volgende scherm */
+.open{position:relative;background:var(--navy)}
+.stage{position:sticky;top:0;height:calc(100svh - 38px);min-height:600px;overflow:hidden;color:#fff}
+.stage .ph{position:absolute;inset:0;background:url(berveling/burcht.webp) 30% 40%/cover}
+.stage .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#052d4400 38%,#073e5dd0 74%,#073e5d 96%),linear-gradient(75deg,#052d44e0,#052d4438 66%)}
+.stage .t{position:absolute;inset:max(17svh,124px) var(--gut) auto;z-index:2}
+.stage h1{font-size:clamp(42px,min(6.4vw,11svh),104px);max-width:12ch}
+.stage h1 em{font-style:normal;color:var(--lime)}
+.stage .btn{margin-top:30px}
+.stage .word{position:absolute;left:var(--gut);right:var(--gut);bottom:3svh;display:block;width:calc(100% - 2*var(--gut));height:min(39svh,30vw);overflow:visible}
+.ball{position:absolute;border-radius:50%;background:var(--navy);z-index:3;transform:scale(0);will-change:transform;pointer-events:none}
+.gap{height:72svh}
+.jaar{position:relative;z-index:4;color:#fff;padding:110px var(--gut) var(--pad);min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.jaar .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 40px}
+.seg{display:flex;background:#ffffff1c;border-radius:99px;padding:5px}
+.seg button{min-height:46px;padding:4px 22px;border:0;border-radius:99px;background:none;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.bol{list-style:none;margin:clamp(30px,5vw,70px) 0 0;padding:0;display:flex;align-items:flex-end;justify-content:space-between;gap:1vw}
+.bol li{flex:0 0 auto;width:calc(var(--s)*1vw);max-width:calc(var(--s)*15px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--c);line-height:1.12;margin-bottom:calc(var(--u)*1vw);animation:pop .6s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--i)*70ms)}
+.bol b{display:block;font-weight:500;letter-spacing:-.04em;line-height:.95;font-size:clamp(24px,calc(var(--s)*.24vw),120px)}
+.bol span{font-size:clamp(14px,calc(var(--s)*.062vw),25px)}
+.bol .near{color:var(--ink)}
+.bol .near i{font-style:normal;font-weight:600;font-size:clamp(16px,1.5vw,23px);margin-top:10px}
+@keyframes pop{from{transform:scale(0)}}
+.jaar small{display:block;margin-top:30px;font-size:16px;color:#d6e4eb;max-width:70ch}
+
+/* diensten */
+.dienst{padding:var(--pad) var(--gut);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,110px);align-items:start}
+.dienst .l{position:sticky;top:120px}
+.dienst .im{margin-top:36px;position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;width:min(100%,58svh)}
+.dienst .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.dienst .im img.on{opacity:1}
+details{border-top:2px solid var(--navy)}details:last-of-type{border-bottom:2px solid var(--navy)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:clamp(28px,3.4vw,54px);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--steel);transition:transform .3s,background .3s}
+summary:hover:after{transform:scale(1.5)}details[open] summary:after{transform:scale(2);background:var(--green)}
+details div{padding:0 0 30px;max-width:56ch}
+details ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+details li{background:var(--mist);border-radius:99px;padding:7px 16px;font-size:17px}
+
+/* kantoor */
+.kant{position:relative;color:#fff;min-height:min(92svh,900px);display:grid;align-items:end;padding:var(--pad) var(--gut) clamp(40px,5vw,80px);background:linear-gradient(0deg,#052d44f2 4%,#052d4490 48%,#052d4418 80%),url(berveling/kantoor.webp) 60% 50%/cover}
+.kant h2{max-width:13ch}
+.kant p{margin-top:24px;max-width:46ch;font-size:22px}
+
+/* klant */
+.klant{background:var(--green);color:var(--ink);padding:var(--pad) var(--gut);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,6vw,110px);align-items:center}
+.klant blockquote{margin:0;font-size:clamp(32px,4.3vw,70px);line-height:1.1;letter-spacing:-.03em;font-weight:500;text-wrap:balance}
+.klant p{margin-top:28px;font-size:20px}
+.klant img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;padding:9%;background:#fff;border-radius:50%}
+
+/* nieuws */
+.nieuws{padding:var(--pad) var(--gut)}
+.nieuws ul{list-style:none;margin:44px 0 30px;padding:0}
+.nieuws li a{display:grid;grid-template-columns:170px 1fr;gap:6px 24px;align-items:baseline;padding:24px 0;border-top:2px solid var(--mist);text-decoration:none}
+.nieuws li b{font-weight:500;font-size:clamp(23px,2.4vw,38px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.nieuws li a:hover b{color:var(--steel);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.nieuws time{color:#3a5b6c}
+
+/* werken bij */
+.werk{background:var(--mist);padding:var(--pad) var(--gut);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,110px);align-items:center}
+.werk .f{width:100%;aspect-ratio:1;border-radius:50%;background:url(berveling/natasja.webp) center/cover}
+.werk p{margin:22px 0 28px;font-size:21px;max-width:48ch}
+.werk .v{display:flex;flex-wrap:wrap;gap:10px}
+
+/* contact */
+.con{position:relative;color:#fff;background:var(--navy);display:grid;grid-template-columns:1fr 1fr}
+.con .tx{padding:var(--pad) var(--gut)}
+.con .ph{background:url(berveling/gracht.webp) 45% 50%/cover;min-height:420px}
+.con .tel{display:inline-block;margin:34px 0 20px;font-size:clamp(38px,4.6vw,76px);font-weight:500;letter-spacing:-.03em;line-height:1;text-decoration:none;color:var(--lime);white-space:nowrap}
+.con .tel:hover{color:#fff}
+.con dl{margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 28px}.con dt{color:#bcd3de}.con dd{margin:0}
+footer{background:var(--deep);color:#e3edf2;padding:40px var(--gut) 100px;font-size:16px}
+footer .r{display:flex;flex-wrap:wrap;gap:10px 28px}
+.maker{font-size:14px;line-height:1.6;border-top:1px solid #ffffff30;margin-top:26px;padding-top:20px;max-width:110ch}
+
+#ask{position:fixed;right:20px;bottom:20px;z-index:25;box-shadow:0 4px 24px #052d4440}
+#chat{position:fixed;right:20px;bottom:20px;z-index:40;width:400px;height:min(620px,calc(100dvh - 40px));background:#fff;border-radius:22px;box-shadow:0 18px 60px #052d4460;display:flex;flex-direction:column;overflow:hidden}
+#chat .row{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:10px 12px 10px 22px}#chat .row b{font-size:20px;font-weight:600}
+#chat .row button{background:none;border:0;width:44px;height:44px;font-size:20px}
+#log{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.4}
+#log p{max-width:86%;padding:10px 15px;border-radius:16px;background:var(--mist)}#log p.me{align-self:flex-end;background:var(--navy);color:#fff}
+#sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}#sug button{border:1.5px solid var(--navy);background:none;border-radius:99px;padding:8px 14px;font-size:16px}
+#chat form{display:flex;gap:8px;padding:12px;border-top:1px solid #0b263625}
+.fi{flex:1;min-height:52px;border:1.5px solid var(--steel);border-radius:99px;background:#fff;padding:4px 20px}.fi::placeholder{color:#4b6573;opacity:1}
+
+@media(max-width:900px){
+nav{display:none}header .btn{margin-left:auto}
+.dienst,.klant,.werk,.con{grid-template-columns:1fr}
+.dienst .l{position:static}.dienst .im{display:none}
+.klant img,.werk .f{max-width:300px}
+.con .ph{order:-1;min-height:300px}
+  .stage .ph:after{background:linear-gradient(180deg,#052d44c0 0,#052d4490 45%,#073e5dd0 72%,#073e5d 92%)}
+.stage .word{bottom:96px;height:30vw}
+.bol{flex-direction:column-reverse;align-items:stretch;gap:12px}
+.bol li{width:auto;max-width:none;aspect-ratio:auto;margin:0;border-radius:99px;grid-template-columns:112px 1fr;place-content:center start;align-items:center;text-align:left;padding:12px 26px;column-gap:10px}
+.bol b{font-size:28px;white-space:nowrap}.bol span{font-size:18px}
+.bol .near{padding-block:30px;grid-template-columns:134px 1fr}.bol .near b{font-size:44px;grid-row:span 2}.bol .near i{grid-column:2;margin-top:2px}
+}
+@media(max-width:600px){
+body{font-size:18px}
+header>div{height:64px;padding-left:16px}header img{height:40px}header .btn{min-height:46px;padding-inline:18px}
+.nieuws li a{grid-template-columns:1fr}
+#chat{inset:auto 0 0;width:auto;height:min(620px,88dvh);border-radius:22px 22px 0 0}
+.seg{width:100%}.seg button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Concept, niet de officiële website van Berveling. De chat is een demo. <button id="tog" type="button" aria-pressed="false">Toon uitleg</button></div>
+<header><div><a href="#top" aria-label="Berveling, naar boven"><img src="berveling/logo.svg" alt="Berveling accountants en adviseurs" width="710" height="268"></a>
+<nav aria-label="Hoofdmenu"><a href="#diensten">Diensten</a><a href="#kantoor">Kantoor</a><a href="#nieuws">Nieuws</a><a href="#werken">Werken bij</a><a href="#contact">Contact</a></nav>
+<a class="btn d" href="https://berveling.nl/inloggen/">Inloggen</a></div></header>
+
+<main id="top">
+<section class="open" id="open">
+  <div class="stage" id="stage">
+    <div class="ph"></div>
+    <div class="t"><p class="note">De foto van de Burcht staat al op de huidige site. De bollen komen uit het logo: scroll en de grootste groeit door.</p>
+    <h1>Wij doen de <em>cijfers.</em> U het ondernemen.</h1><a class="btn" href="#contact">Maak kennis</a></div>
+    <svg class="word" viewBox="0 0 710.4 232" preserveAspectRatio="xMinYMax meet" aria-hidden="true" fill="#fff"><g> <path d="M709.2,115.5c-0.4,0-0.7,0-1.1,0c-6.9,0-13.9,0-20.8,0c-2.6,0-5.2,0-7.8-0.8c-0.9-0.3-1.9-0.4-2.8-0.5 c-9.2-1.6-18.1-0.6-26.6,3.5c-7.9,3.8-13.7,9.6-16.5,18.1c-1.4,4.3-2.3,8.7-1.5,13.2c1.4,8.6,6,15.2,13.5,19.8 c0.3,0.2,0.6,0.4,1,0.7c-0.6,0.4-1.1,0.8-1.6,1.1c-2.4,1.6-4.6,3.4-6.5,5.6c-4.4,5-3.6,13.2,1.8,17.1c0.9,0.6,1.7,1.2,2.6,1.8 c0.6,0.4,1.2,0.7,2,1.2c-0.7,0.5-1.2,0.8-1.7,1.1c-3.6,2.2-6.8,4.8-9.5,8.1c-1.8,2.2-3.2,4.6-4,7.4c-1.6,6.1-0.1,15.8,8.6,21.2 c3.2,2,6.7,3.4,10.4,4.3c6.8,1.6,13.6,2,20.5,1.7c5.3-0.2,10.6-1,15.7-2.6c6-1.9,11.6-4.6,16.2-9.1c5.3-5.1,8.3-11.3,7.9-18.8 c-0.4-8.4-4.2-14.8-11.7-18.7c-4.8-2.5-10-3.5-15.4-4c-6.1-0.5-12.1-0.9-18.2-1.6c-2.3-0.2-4.6-0.8-6.7-1.6 c-2.6-0.9-3.8-3.1-3.6-5.6c0.1-1.8,1.2-3.1,2.5-4.3c0.5-0.4,1-0.5,1.7-0.5c2.5,0.2,5,0.5,7.5,0.6c4.7,0.2,9.4-0.2,13.9-1.6 c11.2-3.4,18.7-10.5,21.7-22c0.9-3.3,1.4-6.7,0.9-10.2c-0.6-4-2.1-7.7-4.5-11.1c-0.2-0.3-0.4-0.6-0.7-1.1c4.3,0,8.3,0,12.3,0 c0.1-0.3,0.2-0.6,0.2-0.8c0.3-2.5,0.7-5.1,1-7.6c0.1-0.8,0.3-1.7,0.3-2.5C710.5,115.8,710.2,115.5,709.2,115.5z M655.7,201.1 c0.4-0.2,1-0.2,1.5-0.1c6.8,0.6,13.6,1.3,20.4,2c2.1,0.2,4.2,0.4,6.3,0.9c4.5,1.1,7.2,4.6,7.4,9.1c0.2,5.2-2.3,8.9-7.2,10.9 c-2.8,1.1-5.8,1.5-8.8,1.8c-1.6,0.1-3.2,0-4.8,0c-5.1,0.1-10.1-0.3-14.8-2.1c-1.9-0.7-3.8-1.6-5.5-2.8c-5.1-3.5-5.8-10.5-1.5-15 C650.5,203.6,653,202.1,655.7,201.1z M680.1,156.4c-3.6,3.9-8.1,5.1-13.1,4.6c-1.5-0.1-3-0.4-4.4-0.8c-5.4-1.6-9.1-5-10.7-10.4 c-1.2-4-1.6-8.1-0.6-12.2c1.7-6.6,7-10.8,13.8-11c3.1-0.1,6.2,0.4,9.1,1.5c5.4,2.1,8.5,6,9.4,11.7c0.3,1.6,0.4,3.3,0.5,4.4 C684.1,149.1,683.2,153.1,680.1,156.4z"/> <path d="M72.2,140.5c-0.3-0.1-0.7-0.3-0.8-0.2c-0.5,0.5-0.9,0.1-1.4,0c-0.9-0.3-1.7-0.5-2.6-0.8 c-0.3-0.1-0.5-0.3-0.8-0.4c1.8-0.3,3.3-1.9,5.2-1.2c0.1,0,0.4-0.1,0.6-0.2c4-1.6,7.7-3.8,10.6-7c6.2-6.8,7.9-14.9,6.3-23.7 c-1.8-9.9-8.1-16.2-17-20.2c-0.3-0.1-0.7-0.3-0.8-0.2c-0.5,0.5-0.9,0.2-1.4,0C65,84.8,59.7,84,54.3,84c-17.6,0-35.2,0-52.8,0 C1,84,0.6,84,0,84.1c0,2.9,0,5.7,0,8.7c0.6,0.1,1.1,0.1,1.6,0.2c1.6,0.2,3.3,0.4,4.9,0.6c2.8,0.4,4.4,2.1,5.1,4.7 c0.2,0.6,0.3,1.3,0.4,1.9c0.2,2.8,0.5,5.5,0.5,8.3c0.1,14.4,0.1,28.8,0,43.2c0,8.4-0.1,16.9-0.3,25.3c-0.1,3.8-0.5,7.6-1.1,11.4 c-0.5,3.3-1.5,6.4-2.4,9.6c-0.2,0.9-0.6,1.7,0,2.7c0.5,0,1.1,0,1.6,0c13.6,0,27.2,0,40.7,0c6.5,0,12.9-0.9,19-3.5 c0.3-0.1,0.8-0.3,1-0.2c0.5,0.4,0.8,0.1,1.2-0.1c5.5-2.6,10.1-6.4,13.3-11.6c3.8-6.2,5.4-13,5.4-20.3c0-3.7-0.9-7.2-2.7-10.4 C84.7,148,79,143.7,72.2,140.5z M30.3,95.3c2.3-0.2,4.5-0.4,6.6-0.4c4.7,0,9.4,0.1,14,0.2c2.8,0.1,5.6,0.7,8.3,1.6 c5.6,1.8,9.1,5.5,10.4,11.3c1.2,5,1.1,10-0.4,14.9c-1.4,5-4.7,8.3-9.6,10.1c-3.6,1.2-7.2,1.8-11,1.8c-6.2,0-12.4-0.2-18.6-0.3 c-0.2,0-0.5-0.1-0.9-0.1C29.1,121.3,29.4,108.4,30.3,95.3z M71.2,172c-0.2,7.1-3.5,12.3-9.8,15.6c-2.9,1.5-6.2,2.2-9.4,2.3 c-4.6,0.1-9.2,0.1-13.9,0c-0.9,0-1.9-0.2-2.8-0.3c-2.4-0.5-4.1-1.9-4.9-4.2c-0.5-1.5-0.8-3.1-0.9-4.7c-0.2-1.6-0.2-3.2-0.2-4.8 c0-9.4,0-18.7,0-28.1c0-0.6,0-1.3,0-2.2c5.5-0.1,10.8-0.2,16.1-0.2c4,0,7.9,0.5,11.8,1.6c3.5,1,6.8,2.4,9.4,5.2 c3,3.3,4.6,7.2,4.7,11.6C71.2,166.6,71.3,169.3,71.2,172z"/> <path d="M627.8,191.8c-0.7-0.1-1.2-0.2-1.6-0.3c-2.7-0.4-5.4-0.7-8.1-1.2c-2.2-0.4-3.7-1.7-4-4 c-0.3-1.9-0.5-3.8-0.5-5.7c-0.1-9,0-17.9,0-26.9c0-6.3-0.4-12.6-1.5-18.8c-0.8-4.2-2-8.3-4.2-12c-2.5-4.1-6.1-6.9-10.8-8.2 c-4.1-1.1-8.2-1.5-12.4-1.5c-6.4,0-11.9,2.2-16.4,6.7c-2.6,2.7-4.9,5.6-7,8.7c-0.3,0.5-0.6,0.9-0.9,1.3c-0.1,0-0.2-0.1-0.3-0.1 c-0.6-4.8-0.8-9.7-1.8-14.5c-0.4,0-0.7-0.1-1-0.1c-9.6,0-19.1,0-28.7,0c-1.3,0-1.5,0.2-1.6,1.6c0,2.3,0,4.6,0,6.9 c0,0.3,0.1,0.7,0.1,1.1c1.6,0.2,3,0.4,4.5,0.5c1.7,0.2,3.5,0.4,5.2,0.7c3.3,0.6,4.8,2,5.2,5.3c0.3,2,0.4,4.1,0.4,6.2 c0,9.8,0,19.5-0.1,29.3c0,4.8-0.4,9.5-1.1,14.3c-0.9,5.8-2.5,11.4-4.3,16.9c-0.2,0.6-0.3,1.3-0.4,1.9c0,0.8,0.3,1.2,1.2,1.2 c0.3,0,0.6,0,0.9,0c10.1,0,20.2,0,30.3,0c0.3,0,0.6,0,0.9,0c0.9-0.1,1.2-0.4,1.2-1.2c0-2.8,0-5.5,0-8.4c-0.6-0.1-1.2-0.2-1.7-0.3 c-1.5-0.2-3.1-0.4-4.6-0.6c-2.7-0.4-3.8-1.5-4.2-4.2c-0.2-1.2-0.3-2.5-0.3-3.7c0-11.4,0-22.8,0-34.3c0-0.6,0.1-1.3,0.4-1.9 c1.1-2.9,2.5-5.6,4.2-8.2c2.1-3.2,4.7-6.1,8-8.1c2-1.2,4.2-2,6.6-1.9c1.7,0,3.4,0.1,5.1,0.4c5.5,1,9.2,4.1,10.4,9.7 c0.6,2.6,0.8,5.3,0.8,7.9c0,7.3,0,14.7,0,22c-0.1,5.7-0.2,11.5-1.5,17.1c-0.9,4.1-2.1,8.2-3.2,12.2c-0.2,0.7-0.3,1.5-0.4,2.2 c-0.1,0.7,0.4,1.1,1.1,1.1c0.4,0,0.8,0,1.2,0c8.2,0,16.5,0,24.7,0c2.8,0,5.5,0,8.3,0c1.6,0,1.8-0.2,1.8-1.7c0-2,0-4,0-6 C627.8,193,627.8,192.4,627.8,191.8z"/> <path d="M176.4,149.3c-0.2-4.1-0.8-8.1-2.1-12c-1.8-5.5-4.3-10.5-8.3-14.7c-6.1-6.4-13.9-9-22.4-9.2 c-8.2-0.2-15.7,2.4-22.3,7.2c-8.1,5.9-13,14-16,23.3c-2.2,6.8-2.7,13.8-2.4,20.9c0.3,6.8,1.8,13.3,5.1,19.4 c5.4,10,13.5,16.4,24.7,18.8c5.8,1.2,11.7,1,17.5,0c4.6-0.8,8.8-2.4,12.6-5.1c5.5-3.9,9.8-8.9,12.9-14.9c0.2-0.3,0.3-0.7,0.5-1.2 c-2.9-1.5-5.6-3-8.4-4.4c-1.1,1.2-1.9,2.3-2.9,3.3c-3.3,3.3-6.9,6.2-11.6,7.3c-3.7,0.9-7.4,1-11.1,0.4c-6.8-1.1-12.1-4.5-15.6-10.5 c-1.7-2.9-2.7-6-3.4-9.3c-0.4-2.2-0.7-4.3-1.1-6.8c0.7,0,1.1,0,1.5,0c3,0.1,5.9,0.2,8.9,0.3c14,0.5,28,0.3,41.9,0.3 c1.9,0,2.1-0.1,2-2.1C176.6,156.8,176.5,153,176.4,149.3z M156.9,147.4c-0.1,2.1-0.7,2.9-2.8,3.3c-0.8,0.1-1.6,0.2-2.4,0.2 c-9.4,0-18.7,0-28.1,0c-0.3,0-0.7,0-1.4-0.1c0.1-1.6,0.2-3.1,0.4-4.6c0.4-3.3,1.2-6.5,2.7-9.5c0.5-1.1,1.1-2.1,1.8-3.1 c2.7-3.9,6.5-6.1,11.3-6.3c3.6-0.1,7,0.6,10.2,2.3c4.1,2.2,6.5,5.7,7.6,10.2C156.7,142.3,157,144.8,156.9,147.4z"/> <path d="M424.2,149.2c-0.2-4.1-0.9-8.1-2.1-12c-1.8-5.7-4.5-10.9-8.8-15.1c-6.8-6.8-15.3-9.1-24.6-8.6 c-9.4,0.5-17.6,4.4-24.3,11.1c-5.4,5.5-9.1,12-11.4,19.3c-2.1,6.7-2.7,13.7-2.4,20.7c0.3,6.9,1.8,13.6,5.1,19.7 c5.4,9.9,13.5,16.3,24.6,18.7c5.8,1.2,11.6,1,17.4,0c4.4-0.8,8.5-2.2,12.2-4.7c6-4,10.5-9.3,13.7-15.7c0.1-0.2,0.2-0.4,0.3-0.8 c-2.8-1.5-5.6-3-8.4-4.4c-1,1.2-1.8,2.2-2.8,3.2c-3.1,3.1-6.4,5.8-10.7,7.2c-3.9,1.2-7.8,1.4-11.8,0.8c-8-1.2-13.7-5.4-17.1-12.8 c-1.6-3.4-2.4-7-2.8-10.7c-0.1-1-0.2-2-0.3-3c0.6,0,1-0.1,1.4-0.1c3,0.1,5.9,0.2,8.9,0.3c14,0.5,28.1,0.3,42.1,0.3 c1.8,0,1.9-0.1,1.9-1.9C424.4,156.8,424.4,153,424.2,149.2z M404.7,147.3c-0.1,2.2-0.7,3-2.9,3.3c-0.7,0.1-1.5,0.1-2.3,0.1 c-9.4,0-18.7,0-28.1,0c-0.4,0-0.8-0.1-1.4-0.1c0.2-6.6,1.4-12.7,5.3-17.9c3.2-4.2,7.6-6,12.8-5.5c1.8,0.2,3.6,0.5,5.3,1 c5.6,1.9,9.1,5.7,10.4,11.5C404.5,142.3,404.8,144.8,404.7,147.3z"/> <path d="M345.8,115.4c-0.1,0-0.2,0-0.3,0c-10,0-19.9,0-29.9,0c-0.3,0-0.6,0-0.9,0c-1,0.1-1.3,0.3-1.4,1.4 c0,1.5,0,3,0,4.5c0,1.2,0,2.4,0,3.7c0.8,0.1,1.5,0.2,2.2,0.3c1.5,0.2,3.1,0.4,4.6,0.8c2.4,0.7,3.2,2,3.2,4.5c0,3.3-0.7,6.4-1.8,9.4 c-5.2,14-10.3,28-15.4,42c-0.2,0.4-0.4,0.9-0.6,1.3c-0.1,0-0.2,0-0.3,0c-0.2-0.5-0.3-0.9-0.5-1.4c-4.6-13.7-9.1-27.4-13.6-41.1 c-1.2-3.5-2.2-7-2.5-10.7c-0.3-4-0.2-8,1.3-11.9c0.1-0.4,0.2-0.8,0.3-1.2c0.1-1.2-0.3-1.6-1.5-1.6c-9.9,0-19.8,0-29.7,0 c-1.3,0-1.5,0.2-1.6,1.6c0,2.3,0,4.6,0,6.9c0,0.3,0.1,0.7,0.1,1c1.7,0.3,3.2,0.6,4.8,0.9c2.9,0.6,5,2.3,6.3,4.9 c0.7,1.6,1.4,3.2,2,4.9c6.8,19.2,13.6,38.4,20.4,57.5c0.4,1.2,1,2.3,1.6,3.4c1.2,2.1,3,3.5,5.4,4c1.6,0.3,3.2,0.6,4.8,0.6 c3.1,0.1,6.1,0,9.2,0c0.4,0,0.9,0,1.4-0.1c0.1-0.4,0.3-0.8,0.4-1.2c0.9-2.7,1.6-5.4,2.6-8c7.3-18.5,14.6-37,21.9-55.5 c2.5-6.3,5.1-12.5,9.1-18c0.1-0.1,0.1-0.2,0.2-0.2C348.3,116.7,347.6,115.5,345.8,115.4z"/> <path d="M476.4,194.4c0-0.8,0-1.7,0-2.6c-1.8-0.3-3.4-0.6-5-0.9c-2.2-0.4-4.5-0.8-6.6-1.3s-3.5-2-3.8-4.2 c-0.2-2-0.5-4.1-0.5-6.1c0-16.5,0-33,0-49.5c0-8.9-0.1-17.8,0.6-26.7c0.4-4.7,0.9-9.4,1.7-14.1c0.6-3.8,1.6-7.5,2.5-11.2 c0.3-1.5,0.1-1.8-1.4-1.8c-0.2,0-0.3,0-0.5,0c-10.8,0-21.5,0-32.3,0c-0.3,0-0.6,0-0.9,0c-0.8,0.1-1.2,0.4-1.2,1.2 c0,2.8,0,5.6,0,8.6c0.9,0.2,1.6,0.3,2.3,0.4c2.2,0.4,4.5,0.7,6.7,1.2c3.4,0.8,4.8,2.5,5.2,6c0.2,2,0.3,4.1,0.3,6.2c0,22,0,44,0,66 c0,5.7-0.3,11.4-1.1,17c-0.7,5.2-1.9,10.4-3.3,15.5c-0.2,0.7-0.4,1.5-0.4,2.2c0,0.9,0.3,1.2,1.3,1.3c0.4,0,0.8,0,1.2,0 c8.6,0,17.2,0,25.8,0c2.5,0,5,0,7.5,0c1.9,0,2.1-0.3,2.1-2C476.4,197.7,476.4,196,476.4,194.4z"/> <path d="M247.6,132.7c-0.6-4.3-1.2-8.6-1.8-12.8c-0.2-1.7-0.5-3.4-0.7-5c-0.3-0.1-0.4-0.2-0.6-0.2 c-3.7-0.5-7.4-0.5-11.1-0.3c-3.9,0.3-7.3,2-10.5,4.2c-4,2.8-7.1,6.5-9.6,10.7c-0.2,0.4-0.5,0.8-0.9,1.5c-1-5.3-1.6-10.4-3.1-15.2 c-0.2-0.1-0.3-0.1-0.4-0.1c-8.4,0-16.8,0-25.2,0c-1.1,0-1.4,0.3-1.4,1.5c0,2.5,0,5,0,7.5c0,0.2,0.1,0.4,0.2,0.6 c0.7,0.1,1.3,0.2,2,0.3c2.4,0.4,4.9,0.7,7.3,1.2c2.5,0.5,4,2.2,4.4,4.8c0.3,1.8,0.6,3.7,0.6,5.5c0.1,11.1,0,22.2,0,33.4 c0,4.9-0.2,9.8-1.2,14.6c-1,4.7-2.4,9.2-3.7,13.8c-0.1,0.5-0.4,1-0.5,1.6c-0.1,0.7,0.2,1.1,0.9,1.2c0.3,0,0.7,0,1.1,0 c4,0,8,0,12.1,0c7.1,0,14.2,0,21.3,0c2.1,0,2.2-0.1,2.2-2.2c0-1.9,0-3.8,0-5.7c0-0.5,0-1-0.1-1.6c-0.7-0.1-1.2-0.2-1.7-0.3 c-2.6-0.4-5.3-0.8-7.9-1.3c-2.3-0.4-3.7-1.9-4.2-4.2c-0.3-1.3-0.5-2.7-0.5-4c0-10-0.1-19.9,0-29.9c0-6.2,2.6-11.5,6.6-16.1 c1.3-1.5,2.7-2.6,4.4-3.6c4.2-2.4,10.7-1.4,13.5,3.4c0.2,0.3,0.4,0.6,0.6,1c2.6-0.2,5.1-0.4,7.6-0.7c0.7-0.1,1-0.6,0.9-1.3 C247.9,134.1,247.7,133.4,247.6,132.7z"/> <path d="M525,191.8c-1.6-0.3-3.2-0.6-4.7-0.9c-2.1-0.4-4.2-0.8-6.3-1.4c-1.9-0.5-3.2-1.8-3.5-3.8 c-0.3-1.8-0.5-3.7-0.5-5.5c0-10.1,0-20.2,0-30.3c0-4.9,0.3-9.9,1-14.7c0.9-6,2.6-11.9,4.5-17.6c0.6-1.7,0.4-2.1-1.4-2.1 c-0.1,0-0.2,0-0.3,0c-11.6,0-23.2,0-34.9,0c-0.4,0-0.7,0-1.1,0c-0.7,0-1.1,0.4-1.1,1c0,2.8,0,5.6,0,8.5c0.5,0.1,0.9,0.3,1.2,0.3 c1.6,0.2,3.2,0.5,4.8,0.7c2.2,0.3,4.5,0.7,6.6,1.7c1.8,0.8,2.9,2,3.1,3.9c0.2,1.6,0.4,3.3,0.4,4.9c0,10.3,0,20.5,0,30.8 c0,5.5-0.3,11-1.2,16.4c-0.9,5.1-2.4,10-4.3,14.9c-1,2.6,0.1,2.8,1.8,2.8c11.2-0.1,22.4,0,33.7,0c0.3,0,0.5,0,0.8,0 c1-0.1,1.3-0.3,1.4-1.4c0-1.3,0-2.6,0-3.9C525,194.7,525,193.3,525,191.8z"/> </g><circle cx="502.2" cy="84.3" r="24.5" fill="#9fc3d3"/><circle cx="565.1" cy="66.3" r="34.5" fill="#65b891"/><circle id="grote" cx="656.1" cy="51.4" r="51.4" fill="#2b6c8b"/></svg>
+    <div class="ball" id="ball"></div>
+  </div>
+  <div class="gap"></div>
+  <div class="jaar" id="jaar">
+    <p class="note">Hoe dichterbij de datum, hoe groter de bol. De datums tellen vanzelf door, dus dit blijft het hele jaar kloppen.</p>
+    <div class="top"><h2>Wat moet<br>wanneer?</h2><div class="seg" id="seg" role="group" aria-label="Uw ondernemingsvorm"><button type="button" data-k="bv" aria-pressed="true">Bv</button><button type="button" data-k="ez" aria-pressed="false">Eenmanszaak</button></div></div>
+    <ul class="bol" id="bol"></ul>
+    <small>Uiterste datums bij btw-aangifte per kwartaal en een boekjaar dat gelijkloopt met het kalenderjaar. Met uitstel kan uw datum later zijn.</small>
+  </div>
+</section>
+
+<section class="dienst" id="diensten">
+  <div class="l"><p class="note">Zes losse pagina's zijn hier één lijst. De teksten komen van de huidige site, maar korter.</p><h2>Waar kunnen we mee helpen?</h2><div class="im" id="im" aria-hidden="true"></div></div>
+  <div id="dl"></div>
+</section>
+
+<section class="kant" id="kantoor"><div><h2>U belt iemand die uw bedrijf kent.</h2><p>Bij ons heeft u een of twee vaste aanspreekpunten. Al sinds 1995, met een team van een tiental mensen aan de Haagweg in Leiden.</p></div></section>
+
+<section class="klant"><div><p class="note">Dit is een letterlijke zin uit de aanbeveling op de huidige site.</p><blockquote>“Voor financiële vragen zijn ze altijd bereikbaar en is er vaak direct antwoord.”</blockquote><p><b>Paul Röthengatter</b>, APC Holland</p></div><img src="berveling/apc.webp" alt="Beeld van APC Holland" loading="lazy" width="768" height="512"></section>
+
+<section class="nieuws" id="nieuws"><h2>Nieuws voor ondernemers</h2>
+<ul><li><a href="https://berveling.nl/nieuws/"><time datetime="2026-12-22">22 december</time><b>Tarieven, heffingskortingen en bedragen inkomstenbelasting 2027</b></a></li>
+<li><a href="https://berveling.nl/nieuws/"><time datetime="2026-12-22">22 december</time><b>Boetebedrag Wtta bekend</b></a></li>
+<li><a href="https://berveling.nl/nieuws/"><time datetime="2026-12-17">17 december</time><b>Belastingplan 2027 en motie personeelskorting aangenomen</b></a></li></ul>
+<a class="btn d" href="https://berveling.nl/nieuws/">Al het nieuws</a></section>
+
+<section class="werk" id="werken"><div class="f" role="img" aria-label="Natasja Verbeek, HR-manager"></div><div><h2>Kom je bij ons werken?</h2><p>Een klein kantoor met korte lijnen en je eigen klanten. Natasja Verbeek vertelt je er graag meer over.</p><div class="v"><a class="btn d" href="https://berveling.nl/vacatures/">Beginnend assistent accountant</a><a class="btn d" href="https://berveling.nl/vacatures/">Assistent accountant</a></div></div></section>
+
+<section class="con" id="contact"><div class="tx"><h2>Even kennismaken?</h2><a class="tel" href="tel:+31715761706">071 576 17 06</a>
+<div><a class="btn" href="mailto:info@berveling.nl">Stuur een mail</a></div>
+<dl><dt>Bereikbaar</dt><dd>Werkdagen van 8.30 tot 17.30 uur</dd><dt>Adres</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Berveling+Accountants+Haagweg+52+Leiden">Haagweg 52 b/c, 2321 AE Leiden</a></dd><dt>WhatsApp</dt><dd><a href="https://berveling.nl/contact/">Start een gesprek</a></dd></dl></div><div class="ph" role="img" aria-label="Gracht in Leiden"></div></section>
+</main>
+
+<footer><div class="r"><span>Berveling Accountants & Adviseurs B.V.</span><span>KvK 28086292</span><span>Aangesloten bij <a href="https://www.sra.nl/">SRA</a>, <a href="https://www.nba.nl/">NBA</a> en <a href="https://www.rb.nl/">RB</a></span><a href="https://berveling.nl/privacyverklaring">Privacy</a><a href="https://berveling.nl/klachtenregeling">Klachten</a><a href="https://berveling.nl/disclaimer">Disclaimer</a></div>
+<p class="maker" id="maker"><b>Dit ontwerp is gemaakt door Atelier Gretig.</b> Vind je het mooi? Dan maak ik het graag met je af: <a href="mailto:info@ateliergretig.nl">info@ateliergretig.nl</a>. Het ontwerp of de code overnemen of laten namaken, ook gedeeltelijk, mag alleen met mijn schriftelijke toestemming. Wie dat zonder toestemming doet of laat doen, stel ik aansprakelijk voor de schade. Logo, foto’s en teksten van het bedrijf zelf en materiaal van anderen vallen hier niet onder.</p></footer>
+
+<button class="btn" id="ask" type="button">Stel een vraag</button>
+<div id="chat" role="dialog" aria-label="Digitale assistent van Berveling" hidden><div class="row"><b>Digitale assistent</b><button id="cx" type="button" aria-label="Sluit chat">✕</button></div><div id="log" aria-live="polite"></div><div id="sug"></div><form id="cf"><input class="fi" id="ci" aria-label="Typ uw vraag" placeholder="Typ uw vraag" autocomplete="off"><button class="btn d">Stuur</button></form></div>
+
+<script>
+const $=i=>document.getElementById(i),P="berveling/";
+
+/* ---------- datums: [maand, dag, wat, voor wie] ---------- */
+const D=[[1,31,"Btw, 4e kwartaal","bv ez"],[4,30,"Btw, 1e kwartaal","bv ez"],[5,1,"Inkomsten­belasting","ez"],[5,31,"Vennootschaps­belasting","bv"],[7,31,"Btw, 2e kwartaal","bv ez"],[10,31,"Btw, 3e kwartaal","bv ez"],[12,31,"Jaarrekening bij KVK","bv"]];
+const MND="jan feb mrt apr mei jun jul aug sep okt nov dec".split(" "),dag=864e5;
+function volgende(k){const n=new Date(),nu=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+  return D.filter(d=>d[3].includes(k)).flatMap(d=>[0,1].map(j=>({m:d[0],d:d[1],w:d[2],t:(Date.UTC(n.getFullYear()+j,d[0]-1,d[1])-nu)/dag}))).filter(x=>x.t>=0).sort((a,b)=>a.t-b.t).slice(0,5)}
+const S=[28,19.5,15.5,13,11.3],U=[0,3,5,6,6.5],K=["#d3d94b","#2b6c8b","#2f6480","#275a76","#1d516d"];
+function bollen(k){const v=volgende(k);
+  $("bol").innerHTML=v.map((x,i)=>`<li class="${i?"":"near"}" style="--s:${S[i]};--u:${U[i]};--c:${K[i]};--i:${v.length-i}"><b>${x.d} ${MND[x.m-1]}</b><span>${x.w}</span>${i?"":`<i>${x.t===0?"Vandaag":x.t===1?"Nog 1 dag":`Nog ${x.t} dagen`}</i>`}</li>`).reverse().join("")}
+$("seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;for(const o of $("seg").children)o.setAttribute("aria-pressed",o===b);bollen(b.dataset.k)};
+bollen("bv");
+
+/* ---------- diensten ---------- */
+const T=[["Accountancy","balie","Van de administratie tot de jaarrekening, en daarna denken we mee over wat beter kan.",["Online boekhouden","Tussentijdse rapportages","Jaarrekening","Financieringsaanvragen"]],
+["Fiscaal","kerk","Alle soorten aangiften, en advies voordat u een belangrijke stap zet.",["Belastingaangiften","Estate planning","Bezwaar en beroep","Bedrijfsopvolging","Btw"]],
+["Salaris en personeel","folder","Wij verzorgen de salarissen en zoeken met u naar verbeteringen in het proces.",["Salarisadministratie","Online salarispakket","Contracten","Loonadvies","HR-advies"]],
+["Audit en assurance","kantoor","Een onafhankelijk oordeel, bijvoorbeeld voor de bank of een subsidie. Ook wettelijke controles.",["Controle jaarrekening","Subsidieverklaringen","Assurance-rapporten"]],
+["IT-audit","kantoor2","Kloppen de cijfers die uit uw systemen komen? Onze IT-auditors toetsen het.",["Betrouwbaarheid van gegevens","Beheersmaatregelen","Advies aan de directie"]],
+["Advies","gracht","Bij grote stappen rekenen we met u mee en halen we waar nodig andere specialisten erbij.",["Overname en fusie","Due diligence","Bedrijfsopvolging","Bedrijfseconomisch advies"]]];
+$("dl").innerHTML=T.map((d,i)=>`<details name="d" data-f="${d[1]}"${i?"":" open"}><summary>${d[0]}</summary><div><p>${d[2]}</p><ul>${d[3].map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("");
+$("im").innerHTML=[...new Set(T.map(d=>d[1]))].map(f=>`<img src="${P+f}.webp" alt="" loading="lazy" data-f="${f}">`).join("");
+const foto=f=>{for(const i of $("im").children)i.classList.toggle("on",i.dataset.f===f)};foto(T[0][1]);
+for(const d of $("dl").children)d.addEventListener("toggle",()=>{if(d.open)foto(d.dataset.f)});
+
+/* ---------- de groeiende bol ---------- */
+const ball=$("ball"),st=$("stage");let far=1,tk=0;
+function meet(){ball.style.transform="scale(0)";const c=$("grote").getBoundingClientRect(),s=st.getBoundingClientRect(),x=c.left-s.left+c.width/2,y=c.top-s.top+c.height/2;
+  const r=Math.hypot(Math.max(x,s.width-x),Math.max(y,s.height-y))+20;far=c.width/2/r;
+  Object.assign(ball.style,{width:2*r+"px",height:2*r+"px",left:x-r+"px",top:y-r+"px"});rol()}
+function rol(){tk=0;const p=Math.min(1,Math.max(0,-$("open").getBoundingClientRect().top/(innerHeight*.78)));
+  ball.style.transform=p<=0?"scale(0)":`scale(${far+(1-far)*p**2.2})`;ball.style.background=`color-mix(in srgb,#073e5d ${Math.min(100,p*160)}%,#2b6c8b)`;st.querySelector(".t").style.visibility=p>.97?"hidden":""}
+addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(rol)},{passive:true});addEventListener("resize",meet);addEventListener("load",meet);meet();
+
+/* ---------- assistent met vaste antwoorden ---------- */
+const QA=[[/\bbtw|deadline|uiterste/i,()=>{const v=volgende("bv").find(x=>x.w.startsWith("Btw"));return`De eerstvolgende btw-aangifte per kwartaal moet uiterlijk ${v.d} ${{1:"januari",4:"april",7:"juli",10:"oktober"}[v.m]} binnen zijn. Ook de betaling moet dan binnen zijn.`}],
+[/inlog|imuis|exact|nmbrs/i,"Klanten loggen in bij iMUIS Online, Exact of Nmbrs. De knop Inloggen staat rechtsboven."],
+[/vacature|werken|baan|sollicit|stage/i,"We zoeken een beginnend assistent accountant en een assistent accountant. Natasja Verbeek vertelt u er graag meer over."],
+[/prijs|kost|tarief|duur/i,"Tarieven staan nog niet in deze demo. Bel 071 576 17 06, dan bespreken we wat u nodig heeft."],
+[/overstap|nieuwe klant|kennis|afspraak|gesprek/i,"Dat kan op kantoor of online. Bel 071 576 17 06 of mail naar info@berveling.nl."],
+[/salaris|loon|personeel|contract/i,"We doen de salarisadministratie, kijken contracten na en geven loon- en HR-advies."],
+[/audit|controle|assurance|subsidie/i,"We verzorgen assurance-rapporten en controles, bijvoorbeeld van een jaarrekening of een subsidie-afrekening."],
+[/\bopen|bereik|adres|\bwaar\b|\bbel(len)?\b|telefoon/i,"We zijn op werkdagen bereikbaar van 8.30 tot 17.30 uur via 071 576 17 06. U vindt ons aan de Haagweg 52 b/c in Leiden."],
+[/belasting|aangifte|fiscaal|advies|aftrek/i,"Daar helpt een van onze fiscalisten u mee. Een persoonlijk fiscaal advies geeft de assistent niet. Bel 071 576 17 06."],
+[/dienst|doen jullie|boekhoud|jaarrekening/i,"We helpen met accountancy, belastingen, salaris en personeel, audits en advies."]];
+const say=(t,me)=>{const p=document.createElement("p");p.textContent=t;if(me)p.className="me";$("log").append(p);$("log").scrollTop=1e6};
+const vraag=t=>{say(t,1);const a=QA.find(a=>a[0].test(t));setTimeout(()=>say(a?typeof a[1]==="function"?a[1]():a[1]:"Dat weet ik in deze demo nog niet. De echte assistent leert de antwoorden van Berveling zelf."),350)};
+$("ask").onclick=()=>{$("chat").hidden=false;$("ask").hidden=true;if(!$("log").children.length){say("Goedendag! Ik ben de digitale assistent van Berveling. Waar kan ik u mee helpen?");$("sug").innerHTML=["Wanneer moet mijn btw binnen zijn?","Ik wil kennismaken","Waar kan ik inloggen?"].map(s=>`<button type="button">${s}</button>`).join("")}$("ci").focus()};
+$("sug").onclick=e=>{if(e.target.tagName==="BUTTON"){vraag(e.target.textContent);e.target.remove()}};
+const dicht=()=>{$("chat").hidden=true;$("ask").hidden=false;$("ask").focus({preventScroll:true})};$("cx").onclick=dicht;
+$("cf").onsubmit=e=>{e.preventDefault();const v=$("ci").value.trim();if(v){$("ci").value="";vraag(v)}};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden)dicht()});
+$("tog").onclick=()=>{const o=document.body.classList.toggle("notes");$("tog").textContent=o?"Verberg uitleg":"Toon uitleg";$("tog").setAttribute("aria-pressed",o);meet()};
+</script>
+</body>
+</html>
